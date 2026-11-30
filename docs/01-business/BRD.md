@@ -59,9 +59,10 @@ mindmap
         Giáo Lý, Luật Pháp & Đạo Sử
         Văn bản Hội Thánh & Khảo cứu
         Trình đọc song song Scan vs Text
-      Tài Liệu Lễ Nhạc Đường (LE_NHAC_DUONG)
-        Thài Xuân & Thài Nam
-        Cổ nhạc & Nghi thức hành lễ
+      Tài Liệu (LE_NHAC_DUONG - /tai-lieu)
+        Tài Liệu Lễ Nhạc Đường
+        Tài Liệu Nguyện Vái Lạy
+        Văn bản hướng dẫn & Chế độ Lật trang / Xem PDF
     Lịch Đạo
       Lịch Âm Dương chuẩn VN
       Định nghĩa sự kiện vs Lần diễn ra

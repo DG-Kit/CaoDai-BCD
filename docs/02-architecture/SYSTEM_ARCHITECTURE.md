@@ -67,13 +67,13 @@ flowchart TD
 ## 2. Kiến Trúc Chi Tiết Từng Lớp
 
 ### 2.1. Lớp Frontend (Web & Admin Portal)
-- **Công nghệ:** Next.js (App Router), TypeScript, Tailwind CSS.
-- **Thư viện giao diện:** Radix UI / Shadcn UI (ưu tiên ngữ nghĩa semantic, độ tương phản cao, hỗ trợ a11y theo quy chuẩn `impeccable`).
+- **Công nghệ:** Next.js 14 (App Router), TypeScript, Tailwind CSS (hỗ trợ chế độ Sáng/Tối Warm Heritage).
+- **Thư viện giao diện:** Radix UI / Shadcn UI & Lucide Icons (ưu tiên ngữ nghĩa semantic, độ tương phản cao, hỗ trợ a11y theo quy chuẩn `impeccable`).
 - **Thư viện Bản đồ & Chỉ đường:** MapLibre GL JS hoặc liên kết chỉ đường công khai (chỉ áp dụng cho Cụm Tổ Đình Bến Tre và các điểm công khai; không phô bày bản đồ GIS toàn mạng lưới Thánh Thất vì lý do bảo mật).
-- **Bộ đọc tài liệu (Reader):**
-  * Chế độ 1: Tệp Scan gốc PDF (PDF.js canvas rendering, hỗ trợ zoom, xoay trang).
-  * Chế độ 2: Bản văn điện tử (Typography chuẩn cho tiếng Việt cổ, Hán-Nôm unicode, điều chỉnh font size, mục lục chương/bài).
-  * Chế độ 3: Xem song song đối chiếu (Split view: Trái là scan gốc, Phải là văn bản đã biên tập).
+- **Bộ đọc tài liệu (`SplitLibraryReader`):**
+  * *Chế độ Kinh Sách (`/library`):* Xem song song (Split-view: Bản văn số hóa + Bản scan PDF đối chiếu), hỗ trợ đánh dấu thỉnh chuông (`BellMalletIcon`) và trích xuất kinh văn khi bật Toàn màn hình (Focus Mode).
+  * *Chế độ Tài Liệu dài (`/tai-lieu`):* Tự động ẩn khung scan đối chiếu (`hideScanComparison`), thay bằng nút **"Xem PDF"** mở tệp gốc từ `apps/web/public/scans/`, kết hợp **Chế độ Lật từng trang (E-book)** ↔ **Cuộn dọc** và **Mục lục dính (Sticky TOC)**.
+  * *Tiện ích chung:* Điều chỉnh 4 cỡ chữ, hỗ trợ bảng biểu Markdown, hình minh họa, và điều hướng phím mũi tên.
 
 ### 2.2. Lớp Backend (NestJS Modular Monolith)
 Backend chia thành các module nghiệp vụ độc lập, giao tiếp thông qua Service Interface hoặc Event Bus nội bộ:

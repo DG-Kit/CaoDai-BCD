@@ -4,11 +4,11 @@
 | Thông tin | Chi tiết |
 | :--- | :--- |
 | **Mã tài liệu** | `PLAN-PHASE-3-LIBRARY-002` |
-| **Phiên bản** | `2.0.0` (Chuẩn hóa toàn diện theo Quy trình SDLC 10 Giai đoạn) |
+| **Phiên bản** | `2.1.0` (Cập nhật theo thực tế triển khai phân khu `/tai-lieu` & E-book Reader) |
 | **Giai đoạn** | **Phase 3 (Phân hệ trọng tâm cốt lõi của Dự án)** |
-| **Ngày cập nhật** | 2026-11-19 |
-| **Trạng thái** | 🟡 **PROPOSED (Chờ xác nhận để bắt đầu Bước 3 - Database & Migration)** |
-| **Định hướng** | **Hướng A:** Hoàn thiện khung kiến trúc, CSDL, API & Bộ đọc đối chiếu song song với dữ liệu mẫu chuẩn mực; sẵn sàng tiếp nhận tư liệu kinh sách thật |
+| **Ngày cập nhật** | 2026-11-30 |
+| **Trạng thái** | 🔵 **IMPLEMENTED / REVIEWING (Đã hoàn thiện Frontend, Dữ liệu thật & Bộ đọc; đang nghiệm thu UI)** |
+| **Định hướng** | Kết hợp **Hướng A** (CSDL & API chuẩn) với **Dữ liệu số hóa thật 100%** cho 3 bộ kinh/tài liệu gốc |
 
 ---
 
@@ -32,15 +32,16 @@ Hiện nay, tư liệu kinh sách, Thánh ngôn, Thánh giáo và đạo sử c�
 ### 1.4. Phạm vi tính năng MVP (Bắt buộc có trong Phase 3)
 1. **Hệ thống Danh mục Thư viện tách riêng 2 phân khu (`LibraryDomain`):**
    - **Phân khu Kinh Sách (`KINH_SACH` — `/library`):** *Kinh Cúng Tứ Thời (gộp Quan Hôn Tang Tế), Thánh Ngôn, Thánh Giáo, Giáo Lý & Luật Pháp, Đạo Sử & Tiểu Sử, Văn Bản Hội Thánh, Khảo Cứu & Tham Khảo*.
-   - **Phân khu Tài Liệu Lễ Nhạc Đường (`LE_NHAC_DUONG` — `/le-nhac-duong`):** *Tài Liệu Lễ Nhạc Đường* (các bài Thài Xuân, Thài Nam, cổ nhạc, nghi thức thiết đàn và hành lễ).
+   - **Phân khu Tài Liệu (`LE_NHAC_DUONG` — `/tai-lieu`):** *Tài Liệu Lễ Nhạc Đường*, *Tài Liệu Nguyện Vái Lạy* và các văn bản hướng dẫn nghi thức, kỷ yếu chuyên biệt.
 2. **Quản lý Tác phẩm & Ấn bản (`BR-LIB-01`):** Một tác phẩm có thể có nhiều ấn bản lịch sử khác nhau theo năm và nhà in (*vd: Bản in Bến Tre 1968, Bản in 1995*); **tuyệt đối không tự ý hợp nhất dị bản**.
-3. **Bộ Đọc Đối Chiếu Song Song (Split-View Reader):**
-   - *Bản văn điện tử:* Định dạng rõ nét, font di sản `Lora`/`Be Vietnam Pro`, thanh công cụ tăng/giảm cỡ chữ.
-   - *Bản scan gốc:* Hiển thị trực tiếp hình ảnh/PDF trang scan tương ứng để đối chiếu từng đoạn.
-   - *Trên Mobile:* Tự động chuyển thành giao diện 2 tab chuyển đổi mượt mà `[📖 Bản Văn]` và `[📜 Bản Scan Gốc]`.
-4. **Mục lục tương tác (Interactive Table of Contents):** Nhấp vào bài kinh/chương để cuộn đến nội dung và tự động mở đúng trang scan gốc.
+3. **Bộ Đọc Đa Chế Độ (`SplitLibraryReader`):**
+   - *Bản văn điện tử:* Định dạng rõ nét, font di sản `Lora`/`Be Vietnam Pro`, thanh công cụ tăng/giảm 4 cỡ chữ, hỗ trợ bảng Markdown, hình ảnh minh họa (*vd: sơ đồ Cách Bắt Ấn Tý*), và nút **Đọc toàn màn hình (Focus Mode)**.
+   - *Đối chiếu bản scan / Xem PDF:* Kinh văn hiển thị song song bản scan gốc (kèm công cụ **Đánh dấu thỉnh chuông**); riêng các tài liệu văn bản dài (`hideScanComparison: true`) ẩn khung scan đối chiếu để mở rộng không gian đọc và cung cấp nút **"Xem PDF"** mở tệp gốc.
+   - *Chế độ Lật trang (E-book) ↔ Cuộn dọc:* Mặc định lật từng trang cho tài liệu dài (hỗ trợ phím mũi tên `←`/`→`), hoặc chuyển sang cuộn dọc với cột **Mục lục dính (`Sticky TOC`)**.
+   - *Trên Mobile:* Giao diện responsive gọn gàng; kinh sách hỗ trợ chuyển tab `[📖 Bản Văn]` và `[📜 Bản Scan Gốc]`.
+4. **Mục lục tương tác (Interactive Table of Contents):** Phân cấp cha-con rõ ràng, nhấp vào mục để chuyển nội dung và đồng bộ số trang PDF gốc.
 5. **Tìm kiếm & Bộ lọc:** Tìm kiếm toàn văn theo tên bài kinh, từ khóa giáo lý và lọc theo danh mục.
-6. **Dữ liệu Khung Mẫu Chuẩn (Hướng A):** Nạp đầy đủ 9 danh mục chuẩn và 2 tác phẩm khung cấu trúc mẫu ghi nhãn minh bạch `[Dữ liệu thử nghiệm giao diện]`, chờ tiếp nhận tư liệu thật.
+6. **Dữ liệu Thật Đã Số Hóa:** Nạp đầy đủ 8 danh mục chuẩn (7 thuộc `KINH_SACH`, 1 thuộc `LE_NHAC_DUONG`) cùng 3 bộ tư liệu thật nguyên văn: *Kinh Cúng Tứ Thời & Quan Hôn Tang Tế (2022)*, *Tài Liệu Lễ Nhạc Đường (47 trang)* và *Tài Liệu Nguyện Vái Lạy (60 trang)*.
 
 ### 1.5. Tiêu chí nghiệm thu (Acceptance Criteria)
 - **AC-1:** Bạn đọc xem được 9 danh mục kinh sách và danh sách tác phẩm, lọc và tìm kiếm chính xác.
@@ -143,19 +144,22 @@ flowchart LR
           └── library.service.spec.ts # Unit tests
 
   apps/web/
+  ├── public/scans/                  # Các tệp PDF gốc lưu trữ phục vụ đọc trực tuyến
   ├── src/
   │   ├── app/
-  │   │   └── library/
-  │   │       ├── page.tsx         # Trang danh mục & tra cứu
-  │   │       └── [slug]/page.tsx  # Trang chi tiết & bộ đọc đối chiếu
+  │   │   ├── library/
+  │   │   │   ├── page.tsx           # Trang danh mục & tra cứu Kinh Sách
+  │   │   │   └── [slug]/page.tsx    # Trang chi tiết & bộ đọc đa chế độ
+  │   │   └── tai-lieu/
+  │   │       └── page.tsx           # Trang kho Tài Liệu chuyên biệt
   │   ├── components/
   │   │   └── library/
-  │   │       ├── LibraryExplorer.tsx    # Giao diện danh mục & tìm kiếm
-  │   │       ├── SplitLibraryReader.tsx # Bộ đọc đối chiếu song song
-  │   │       ├── ScanViewer.tsx         # Trình hiển thị trang scan gốc
-  │   │       └── TocDrawer.tsx          # Ngăn kéo mục lục bài kinh
+  │   │       ├── BellMalletIcon.tsx     # Icon biểu tượng chuông & chày
+  │   │       ├── LibraryExplorer.tsx    # Giao diện danh mục, tìm kiếm & nút Xem PDF
+  │   │       └── SplitLibraryReader.tsx # Bộ đọc tích hợp (Split-view, E-book, Focus Mode, TOC)
   │   └── lib/
-  │       └── library-data.ts      # Dữ liệu fallback offline & types
+  │       ├── library-data.ts        # Types, cấu trúc danh mục & tổng hợp dữ liệu
+  │       └── data/                  # Dữ liệu số hóa tách module (Lễ Nhạc Đường, Nguyện Vái Lạy)
 
   packages/shared/
   └── src/

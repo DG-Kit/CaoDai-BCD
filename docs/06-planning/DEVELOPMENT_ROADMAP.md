@@ -18,11 +18,11 @@ gantt
     section Giai đoạn 0
     Phase 0 - Project Foundation & Scaffolding     :done, p0, 2026-11, 3w
     section Giai đoạn 1 (Ưu Tiên Số 1)
-    Phase 1 - Religious Calendar & Fasting Portal  :active, p1, after p0, 4w
+    Phase 1 - Religious Calendar & Fasting Portal  :done, p1, after p0, 4w
     section Giai đoạn 2
-    Phase 2 - Tổ Đình Bến Tre & Thánh Sở thu gọn :active, p2, after p1, 4w
+    Phase 2 - Tổ Đình Bến Tre & Thánh Sở thu gọn :done, p2, after p1, 4w
     section Giai đoạn 3
-    Phase 3 - Core Digital Library & Reader       :p3, after p2, 5w
+    Phase 3 - Core Digital Library & Reader       :active, p3, after p2, 5w
     section Giai đoạn 4
     Phase 4 - Document Composer (Sớ văn, Mẫu in)  :p4, after p3, 4w
     section Giai đoạn 5
@@ -69,8 +69,11 @@ gantt
 
 ---
 
-### 🟣 Phase 3: Core Digital Library & Reader (Thư Viện Đạo & Bộ Đọc Đối Chiếu)
-* **Mục tiêu:** Số hóa, lưu trữ và tra cứu Kinh Cúng Tứ Thời, Quan Hôn Tang Tế, Thánh Ngôn, Thánh Giáo kèm bản scan gốc đối chiếu. Triển khai theo **Hướng A**: dựng hoàn chỉnh khung CSDL, API và Bộ đọc đối chiếu song song với dữ liệu mẫu chuẩn mực để sẵn sàng nạp kinh sách thật.
+### 🟣 Phase 3: Core Digital Library & Reader (Thư Viện Đạo & Bộ Đọc Đối Chiếu) — *Đang nghiệm thu UI*
+* **Mục tiêu:** Số hóa, lưu trữ và tra cứu Kinh Cúng Tứ Thời, Quan Hôn Tang Tế, Thánh Ngôn, Thánh Giáo (tại `/library`) cùng kho Tài Liệu chuyên biệt (tại `/tai-lieu`).
+* **Đã triển khai:**
+  - Hoàn thiện khung CSDL Prisma, API NestJS và Bộ đọc `SplitLibraryReader` (hỗ trợ Song song Scan đối chiếu, Toàn màn hình Focus Mode, Đánh dấu thỉnh chuông, Chế độ Lật trang E-book ↔ Cuộn dọc, Sticky TOC và nút Xem PDF).
+  - Nạp 3 bộ tư liệu thật nguyên văn: *Kinh Cúng Tứ Thời & Quan Hôn Tang Tế (2022)*, *Tài Liệu Lễ Nhạc Đường (47 trang)* và *Tài Liệu Nguyện Vái Lạy (60 trang)*.
 * **Xem chi tiết:** [`PHASE_3_LIBRARY_PLAN.md`](PHASE_3_LIBRARY_PLAN.md)
 
 ---
