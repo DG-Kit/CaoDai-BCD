@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   ArrowLeft,
   BookOpen,
+  BookOpenText,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -22,6 +23,7 @@ import {
   Minus,
   Plus,
   RotateCcw,
+  ScrollText,
   SlidersHorizontal,
 } from 'lucide-react';
 import { BellMalletIcon } from '@/components/library/BellMalletIcon';
@@ -104,6 +106,75 @@ function extractScriptureBodyOnly(markdown: string): string {
 function getCleanSectionTitle(title: string): string {
   // Bỏ phần chú thích trong ngoặc đơn (...) để tiêu đề nút điều hướng luôn ngắn gọn, không vỡ dòng
   return title.replace(/\s*\([^)]*\)/g, '').trim();
+}
+
+function paginateMarkdown(markdown: string, maxCharsPerPage = 1350): string[] {
+  const rawLines = markdown.split('\n');
+  const blocks: string[] = [];
+  let i = 0;
+
+  while (i < rawLines.length) {
+    const line = rawLines[i] ?? '';
+    const trimmed = line.trim();
+
+    if (trimmed === '') {
+      i++;
+      continue;
+    }
+
+    // Giữ nguyên bảng Markdown thành 1 khối không bị cắt đôi
+    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+      const tableRows: string[] = [];
+      while (i < rawLines.length && rawLines[i]!.trim().startsWith('|') && rawLines[i]!.trim().endsWith('|')) {
+        tableRows.push(rawLines[i]!);
+        i++;
+      }
+      blocks.push(tableRows.join('\n'));
+      continue;
+    }
+
+    // Gắn tiêu đề (#, ##, ###) với khối nội dung liền sau để tránh tiêu đề bị lẻ cuối trang
+    if (/^#{1,3}\s+/.test(trimmed)) {
+      const headingGroup = [line];
+      i++;
+      while (i < rawLines.length && rawLines[i]!.trim() === '') {
+        i++;
+      }
+      if (i < rawLines.length && !/^#{1,3}\s+/.test(rawLines[i]!.trim())) {
+        headingGroup.push(rawLines[i]!);
+        i++;
+      }
+      blocks.push(headingGroup.join('\n\n'));
+      continue;
+    }
+
+    blocks.push(line);
+    i++;
+  }
+
+  if (blocks.length === 0) return [markdown];
+
+  const pages: string[] = [];
+  let currentBlocks: string[] = [];
+  let currentLen = 0;
+
+  for (const block of blocks) {
+    const blockLen = block.length;
+    if (currentBlocks.length > 0 && currentLen + blockLen > maxCharsPerPage) {
+      pages.push(currentBlocks.join('\n\n'));
+      currentBlocks = [block];
+      currentLen = blockLen;
+    } else {
+      currentBlocks.push(block);
+      currentLen += blockLen;
+    }
+  }
+
+  if (currentBlocks.length > 0) {
+    pages.push(currentBlocks.join('\n\n'));
+  }
+
+  return pages.length > 0 ? pages : [markdown];
 }
 
 function renderScriptureMarkdown(
@@ -440,6 +511,10 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
   const [copiedCitation, setCopiedCitation] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [readingMode, setReadingMode] = useState<'PAGINATED' | 'SCROLL'>(
+    fallbackDoc.hideScanComparison ? 'PAGINATED' : 'SCROLL',
+  );
+  const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
   const [showBells, setShowBells] = useState<boolean>(true);
   const [isEditingBells, setIsEditingBells] = useState<boolean>(false);
   const [bellMarkersMap, setBellMarkersMap] = useState<Record<string, number[]>>(
@@ -684,6 +759,38 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   const effectiveShowScan = !hideScan && showScan;
   const showBellControls = !hideScan;
 
+  const paginatedPages = useMemo(() => {
+    const md = activeSectionDetail?.content?.contentMarkdown;
+    if (!md) return [];
+    if (readingMode !== 'PAGINATED') return [md];
+    const charsLimit = [1650, 1350, 1100, 900][fontSizeIdx] ?? 1350;
+    return paginateMarkdown(md, charsLimit);
+  }, [activeSectionDetail?.content?.contentMarkdown, readingMode, fontSizeIdx]);
+
+  const safePageIdx = Math.min(currentPageIdx, Math.max(0, paginatedPages.length - 1));
+  const displayedMarkdown =
+    readingMode === 'PAGINATED' && paginatedPages.length > 0
+      ? paginatedPages[safePageIdx] ?? ''
+      : activeSectionDetail?.content?.contentMarkdown ?? '';
+
+  useEffect(() => {
+    setCurrentPageIdx(0);
+  }, [activeSectionId, fontSizeIdx, readingMode]);
+
+  useEffect(() => {
+    if (readingMode !== 'PAGINATED' || paginatedPages.length <= 1) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'ArrowRight') {
+        setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1));
+      } else if (e.key === 'ArrowLeft') {
+        setCurrentPageIdx((p) => Math.max(0, p - 1));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [readingMode, paginatedPages.length]);
+
   const citationText = `${document.title} — ${currentEdition?.editionLabel ?? ''} — Mục: ${
     activeSectionDetail?.title ?? ''
   }${
@@ -879,6 +986,35 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Nút chuyển chế độ Lật trang / Cuộn dọc */}
+          <button
+            type="button"
+            onClick={() => setReadingMode((m) => (m === 'PAGINATED' ? 'SCROLL' : 'PAGINATED'))}
+            aria-pressed={readingMode === 'PAGINATED'}
+            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              readingMode === 'PAGINATED'
+                ? 'border-caodai-ochre bg-heritage-paper text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
+                : 'border-heritage-border bg-heritage-paper text-heritage-ink hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+            }`}
+            title={
+              readingMode === 'PAGINATED'
+                ? 'Đang ở chế độ Lật từng trang (bấm để chuyển sang Cuộn dọc)'
+                : 'Đang ở chế độ Cuộn dọc (bấm để chuyển sang Lật từng trang)'
+            }
+          >
+            {readingMode === 'PAGINATED' ? (
+              <>
+                <BookOpenText className="h-3.5 w-3.5" />
+                <span>Chế độ: Lật trang</span>
+              </>
+            ) : (
+              <>
+                <ScrollText className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
+                <span>Chế độ: Cuộn dọc</span>
+              </>
+            )}
+          </button>
+
           {/* Nút Xem Toàn Màn Hình (Focus Mode) */}
           <button
             type="button"
@@ -958,9 +1094,9 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
 
       {/* Không Gian Đọc Song Song (Mục lục + Bản văn + Bản Scan PDF) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* 1. Cột Mục Lục */}
+        {/* 1. Cột Mục Lục (Sticky trên Desktop để luôn tiện chuyển mục) */}
         {showToc && (
-          <aside className="lg:col-span-3">
+          <aside className="lg:col-span-3 lg:sticky lg:top-24 lg:self-start">
             <div className="border border-heritage-border bg-heritage-paper p-4 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
               <div className="flex items-center justify-between gap-2 border-b border-heritage-border pb-2.5 dark:border-heritage-dark-border">
                 <h2 className="font-serif text-sm font-bold uppercase tracking-wider text-heritage-ink dark:text-heritage-dark-ink">
@@ -988,7 +1124,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
               <nav
                 className={`${
                   mobileTocOpen ? 'block' : 'hidden lg:block'
-                } mt-3 max-h-[650px] space-y-0.5 overflow-y-auto pr-1`}
+                } mt-3 max-h-[500px] lg:max-h-[calc(100vh-12rem)] space-y-0.5 overflow-y-auto pr-1`}
               >
                 {sections.map((sec) => {
                   const isActive = sec.id === activeSectionId;
@@ -1150,17 +1286,48 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                 {/* Nội dung bài kinh */}
                 <div className="py-6">
                   {activeSectionDetail.content?.contentMarkdown ? (
-                    renderScriptureMarkdown(
-                      activeSectionDetail.content.contentMarkdown,
-                      FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
-                      {
-                        showBells: showBellControls && showBells,
-                        isEditing: showBellControls && isEditingBells,
-                        bellLines: activeBellLines,
-                        inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],
-                        onToggleLine: handleToggleBellLine,
-                      },
-                    )
+                    <>
+                      {renderScriptureMarkdown(
+                        displayedMarkdown,
+                        FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
+                        {
+                          showBells: showBellControls && showBells,
+                          isEditing: showBellControls && isEditingBells,
+                          bellLines: activeBellLines,
+                          inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],
+                          onToggleLine: handleToggleBellLine,
+                        },
+                      )}
+                      {readingMode === 'PAGINATED' && paginatedPages.length > 1 && (
+                        <div className="mt-8 flex items-center justify-between gap-3 border-t border-heritage-border pt-4 dark:border-heritage-dark-border">
+                          <button
+                            type="button"
+                            disabled={safePageIdx === 0}
+                            onClick={() => setCurrentPageIdx((p) => Math.max(0, p - 1))}
+                            className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment/60 px-3 py-1.5 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
+                          >
+                            <ChevronLeft className="h-4 w-4" />
+                            <span>Trang trước</span>
+                          </button>
+
+                          <span className="text-xs font-semibold text-heritage-muted dark:text-heritage-dark-muted">
+                            Trang {safePageIdx + 1} / {paginatedPages.length}
+                          </span>
+
+                          <button
+                            type="button"
+                            disabled={safePageIdx >= paginatedPages.length - 1}
+                            onClick={() =>
+                              setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1))
+                            }
+                            className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-caodai-ochre px-3 py-1.5 text-xs font-semibold text-white hover:bg-caodai-ochre/90 disabled:border-heritage-border disabled:bg-heritage-parchment/60 disabled:text-heritage-muted disabled:opacity-40 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood"
+                          >
+                            <span>Trang sau</span>
+                            <ChevronRight className="h-4 w-4" />
+                          </button>
+                        </div>
+                      )}
+                    </>
                   ) : (
                     <div className="border border-heritage-border bg-heritage-parchment/40 p-5 text-sm leading-relaxed text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-surface/40 dark:text-heritage-dark-muted">
                       <p>
@@ -1381,18 +1548,53 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
 
               <div className="py-6">
                 {activeSectionDetail.content?.contentMarkdown ? (
-                  renderScriptureMarkdown(
-                    hideScan
-                      ? activeSectionDetail.content.contentMarkdown
-                      : extractScriptureBodyOnly(activeSectionDetail.content.contentMarkdown),
-                    FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
-                    {
-                      showBells: showBellControls && showBells,
-                      isEditing: false,
-                      bellLines: activeBellLines,
-                      inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],
-                    },
-                  )
+                  <>
+                    {renderScriptureMarkdown(
+                      hideScan
+                        ? displayedMarkdown
+                        : extractScriptureBodyOnly(displayedMarkdown),
+                      FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
+                      {
+                        showBells: showBellControls && showBells,
+                        isEditing: false,
+                        bellLines: activeBellLines,
+                        inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],
+                      },
+                    )}
+                    {readingMode === 'PAGINATED' && paginatedPages.length > 1 && (
+                      <div className="mt-8 flex items-center justify-between gap-3 border-t border-heritage-border pt-4 dark:border-heritage-dark-border">
+                        <button
+                          type="button"
+                          disabled={safePageIdx === 0}
+                          onClick={() => {
+                            setCurrentPageIdx((p) => Math.max(0, p - 1));
+                            fullscreenContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment/60 px-3 py-1.5 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                          <span>Trang trước</span>
+                        </button>
+
+                        <span className="text-xs font-semibold text-heritage-muted dark:text-heritage-dark-muted">
+                          Trang {safePageIdx + 1} / {paginatedPages.length}
+                        </span>
+
+                        <button
+                          type="button"
+                          disabled={safePageIdx >= paginatedPages.length - 1}
+                          onClick={() => {
+                            setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1));
+                            fullscreenContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-caodai-ochre px-3 py-1.5 text-xs font-semibold text-white hover:bg-caodai-ochre/90 disabled:border-heritage-border disabled:bg-heritage-parchment/60 disabled:text-heritage-muted disabled:opacity-40 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood"
+                        >
+                          <span>Trang sau</span>
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                    )}
+                  </>
                 ) : (
                   <p className="text-sm text-heritage-muted dark:text-heritage-dark-muted">
                     Mục này là tiêu đề nhóm hoặc đang được tiếp tục đối chiếu bản scan gốc (PDF trang {activePdfPage}).
