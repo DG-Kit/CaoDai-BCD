@@ -279,6 +279,13 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
     + Rút gọn nhãn menu theo yêu cầu: "Lịch Đạo & Ngày Chay" → "Lịch Đạo", "Đạo Sử & Khảo Cứu" → "Đạo Sử".
     + Thêm `whitespace-nowrap` giúp tiêu đề menu hiển thị thẳng hàng trên 1 dòng duy nhất, khắc phục triệt để lỗi chữ bị ngắt xuống 2 dòng trên màn hình desktop/laptop.
 
+  - **Tải Về & Đóng Gói PDF Tài Liệu Gốc Ban Chỉnh Đạo (2026-11-30):**
+    + Xây dựng kịch bản tự động tải ảnh scan gốc chuẩn phân giải cao từ nền tảng lật sách FlipBuilder của `caodaibanchinhdao.net` và đóng gói thành tệp PDF hoàn chỉnh qua thư viện `pdf-lib` tại [`scripts/download-flipbooks.mjs`](scripts/download-flipbooks.mjs).
+    + Tải và đóng gói thành công 2 bộ tài liệu quý vào thư mục [`tai-lieu-pdf/`](tai-lieu-pdf/) và đồng bộ vào [`apps/web/public/scans/`](apps/web/public/scans/):
+      1. **Tài Liệu Lễ Nhạc Đường** (47 trang, độ phân giải gốc 1200x1553, dung lượng 15.16 MB): [`tai-lieu-pdf/tai-lieu-le-nhac-duong.pdf`](tai-lieu-pdf/tai-lieu-le-nhac-duong.pdf)
+      2. **Tài Liệu Nguyện Vái Lạy - Hội Thánh Ban Hành** (60 trang, độ phân giải gốc 800x1075, dung lượng 2.97 MB): [`tai-lieu-pdf/tai-lieu-nguyen-vai-lay.pdf`](tai-lieu-pdf/tai-lieu-nguyen-vai-lay.pdf)
+    + Hai file PDF được tạo với độ phân giải và tỷ lệ trang gốc 100%, bảo toàn tính chân thực của tài liệu scan Ban Chỉnh Đạo theo đúng tôn chỉ tại [`AGENTS.md`](AGENTS.md).
+
 ## 4. Kế hoạch tiếp theo
 
 1. **Quy ước vận hành máy chủ cục bộ:** AI Assistant **không tự ý chạy tiến trình dev server ngầm** (daemon); để người dùng toàn quyền tự bật/tắt máy chủ (`npm run dev --workspace=apps/web`) tại terminal cá nhân nhằm tránh xung đột cổng `3000`.
