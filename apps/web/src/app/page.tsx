@@ -189,20 +189,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Cam Kết Tôn Trọng Nguyên Tác: Góc vuông phẳng trang nhã */}
-      <section className="bg-heritage-wood text-heritage-paper border border-heritage-border p-6 sm:p-8 space-y-4">
+      {/* Cam Kết Tôn Trọng Nguyên Tác: Góc vuông phẳng trang nhã, tông gỗ mun ấm cúng cả ngày lẫn đêm */}
+      <section className="bg-[#231812] text-[#EDE6DE] dark:bg-[#191512] dark:text-[#EDE6DE] border border-heritage-border p-6 sm:p-8 space-y-4">
         <div className="flex items-center space-x-2">
           <Sparkles className="w-5 h-5 text-caodai-ochre" />
-          <h3 className="text-xl font-serif font-bold tracking-tight">
+          <h3 className="text-xl font-serif font-bold tracking-tight text-[#FDFBF7]">
             Tôn Chỉ Bảo Tồn Tư Liệu & Đạo Pháp
           </h3>
         </div>
 
-        <p className="text-sm text-heritage-paper/90 leading-relaxed max-w-4xl font-normal">
+        <p className="text-sm text-[#EDE6DE]/90 leading-relaxed max-w-4xl font-normal">
           Mỗi bài kinh văn, tài liệu lịch sử hay thông tin địa danh lưu trữ trên thư viện đều được đối chiếu cẩn trọng với các ấn bản in xưa và tài liệu lưu trữ chính thức. Bản scan tư liệu gốc luôn được đính kèm song song để độc giả có thể tự mình tra cứu, kiểm chứng và bảo đảm tính trung thực của văn bản tiền nhân để lại.
         </p>
 
-        <div className="pt-2 flex flex-wrap gap-6 text-xs text-heritage-paper/80 border-t border-heritage-paper/20 font-medium">
+        <div className="pt-2 flex flex-wrap gap-6 text-xs text-[#EDE6DE]/80 border-t border-[#EDE6DE]/15 font-medium">
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-caodai-ochre" />
             <span><strong>Phái Thái:</strong> Phật giáo - Từ Bi</span>
@@ -215,7 +215,7 @@ export default function HomePage() {
             <span className="w-2.5 h-2.5 rounded-full bg-caodai-vermilion" />
             <span><strong>Phái Ngọc:</strong> Nho giáo - Công Bình</span>
           </div>
-          <div className="flex items-center space-x-1.5 ml-auto text-heritage-paper/70">
+          <div className="flex items-center space-x-1.5 ml-auto text-[#EDE6DE]/70">
             <BookMarked className="w-4 h-4" />
             <span>Vạn Thù Quy Nhất Bản</span>
           </div>
