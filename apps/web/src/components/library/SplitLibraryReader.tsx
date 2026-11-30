@@ -509,7 +509,6 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   const [showEditionInfo, setShowEditionInfo] = useState<boolean>(false);
   const [mobileTab, setMobileTab] = useState<'TEXT' | 'SCAN'>('TEXT');
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
-  const [copiedCitation, setCopiedCitation] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [readingMode, setReadingMode] = useState<'PAGINATED' | 'SCROLL'>(
     fallbackDoc.hideScanComparison ? 'PAGINATED' : 'SCROLL',
@@ -790,22 +789,6 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [readingMode, paginatedPages.length]);
-
-  const citationText = `${document.title} — ${currentEdition?.editionLabel ?? ''} — Mục: ${
-    activeSectionDetail?.title ?? ''
-  }${
-    activeSectionDetail?.printedPageLabel
-      ? `, Trang in ${activeSectionDetail.printedPageLabel}`
-      : ''
-  }${activePdfPage ? ` (PDF trang ${activePdfPage})` : ''}.`;
-
-  const handleCopyCitation = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(citationText);
-      setCopiedCitation(true);
-      setTimeout(() => setCopiedCitation(false), 2000);
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -1304,13 +1287,13 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                             type="button"
                             disabled={safePageIdx === 0}
                             onClick={() => setCurrentPageIdx((p) => Math.max(0, p - 1))}
-                            className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment/60 px-3 py-1.5 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
+                            className="inline-flex items-center gap-2 border border-heritage-border bg-heritage-parchment/60 px-4 py-2.5 text-sm font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
                           >
                             <ChevronLeft className="h-4 w-4" />
                             <span>Trang trước</span>
                           </button>
 
-                          <span className="text-xs font-semibold text-heritage-muted dark:text-heritage-dark-muted">
+                          <span className="text-sm font-semibold text-heritage-muted dark:text-heritage-dark-muted">
                             Trang {safePageIdx + 1} / {paginatedPages.length}
                           </span>
 
@@ -1320,7 +1303,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                             onClick={() =>
                               setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1))
                             }
-                            className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-caodai-ochre px-3 py-1.5 text-xs font-semibold text-white hover:bg-caodai-ochre/90 disabled:border-heritage-border disabled:bg-heritage-parchment/60 disabled:text-heritage-muted disabled:opacity-40 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood"
+                            className="inline-flex items-center gap-2 border border-caodai-ochre bg-caodai-ochre px-4 py-2.5 text-sm font-semibold text-white hover:bg-caodai-ochre/90 disabled:border-heritage-border disabled:bg-heritage-parchment/60 disabled:text-heritage-muted disabled:opacity-40 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood"
                           >
                             <span>Trang sau</span>
                             <ChevronRight className="h-4 w-4" />
@@ -1354,59 +1337,40 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                   </div>
                 )}
 
-                {/* Trích dẫn nguồn */}
-                <div className="border-t border-heritage-border pt-4 dark:border-heritage-dark-border">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-heritage-muted dark:text-heritage-dark-muted">
-                      Trích dẫn nguồn đối chiếu
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyCitation}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-caodai-ochre hover:underline dark:text-caodai-yellow"
-                    >
-                      {copiedCitation ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Đã sao chép</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Sao chép trích dẫn</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <p className="mt-1.5 text-xs italic text-heritage-muted dark:text-heritage-dark-muted">
-                    {citationText}
-                  </p>
-                </div>
-
-                {/* Điều hướng Bài trước / Bài sau */}
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-heritage-border pt-4 dark:border-heritage-dark-border">
+                {/* Điều hướng Chuyển mục Trước / Sau */}
+                <div className="mt-6 grid grid-cols-1 gap-3 border-t border-heritage-border pt-6 sm:grid-cols-2 sm:gap-4 dark:border-heritage-dark-border">
                   <button
                     type="button"
                     disabled={!prevSection}
                     onClick={() => prevSection && setActiveSectionId(prevSection.id)}
-                    className="inline-flex items-center gap-1.5 border border-heritage-border px-3 py-2 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 min-w-0 dark:border-heritage-dark-border dark:text-heritage-dark-ink"
+                    className="group flex items-center gap-3 border border-heritage-border bg-heritage-parchment/40 px-4 py-3.5 text-left transition-colors hover:border-caodai-ochre hover:bg-heritage-parchment disabled:opacity-40 min-w-0 sm:px-5 sm:py-4 dark:border-heritage-dark-border dark:bg-heritage-dark-surface/40 dark:hover:bg-heritage-dark-surface"
                   >
-                    <ChevronLeft className="h-4 w-4 shrink-0 text-caodai-ochre dark:text-caodai-yellow" />
-                    <span className="truncate">
-                      {prevSection ? getCleanSectionTitle(prevSection.title) : 'Đầu sách'}
-                    </span>
+                    <ChevronLeft className="h-5 w-5 shrink-0 text-caodai-ochre transition-transform group-hover:-translate-x-0.5 dark:text-caodai-yellow" />
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-heritage-muted dark:text-heritage-dark-muted">
+                        Mục trước
+                      </span>
+                      <span className="mt-0.5 block truncate font-serif text-sm font-bold text-heritage-ink sm:text-base dark:text-heritage-dark-ink">
+                        {prevSection ? getCleanSectionTitle(prevSection.title) : 'Đầu sách'}
+                      </span>
+                    </div>
                   </button>
 
                   <button
                     type="button"
                     disabled={!nextSection}
                     onClick={() => nextSection && setActiveSectionId(nextSection.id)}
-                    className="inline-flex items-center justify-end gap-1.5 border border-heritage-border px-3 py-2 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 min-w-0 text-right dark:border-heritage-dark-border dark:text-heritage-dark-ink"
+                    className="group flex items-center justify-end gap-3 border border-caodai-ochre/70 bg-heritage-parchment/70 px-4 py-3.5 text-right transition-colors hover:border-caodai-vermilion hover:bg-caodai-vermilion hover:text-white disabled:border-heritage-border disabled:bg-heritage-parchment/40 disabled:opacity-40 min-w-0 sm:px-5 sm:py-4 dark:border-caodai-yellow/60 dark:bg-heritage-dark-surface/70 dark:hover:border-caodai-vermilion dark:hover:bg-caodai-vermilion"
                   >
-                    <span className="truncate">
-                      {nextSection ? getCleanSectionTitle(nextSection.title) : 'Cuối sách'}
-                    </span>
-                    <ChevronRight className="h-4 w-4 shrink-0 text-caodai-ochre dark:text-caodai-yellow" />
+                    <div className="min-w-0 flex-1 text-right">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-caodai-ochre group-hover:text-white/90 dark:text-caodai-yellow">
+                        Mục tiếp theo
+                      </span>
+                      <span className="mt-0.5 block truncate font-serif text-sm font-bold text-heritage-ink group-hover:text-white sm:text-base dark:text-heritage-dark-ink">
+                        {nextSection ? getCleanSectionTitle(nextSection.title) : 'Cuối sách'}
+                      </span>
+                    </div>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-caodai-ochre transition-transform group-hover:translate-x-0.5 group-hover:text-white dark:text-caodai-yellow" />
                   </button>
                 </div>
               </>
