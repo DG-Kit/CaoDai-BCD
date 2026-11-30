@@ -241,6 +241,29 @@ function renderScriptureMarkdown(
       );
       continue;
     }
+    const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const [, altText, imgSrc] = imgMatch;
+      elements.push(
+        <figure
+          key={idx}
+          className="my-5 mx-auto max-w-md border border-heritage-border bg-white p-3 text-center dark:border-heritage-dark-border"
+        >
+          <img
+            src={imgSrc}
+            alt={altText}
+            className="mx-auto h-auto max-w-full"
+            loading="lazy"
+          />
+          {altText && (
+            <figcaption className="mt-2 text-xs italic text-heritage-muted">
+              {altText}
+            </figcaption>
+          )}
+        </figure>,
+      );
+      continue;
+    }
     if (line.startsWith('- ')) {
       const itemText = line.replace('- ', '');
       elements.push(
@@ -683,7 +706,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
       <div className="border border-heritage-border bg-heritage-paper p-5 sm:p-6 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href={isDocumentDomain ? '/le-nhac-duong' : '/library'}
+            href={isDocumentDomain ? '/tai-lieu' : '/library'}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre hover:underline dark:text-caodai-yellow"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

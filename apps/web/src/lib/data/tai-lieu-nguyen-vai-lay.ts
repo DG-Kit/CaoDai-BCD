@@ -23,7 +23,7 @@ export const TAI_LIEU_NGUYEN_VAI_LAY_SECTIONS: RawSectionDef[] = [
     "pdfPageStart": 6,
     "pdfPageEnd": 7,
     "printedPageLabel": "6–7",
-    "contentMarkdown": "## CÁCH BẮT ẤN TÝ.\n\n[Hình minh họa cách bắt Ấn Tý:]\n- **Hình 1**: Bàn tay trái mở ngửa, ghi vị trí các khuyết: `Dần` (gốc ngón trỏ), `Tý` (gốc ngón áp).\n- **Hình 2**: Ngón cái tay trái bấm vào gốc ngón áp (`Tý`).\n- **Hình 3**: Bàn tay trái nắm lại.\n- **Hình 4** `(ẤN TÝ)`: Bàn tay mặt nắm bao ngoài bàn tay trái, ngón cái tay mặt bấm vào khuyết `Dần`.\n- **Hình 5** `(khi lạy)`: Hai bàn tay xòe ra úp xuống, hai ngón cái gài tréo nhau (tay trái ở dưới, tay mặt ở trên).\n\n*(Trang in: 6)*"
+    "contentMarkdown": "## CÁCH BẮT ẤN TÝ.\n\n![Minh họa Cách Bắt Ấn Tý (Hình 1 – Hình 5)](/images/cach-bat-an-ty.jpg)\n- **Hình 1**: Bàn tay trái mở ngửa, ghi vị trí các khuyết: `Dần` (gốc ngón trỏ), `Tý` (gốc ngón áp).\n- **Hình 2**: Ngón cái tay trái bấm vào gốc ngón áp (`Tý`).\n- **Hình 3**: Bàn tay trái nắm lại.\n- **Hình 4** `(ẤN TÝ)`: Bàn tay mặt nắm bao ngoài bàn tay trái, ngón cái tay mặt bấm vào khuyết `Dần`.\n- **Hình 5** `(khi lạy)`: Hai bàn tay xòe ra úp xuống, hai ngón cái gài tréo nhau (tay trái ở dưới, tay mặt ở trên).\n\n*(Trang in: 6)*"
   },
   {
     "slug": "nvl-4-4-cach-thuc-ve-nguyen-vai-lay",

@@ -32,7 +32,7 @@ export default function HomePage() {
       title: 'Tài Liệu',
       description: 'Kho tài liệu chuyên biệt: các văn bản hướng dẫn, kỷ yếu, tài liệu Lễ Nhạc Đường, nghi thức thiết đàn và hành lễ.',
       icon: FileText,
-      href: '/le-nhac-duong',
+      href: '/tai-lieu',
       tag: 'Tư Liệu',
       highlights: ['Văn bản & Kỷ yếu', 'Nghi thức & Hướng dẫn', 'Tài liệu chuyên biệt'],
     },

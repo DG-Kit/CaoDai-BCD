@@ -26,7 +26,7 @@ export function Navbar() {
   const navLinks = [
     { href: '/', label: 'Trang Chủ', icon: Home },
     { href: '/library', label: 'Kinh Sách', icon: BookOpen },
-    { href: '/le-nhac-duong', label: 'Tài Liệu', icon: FileText },
+    { href: '/tai-lieu', label: 'Tài Liệu', icon: FileText },
     { href: '/calendar', label: 'Lịch Đạo', icon: Calendar },
     { href: '/to-dinh', label: 'Tòa Thánh Bến Tre', icon: MapPin },
     { href: '/composer', label: 'Soạn Sớ Văn', icon: FileEdit },
