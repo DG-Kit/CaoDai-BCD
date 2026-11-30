@@ -17,7 +17,6 @@ import {
   Sparkles,
   Music,
 } from 'lucide-react';
-import { ThienNhanPortrait } from '@/components/ThienNhan';
 
 export default function HomePage() {
   const categories = [
@@ -73,55 +72,39 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-      {/* Khối Banner Đầu Trang: Kiến Trúc Phẳng Nguyên Khối, Không Bo Tròn, Không Card Chồng Card */}
+      {/* Khối Banner Đầu Trang: Kiến Trúc Phẳng Nguyên Khối, Khoáng Đạt, Không Card Chồng Card */}
       <section className="border border-heritage-border bg-heritage-paper p-6 sm:p-10 lg:p-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Cột Nội Dung Bên Trái */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-5">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 border border-heritage-border bg-heritage-parchment text-xs font-semibold tracking-wider uppercase text-caodai-ochre">
-              <span>Đại Đạo Tam Kỳ Phổ Độ • Thư Viện Tư Liệu Truyền Thống</span>
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-heritage-wood leading-tight">
-              Gìn giữ và lưu truyền di sản kinh văn, đạo sử Cao Đài
-            </h1>
-
-            <p className="text-base sm:text-lg text-heritage-woodLight leading-relaxed font-normal">
-              Không gian lưu trữ, số hóa và phục vụ đồng đạo cùng quý độc giả tra cứu kinh sách, lịch Đạo, hệ thống Thánh sở và tư liệu lịch sử với nguồn gốc rõ ràng, tôn trọng nguyên tác.
-            </p>
-
-            {/* Thanh Tìm Kiếm Nhanh: Tích hợp Uiverse Input & Button */}
-            <div className="pt-2 max-w-2xl">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div className="uiverse-search-group flex-1">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="uiverse-search-icon">
-                    <g>
-                      <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z" />
-                    </g>
-                  </svg>
-                  <input
-                    className="uiverse-search-input"
-                    type="search"
-                    placeholder="Tìm tên bài kinh, thánh ngôn, ngày lễ, địa danh..."
-                  />
-                </div>
-                <button type="button" className="uiverse-shine-button shrink-0">
-                  Tra cứu
-                </button>
-              </div>
-            </div>
+        <div className="max-w-4xl space-y-5">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 border border-heritage-border bg-heritage-parchment text-xs font-semibold tracking-wider uppercase text-caodai-ochre">
+            <span>Đại Đạo Tam Kỳ Phổ Độ • Thư Viện Tư Liệu Truyền Thống</span>
           </div>
 
-          {/* Cột Bức Họa Thiên Nhãn: Hiển thị trực tiếp, trang trọng, không bọc thêm card phụ */}
-          <div className="lg:col-span-5 xl:col-span-4 flex flex-col items-center justify-center">
-            <ThienNhanPortrait className="w-48 h-48 sm:w-56 sm:h-56" />
-            <div className="mt-4 text-center space-y-1">
-              <span className="block font-serif font-bold text-base text-heritage-wood">
-                Thiên Nhãn Thầy Ngự
-              </span>
-              <span className="block text-xs text-heritage-woodLight italic">
-                &ldquo;Thầy là các con, các con là Thầy&rdquo;
-              </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-heritage-wood leading-tight">
+            Gìn giữ và lưu truyền di sản kinh văn, đạo sử Cao Đài
+          </h1>
+
+          <p className="text-base sm:text-lg text-heritage-woodLight leading-relaxed font-normal max-w-3xl">
+            Không gian lưu trữ, số hóa và phục vụ đồng đạo cùng quý độc giả tra cứu kinh sách, lịch Đạo, hệ thống Thánh sở và tư liệu lịch sử với nguồn gốc rõ ràng, tôn trọng nguyên tác.
+          </p>
+
+          {/* Thanh Tìm Kiếm Nhanh: Tích hợp Uiverse Input & Button */}
+          <div className="pt-2 max-w-2xl">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="uiverse-search-group flex-1">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="uiverse-search-icon">
+                  <g>
+                    <path d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z" />
+                  </g>
+                </svg>
+                <input
+                  className="uiverse-search-input"
+                  type="search"
+                  placeholder="Tìm tên bài kinh, thánh ngôn, ngày lễ, địa danh..."
+                />
+              </div>
+              <button type="button" className="uiverse-shine-button shrink-0">
+                Tra cứu
+              </button>
             </div>
           </div>
         </div>
