@@ -272,6 +272,7 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
   - **Tối ưu Tốc Độ Tải Trang & Tinh Giản Giao Diện Trang Chủ (2026-11-30):**
     + Lược bỏ hoàn toàn cột hiển thị bức họa Thiên Nhãn Thầy Ngự tại Hero Banner trang chủ [`apps/web/src/app/page.tsx`](apps/web/src/app/page.tsx) theo yêu cầu định vị phù hợp; bố cục Banner trở nên khoáng đạt, cân xứng và tinh giản.
     + Xóa bỏ tệp `apps/web/src/app/loading.tsx` ở cấp gốc (tránh chặn hiển thị trang chủ bằng màn hình chờ Suspense không cần thiết), giúp trang chủ hiển thị tức thì (0ms) ngay khi truy cập lần đầu. Kích thước First Load JS trang chủ giảm còn 96.2 kB.
+    + Sửa lỗi chói mắt ở giao diện tối (Dark Mode) tại khối "Tôn Chỉ Bảo Tồn Tư Liệu & Đạo Pháp": Cố định tông nền gỗ mun trầm (`#231812` ở chế độ sáng, `#191512` ở chế độ tối) và chữ ngà dịu mắt (`#EDE6DE`), loại bỏ hoàn toàn hiện tượng khối này bị đảo ngược thành màu trắng toát gây lóa mắt ban đêm.
     + Các hiệu ứng chuyển trang 3 chấm Tam Giáo vẫn hoạt động trơn tru khi nhấp điều hướng nhờ [`NavigationLoader.tsx`](apps/web/src/components/NavigationLoader.tsx) và các `loading.tsx` ở từng phân hệ con.
   - **Tối ưu Thanh Điều Hướng Header (2026-11-27):**
     + Rút gọn nhãn menu theo yêu cầu: "Lịch Đạo & Ngày Chay" → "Lịch Đạo", "Đạo Sử & Khảo Cứu" → "Đạo Sử".
