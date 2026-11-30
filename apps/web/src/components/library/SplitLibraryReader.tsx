@@ -10,7 +10,6 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   Copy,
   ExternalLink,
   Eye,
@@ -1088,27 +1087,24 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                 <button
                   type="button"
                   onClick={() => setMobileTocOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-parchment/70 px-2 py-1 text-[11px] font-semibold text-heritage-ink hover:border-caodai-ochre lg:hidden dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
+                  className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment/70 px-2.5 py-1 text-[11px] font-semibold text-heritage-ink transition-all duration-200 hover:border-caodai-ochre active:scale-95 lg:hidden dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
                   aria-expanded={mobileTocOpen}
                 >
-                  {mobileTocOpen ? (
-                    <>
-                      <span>Thu gọn</span>
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    </>
-                  ) : (
-                    <>
-                      <span>Mở rộng</span>
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    </>
-                  )}
+                  <span>{mobileTocOpen ? 'Thu gọn' : 'Mở rộng'}</span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      mobileTocOpen ? 'rotate-180' : 'rotate-0'
+                    }`}
+                  />
                 </button>
               </div>
-              <nav
-                className={`${
-                  mobileTocOpen ? 'block' : 'hidden lg:block'
-                } mt-3 max-h-[500px] lg:max-h-[calc(100vh-12rem)] space-y-0.5 overflow-y-auto pr-1`}
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-rows-[1fr] lg:opacity-100 ${
+                  mobileTocOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
               >
+                <nav className="overflow-hidden">
+                  <div className="mt-3 max-h-[420px] lg:max-h-[calc(100vh-12rem)] space-y-0.5 overflow-y-auto pr-1">
                 {sections.map((sec) => {
                   const isActive = sec.id === activeSectionId;
                   const parent = sec.parentId ? sections.find((s) => s.id === sec.parentId) : null;
@@ -1144,7 +1140,9 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                     </button>
                   );
                 })}
-              </nav>
+                  </div>
+                </nav>
+              </div>
             </div>
           </aside>
         )}

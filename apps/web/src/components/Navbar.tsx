@@ -91,22 +91,39 @@ export function Navbar() {
             <span>Giới Thiệu</span>
           </Link>
 
-          {/* Nút Hamburger Toggle Mobile */}
+          {/* Nút Hamburger Toggle Mobile với hiệu ứng chuyển icon & nhấn mượt */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu điều hướng'}
-            className="md:hidden p-2 rounded-lg border border-heritage-border bg-heritage-parchment text-heritage-wood transition-colors"
+            aria-expanded={mobileMenuOpen}
+            className="md:hidden relative w-9 h-9 flex items-center justify-center rounded-lg border border-heritage-border bg-heritage-parchment text-heritage-wood transition-all duration-200 hover:border-caodai-ochre active:scale-95"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            <Menu
+              className={`w-5 h-5 absolute transition-all duration-200 ease-out ${
+                mobileMenuOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
+              }`}
+            />
+            <X
+              className={`w-5 h-5 absolute transition-all duration-200 ease-out ${
+                mobileMenuOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
+              }`}
+            />
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-heritage-border bg-heritage-paper px-4 pt-3 pb-6 shadow-lg animate-in slide-in-from-top-2 duration-150">
-          <div className="space-y-1">
+      {/* Mobile Navigation Drawer: Đóng/mở mượt theo grid-rows + opacity */}
+      <div
+        className={`md:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileMenuOpen
+            ? 'grid-rows-[1fr] opacity-100 border-t border-heritage-border shadow-lg'
+            : 'grid-rows-[0fr] opacity-0 pointer-events-none'
+        } bg-heritage-paper`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        <div className="overflow-hidden">
+          <div className="px-4 pt-3 pb-6 space-y-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = pathname === link.href;
@@ -115,7 +132,7 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center space-x-3 px-3.5 py-3 rounded-lg text-sm font-semibold transition-colors ${
+                  className={`flex items-center space-x-3 px-3.5 py-3 rounded-lg text-sm font-semibold transition-all duration-150 active:scale-[0.98] ${
                     isActive
                       ? 'bg-heritage-wood text-heritage-paper font-bold'
                       : 'text-heritage-wood hover:bg-heritage-parchment'
@@ -141,7 +158,7 @@ export function Navbar() {
             </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

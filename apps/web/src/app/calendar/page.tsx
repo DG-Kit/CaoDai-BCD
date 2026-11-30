@@ -253,13 +253,13 @@ export default function CalendarPage() {
       </div>
 
       {/* 2. BẢNG LỊCH THÁNG (BẢNG LƯỚI NGUYÊN KHỐI ARCHITECTURAL GRID) */}
-      <section className="bg-heritage-paper border border-heritage-border p-2 sm:p-3 flex-1 flex flex-col justify-between overflow-hidden">
+      <section className="bg-heritage-paper border border-heritage-border p-1.5 sm:p-3 flex-1 flex flex-col justify-between overflow-hidden">
         {/* Hàng Tiêu Đề 7 Ngày Trong Tuần */}
-        <div className="grid grid-cols-7 text-center pb-2 border-b border-heritage-border mb-2">
+        <div className="grid grid-cols-7 text-center pb-1.5 sm:pb-2 border-b border-heritage-border mb-1.5 sm:mb-2">
           {WEEKDAYS.map((wd, idx) => (
             <div
               key={wd}
-              className={`text-xs sm:text-sm uppercase tracking-wider py-1.5 ${
+              className={`text-[11px] sm:text-sm uppercase tracking-wider py-1 sm:py-1.5 ${
                 idx === 6
                   ? 'text-caodai-vermilion font-bold'
                   : idx === 5
@@ -279,7 +279,7 @@ export default function CalendarPage() {
           {Array.from({ length: startDayOffset }).map((_, i) => (
             <div
               key={`empty-${i}`}
-              className="min-h-[96px] sm:min-h-[112px] lg:min-h-[120px] bg-heritage-subtle/40 border border-dashed border-heritage-border/60"
+              className="min-h-[72px] sm:min-h-[112px] lg:min-h-[120px] bg-heritage-subtle/40 border border-dashed border-heritage-border/60"
             />
           ))}
 
