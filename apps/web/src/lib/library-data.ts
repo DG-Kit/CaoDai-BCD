@@ -157,9 +157,9 @@ export const FALLBACK_CATEGORIES: LibraryCategory[] = [
     id: 'cat-7',
     parentId: null,
     slug: 'tai-lieu-le-nhac-duong',
-    name: 'Tài Liệu Lễ Nhạc Đường',
+    name: 'Tài Liệu',
     description:
-      'Tài liệu chuyên biệt của Lễ Nhạc Đường: các bài Thài Xuân, Thài Nam, cổ nhạc, nghi thức thiết đàn và hành lễ tại Đền Thánh.',
+      'Kho tài liệu chuyên biệt: các văn bản hướng dẫn, kỷ yếu, tài liệu Lễ Nhạc Đường, nghi thức thiết đàn và hành lễ.',
     domain: 'LE_NHAC_DUONG',
     displayOrder: 8,
     publishedDocumentCount: 0,

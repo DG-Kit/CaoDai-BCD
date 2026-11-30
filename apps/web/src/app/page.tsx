@@ -15,7 +15,7 @@ import {
   Search,
   BookMarked,
   Sparkles,
-  Music,
+  FileText,
 } from 'lucide-react';
 
 export default function HomePage() {
@@ -29,12 +29,12 @@ export default function HomePage() {
       highlights: ['Kinh Cúng Tứ Thời', 'Thánh Ngôn & Thánh Giáo', 'Bản scan đối chiếu'],
     },
     {
-      title: 'Tài Liệu Lễ Nhạc Đường',
-      description: 'Kho tài liệu chuyên biệt về Lễ Nhạc Đường: các bài Thài Xuân, Thài Nam, cổ nhạc, nghi thức thiết đàn và hướng dẫn hành lễ.',
-      icon: Music,
+      title: 'Tài Liệu',
+      description: 'Kho tài liệu chuyên biệt: các văn bản hướng dẫn, kỷ yếu, tài liệu Lễ Nhạc Đường, nghi thức thiết đàn và hành lễ.',
+      icon: FileText,
       href: '/le-nhac-duong',
-      tag: 'Lễ Nhạc',
-      highlights: ['Thài Xuân & Thài Nam', 'Nghi thức hành lễ', 'Tài liệu Lễ Nhạc Đường'],
+      tag: 'Tư Liệu',
+      highlights: ['Văn bản & Kỷ yếu', 'Nghi thức & Hướng dẫn', 'Tài liệu chuyên biệt'],
     },
     {
       title: 'Lịch Đạo & Ngày Ăn Chay',
