@@ -519,6 +519,15 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
     DEFAULT_BELL_MARKERS,
   );
   const fullscreenContentRef = useRef<HTMLDivElement | null>(null);
+  const readingPaneRef = useRef<HTMLElement | null>(null);
+
+  const scrollToReadingStart = () => {
+    if (isFullscreen) {
+      fullscreenContentRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      readingPaneRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   // Nạp dữ liệu đánh dấu chuông tùy chỉnh từ localStorage
   useEffect(() => {
@@ -780,9 +789,17 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.key === 'ArrowRight') {
-        setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1));
+        setCurrentPageIdx((p) => {
+          const next = Math.min(paginatedPages.length - 1, p + 1);
+          if (next !== p) scrollToReadingStart();
+          return next;
+        });
       } else if (e.key === 'ArrowLeft') {
-        setCurrentPageIdx((p) => Math.max(0, p - 1));
+        setCurrentPageIdx((p) => {
+          const prev = Math.max(0, p - 1);
+          if (prev !== p) scrollToReadingStart();
+          return prev;
+        });
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -1149,7 +1166,8 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
 
         {/* 2. Khung Bản Văn Điện Tử */}
         <section
-          className={`${hideScan || mobileTab === 'TEXT' ? 'block' : 'hidden lg:block'} ${
+          ref={readingPaneRef}
+          className={`scroll-mt-24 ${hideScan || mobileTab === 'TEXT' ? 'block' : 'hidden lg:block'} ${
             showToc && effectiveShowScan
               ? 'lg:col-span-5'
               : showToc || effectiveShowScan
@@ -1284,7 +1302,10 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                           <button
                             type="button"
                             disabled={safePageIdx === 0}
-                            onClick={() => setCurrentPageIdx((p) => Math.max(0, p - 1))}
+                            onClick={() => {
+                              setCurrentPageIdx((p) => Math.max(0, p - 1));
+                              scrollToReadingStart();
+                            }}
                             className="inline-flex items-center gap-2 border border-heritage-border bg-heritage-parchment/60 px-4 py-2.5 text-sm font-semibold text-heritage-ink hover:border-caodai-ochre disabled:opacity-40 dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
                           >
                             <ChevronLeft className="h-4 w-4" />
@@ -1298,9 +1319,10 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                           <button
                             type="button"
                             disabled={safePageIdx >= paginatedPages.length - 1}
-                            onClick={() =>
-                              setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1))
-                            }
+                            onClick={() => {
+                              setCurrentPageIdx((p) => Math.min(paginatedPages.length - 1, p + 1));
+                              scrollToReadingStart();
+                            }}
                             className="inline-flex items-center gap-2 border border-caodai-ochre bg-caodai-ochre px-4 py-2.5 text-sm font-semibold text-white hover:bg-caodai-ochre/90 disabled:border-heritage-border disabled:bg-heritage-parchment/60 disabled:text-heritage-muted disabled:opacity-40 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood"
                           >
                             <span>Trang sau</span>
@@ -1340,7 +1362,12 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                   <button
                     type="button"
                     disabled={!prevSection}
-                    onClick={() => prevSection && setActiveSectionId(prevSection.id)}
+                    onClick={() => {
+                      if (prevSection) {
+                        setActiveSectionId(prevSection.id);
+                        scrollToReadingStart();
+                      }
+                    }}
                     className="group flex items-center gap-3 border border-heritage-border bg-heritage-parchment/40 px-4 py-3.5 text-left transition-colors hover:border-caodai-ochre hover:bg-heritage-parchment disabled:opacity-40 min-w-0 sm:px-5 sm:py-4 dark:border-heritage-dark-border dark:bg-heritage-dark-surface/40 dark:hover:bg-heritage-dark-surface"
                   >
                     <ChevronLeft className="h-5 w-5 shrink-0 text-caodai-ochre transition-transform group-hover:-translate-x-0.5 dark:text-caodai-yellow" />
@@ -1357,7 +1384,12 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                   <button
                     type="button"
                     disabled={!nextSection}
-                    onClick={() => nextSection && setActiveSectionId(nextSection.id)}
+                    onClick={() => {
+                      if (nextSection) {
+                        setActiveSectionId(nextSection.id);
+                        scrollToReadingStart();
+                      }
+                    }}
                     className="group flex items-center justify-end gap-3 border border-caodai-ochre/70 bg-heritage-parchment/70 px-4 py-3.5 text-right transition-colors hover:border-caodai-vermilion hover:bg-caodai-vermilion hover:text-white disabled:border-heritage-border disabled:bg-heritage-parchment/40 disabled:opacity-40 min-w-0 sm:px-5 sm:py-4 dark:border-caodai-yellow/60 dark:bg-heritage-dark-surface/70 dark:hover:border-caodai-vermilion dark:hover:bg-caodai-vermilion"
                   >
                     <div className="min-w-0 flex-1 text-right">
