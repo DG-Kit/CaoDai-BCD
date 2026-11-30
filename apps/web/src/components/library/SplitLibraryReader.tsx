@@ -116,97 +116,204 @@ function renderScriptureMarkdown(
   const isEditing = bellOptions?.isEditing ?? false;
   const inlinePhrases = showBells ? bellOptions?.inlineBellPhrases : undefined;
 
+  const elements: React.ReactNode[] = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const rawLine = lines[i] ?? '';
+    const line = rawLine.trim();
+
+    // Xử lý bảng Markdown (| col1 | col2 |)
+    if (line.startsWith('|') && line.endsWith('|')) {
+      const tableLines: string[] = [];
+      while (i < lines.length && lines[i]!.trim().startsWith('|') && lines[i]!.trim().endsWith('|')) {
+        tableLines.push(lines[i]!.trim());
+        i++;
+      }
+      const parseRow = (rowStr: string) =>
+        rowStr
+          .slice(1, -1)
+          .split('|')
+          .map((cell) => cell.trim());
+
+      const isSeparator = (rowStr: string) => /^\|[\s:-]+(\|[\s:-]+)*\|$/.test(rowStr);
+      const headerRow = tableLines[0] ? parseRow(tableLines[0]) : [];
+      const bodyStartIdx = tableLines[1] && isSeparator(tableLines[1]) ? 2 : 1;
+      const bodyRows = tableLines.slice(bodyStartIdx).filter((r) => !isSeparator(r)).map(parseRow);
+
+      elements.push(
+        <div key={`table-${i}`} className="my-4 overflow-x-auto border border-heritage-border dark:border-heritage-dark-border">
+          <table className="w-full border-collapse text-left text-sm">
+            {headerRow.length > 0 && (
+              <thead className="bg-heritage-parchment/80 dark:bg-heritage-dark-surface/80">
+                <tr>
+                  {headerRow.map((cell, cIdx) => (
+                    <th
+                      key={cIdx}
+                      className="border-b border-r last:border-r-0 border-heritage-border px-3 py-2 font-bold text-heritage-wood dark:border-heritage-dark-border dark:text-heritage-dark-ink"
+                    >
+                      {renderInlineFormatting(cell)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
+            <tbody>
+              {bodyRows.map((row, rIdx) => (
+                <tr
+                  key={rIdx}
+                  className="border-b last:border-b-0 border-heritage-border/70 odd:bg-heritage-paper even:bg-heritage-parchment/25 dark:border-heritage-dark-border/70 dark:odd:bg-heritage-dark-paper dark:even:bg-heritage-dark-surface/25"
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className="border-r last:border-r-0 border-heritage-border/60 px-3 py-2 align-top dark:border-heritage-dark-border/60"
+                    >
+                      {renderInlineFormatting(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
+      );
+      continue;
+    }
+
+    const idx = i;
+    i++;
+
+    if (line === '') {
+      elements.push(<div key={idx} className="h-2" />);
+      continue;
+    }
+    if (line === '---') {
+      elements.push(
+        <hr
+          key={idx}
+          className="my-4 border-t border-heritage-border dark:border-heritage-dark-border"
+        />,
+      );
+      continue;
+    }
+    if (line.startsWith('# ')) {
+      elements.push(
+        <h2
+          key={idx}
+          className="mt-4 font-serif text-xl font-bold uppercase tracking-wide text-caodai-vermilion dark:text-caodai-yellow"
+        >
+          {renderInlineFormatting(line.replace('# ', ''))}
+        </h2>,
+      );
+      continue;
+    }
+    if (line.startsWith('## ')) {
+      elements.push(
+        <h3
+          key={idx}
+          className="mt-5 font-serif text-xl font-bold text-heritage-wood dark:text-heritage-dark-ink"
+        >
+          {renderInlineFormatting(line.replace('## ', ''))}
+        </h3>,
+      );
+      continue;
+    }
+    if (line.startsWith('### ')) {
+      elements.push(
+        <h4
+          key={idx}
+          className="mt-5 font-serif text-lg font-bold uppercase tracking-wide text-caodai-ochre dark:text-caodai-yellow"
+        >
+          {renderInlineFormatting(line.replace('### ', ''))}
+        </h4>,
+      );
+      continue;
+    }
+    if (line.startsWith('> ')) {
+      elements.push(
+        <blockquote
+          key={idx}
+          className="border-l-2 border-caodai-ochre bg-heritage-parchment/40 px-4 py-2 italic text-heritage-ink/90 dark:border-caodai-yellow dark:bg-heritage-dark-surface/40 dark:text-heritage-dark-ink/90"
+        >
+          {renderInlineFormatting(line.replace('> ', ''))}
+        </blockquote>,
+      );
+      continue;
+    }
+    if (line.startsWith('- ')) {
+      const itemText = line.replace('- ', '');
+      elements.push(
+        <div key={idx} className="flex items-start gap-2 pl-2">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-caodai-ochre dark:bg-caodai-yellow" />
+          <span>{renderInlineFormatting(itemText)}</span>
+        </div>,
+      );
+      continue;
+    }
+
+    const isNonVerseLine =
+      line.startsWith('*(Giọng') ||
+      line.startsWith('**(') ||
+      line.startsWith('★') ||
+      line.startsWith('>');
+
+    const isBelled =
+      !isNonVerseLine && !inlinePhrases?.length && (bellOptions?.bellLines.has(idx) ?? false);
+
+    if (isEditing && !isNonVerseLine) {
+      elements.push(
+        <button
+          key={idx}
+          type="button"
+          onClick={() => bellOptions?.onToggleLine?.(idx)}
+          aria-pressed={isBelled}
+          className={`group flex w-full items-start gap-2.5 px-2 py-1 text-left transition-colors ${
+            isBelled
+              ? 'bg-heritage-parchment/80 dark:bg-heritage-dark-surface/80'
+              : 'hover:bg-heritage-parchment/40 dark:hover:bg-heritage-dark-surface/40'
+          }`}
+          title={isBelled ? 'Nhấp để bỏ đánh dấu chuông' : 'Nhấp để đánh dấu đánh chuông'}
+        >
+          <span
+            className={`mt-1.5 shrink-0 transition-opacity ${
+              isBelled
+                ? 'text-caodai-vermilion opacity-100 dark:text-caodai-yellow'
+                : 'text-heritage-muted opacity-30 group-hover:opacity-80 dark:text-heritage-dark-muted'
+            }`}
+          >
+            <BellMalletIcon className="h-4 w-4" active={isBelled} />
+          </span>
+          <span className="flex-1">{renderInlineFormatting(line)}</span>
+        </button>,
+      );
+      continue;
+    }
+
+    if (showBells && isBelled) {
+      elements.push(
+        <div key={idx} className="flex items-start gap-2.5">
+          <span
+            className="mt-1.5 shrink-0 text-caodai-vermilion dark:text-caodai-yellow"
+            title="Câu kinh thỉnh chuông"
+            aria-label="Thỉnh chuông"
+          >
+            <BellMalletIcon className="h-4 w-4" active />
+          </span>
+          <p className="flex-1 font-medium text-heritage-wood dark:text-heritage-dark-ink">
+            {renderInlineFormatting(line, inlinePhrases)}
+          </p>
+        </div>,
+      );
+      continue;
+    }
+
+    elements.push(<p key={idx}>{renderInlineFormatting(line, inlinePhrases)}</p>);
+  }
+
   return (
     <div className={`space-y-2.5 font-serif text-heritage-ink dark:text-heritage-dark-ink ${textClass}`}>
-      {lines.map((rawLine, idx) => {
-        const line = rawLine.trim();
-        if (line === '') {
-          return <div key={idx} className="h-2" />;
-        }
-        if (line === '---') {
-          return (
-            <hr
-              key={idx}
-              className="my-4 border-t border-heritage-border dark:border-heritage-dark-border"
-            />
-          );
-        }
-        if (line.startsWith('### ')) {
-          return (
-            <h4
-              key={idx}
-              className="mt-5 font-serif text-lg font-bold uppercase tracking-wide text-caodai-ochre dark:text-caodai-yellow"
-            >
-              {line.replace('### ', '')}
-            </h4>
-          );
-        }
-        if (line.startsWith('- ')) {
-          const itemText = line.replace('- ', '');
-          return (
-            <div key={idx} className="flex items-start gap-2 pl-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-caodai-ochre dark:bg-caodai-yellow" />
-              <span>{renderInlineFormatting(itemText)}</span>
-            </div>
-          );
-        }
-
-        const isNonVerseLine =
-          line.startsWith('*(Giọng') ||
-          line.startsWith('**(') ||
-          line.startsWith('★') ||
-          line.startsWith('>');
-
-        const isBelled =
-          !isNonVerseLine && !inlinePhrases?.length && (bellOptions?.bellLines.has(idx) ?? false);
-
-        if (isEditing && !isNonVerseLine) {
-          return (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => bellOptions?.onToggleLine?.(idx)}
-              aria-pressed={isBelled}
-              className={`group flex w-full items-start gap-2.5 px-2 py-1 text-left transition-colors ${
-                isBelled
-                  ? 'bg-heritage-parchment/80 dark:bg-heritage-dark-surface/80'
-                  : 'hover:bg-heritage-parchment/40 dark:hover:bg-heritage-dark-surface/40'
-              }`}
-              title={isBelled ? 'Nhấp để bỏ đánh dấu chuông' : 'Nhấp để đánh dấu đánh chuông'}
-            >
-              <span
-                className={`mt-1.5 shrink-0 transition-opacity ${
-                  isBelled
-                    ? 'text-caodai-vermilion opacity-100 dark:text-caodai-yellow'
-                    : 'text-heritage-muted opacity-30 group-hover:opacity-80 dark:text-heritage-dark-muted'
-                }`}
-              >
-                <BellMalletIcon className="h-4 w-4" active={isBelled} />
-              </span>
-              <span className="flex-1">{renderInlineFormatting(line)}</span>
-            </button>
-          );
-        }
-
-        if (showBells && isBelled) {
-          return (
-            <div key={idx} className="flex items-start gap-2.5">
-              <span
-                className="mt-1.5 shrink-0 text-caodai-vermilion dark:text-caodai-yellow"
-                title="Câu kinh thỉnh chuông"
-                aria-label="Thỉnh chuông"
-              >
-                <BellMalletIcon className="h-4 w-4" active />
-              </span>
-              <p className="flex-1 font-medium text-heritage-wood dark:text-heritage-dark-ink">
-                {renderInlineFormatting(line, inlinePhrases)}
-              </p>
-            </div>
-          );
-        }
-
-        return <p key={idx}>{renderInlineFormatting(line, inlinePhrases)}</p>;
-      })}
+      {elements}
     </div>
   );
 }
@@ -285,18 +392,26 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   const [sections, setSections] = useState<LibrarySection[]>(
     fallbackDoc.editions[0]?.sections ?? FALLBACK_SECTIONS,
   );
-  const [activeSectionId, setActiveSectionId] = useState<string>(
-    fallbackDoc.editions[0]?.sections?.[1]?.id ??
-      fallbackDoc.editions[0]?.sections?.[0]?.id ??
-      '',
-  );
+  const initialSection = useMemo(() => {
+    const list = fallbackDoc.editions[0]?.sections ?? FALLBACK_SECTIONS;
+    return (
+      list.find((s) => !s.slug.includes('trang-bia') && Boolean(s.content?.contentMarkdown)) ??
+      list[1] ??
+      list[0] ??
+      null
+    );
+  }, [fallbackDoc]);
+  const [activeSectionId, setActiveSectionId] = useState<string>(initialSection?.id ?? '');
   const [activeSectionDetail, setActiveSectionDetail] = useState<LibrarySection | null>(
-    fallbackDoc.editions[0]?.sections?.[1] ?? fallbackDoc.editions[0]?.sections?.[0] ?? null,
+    initialSection,
   );
+
+  const hideScan = Boolean(document.hideScanComparison);
+  const isDocumentDomain = document.category?.domain === 'LE_NHAC_DUONG' || hideScan;
 
   const [showToc, setShowToc] = useState<boolean>(true);
   const [mobileTocOpen, setMobileTocOpen] = useState<boolean>(true);
-  const [showScan, setShowScan] = useState<boolean>(true);
+  const [showScan, setShowScan] = useState<boolean>(!fallbackDoc.hideScanComparison);
   const [showEditionInfo, setShowEditionInfo] = useState<boolean>(false);
   const [mobileTab, setMobileTab] = useState<'TEXT' | 'SCAN'>('TEXT');
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
@@ -543,6 +658,8 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   const pdfUrlWithPage = pdfFile
     ? `${pdfFile.storagePath}#page=${activePdfPage}&view=FitH`
     : null;
+  const effectiveShowScan = !hideScan && showScan;
+  const showBellControls = !hideScan;
 
   const citationText = `${document.title} — ${currentEdition?.editionLabel ?? ''} — Mục: ${
     activeSectionDetail?.title ?? ''
@@ -566,11 +683,11 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
       <div className="border border-heritage-border bg-heritage-paper p-5 sm:p-6 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
-            href="/library"
+            href={isDocumentDomain ? '/le-nhac-duong' : '/library'}
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre hover:underline dark:text-caodai-yellow"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Quay lại Thư Viện Kinh Sách</span>
+            <span>{isDocumentDomain ? 'Quay lại Kho Tài Liệu' : 'Quay lại Thư Viện Kinh Sách'}</span>
           </Link>
 
           <button
@@ -698,40 +815,44 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
             </button>
           </div>
 
-          {/* Bật/tắt hiển thị icon chuông & chày */}
-          <button
-            type="button"
-            onClick={() => setShowBells((prev) => !prev)}
-            aria-pressed={showBells}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              showBells
-                ? 'border-caodai-ochre bg-heritage-paper text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
-                : 'border-heritage-border bg-heritage-paper text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-muted'
-            }`}
-            title="Bật hoặc tắt hiển thị biểu tượng đánh chuông"
-          >
-            <BellMalletIcon className="h-3.5 w-3.5" active={showBells} />
-            <span>{showBells ? 'Hiện chuông' : 'Ẩn chuông'}</span>
-          </button>
+          {showBellControls && (
+            <>
+              {/* Bật/tắt hiển thị icon chuông & chày */}
+              <button
+                type="button"
+                onClick={() => setShowBells((prev) => !prev)}
+                aria-pressed={showBells}
+                className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  showBells
+                    ? 'border-caodai-ochre bg-heritage-paper text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
+                    : 'border-heritage-border bg-heritage-paper text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-muted'
+                }`}
+                title="Bật hoặc tắt hiển thị biểu tượng đánh chuông"
+              >
+                <BellMalletIcon className="h-3.5 w-3.5" active={showBells} />
+                <span>{showBells ? 'Hiện chuông' : 'Ẩn chuông'}</span>
+              </button>
 
-          {/* Chế độ tự đánh dấu / tùy chỉnh đánh chuông */}
-          <button
-            type="button"
-            onClick={() => {
-              setIsEditingBells((prev) => !prev);
-              setShowBells(true);
-            }}
-            aria-pressed={isEditingBells}
-            className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              isEditingBells
-                ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
-                : 'border-heritage-border bg-heritage-paper text-heritage-ink hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
-            }`}
-            title="Nhấp vào từng câu kinh để đánh dấu hoặc bỏ đánh dấu chuông"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{isEditingBells ? 'Đang đánh dấu chuông' : 'Tùy chỉnh đánh chuông'}</span>
-          </button>
+              {/* Chế độ tự đánh dấu / tùy chỉnh đánh chuông */}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsEditingBells((prev) => !prev);
+                  setShowBells(true);
+                }}
+                aria-pressed={isEditingBells}
+                className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  isEditingBells
+                    ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                    : 'border-heritage-border bg-heritage-paper text-heritage-ink hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+                }`}
+                title="Nhấp vào từng câu kinh để đánh dấu hoặc bỏ đánh dấu chuông"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>{isEditingBells ? 'Đang đánh dấu chuông' : 'Tùy chỉnh đánh chuông'}</span>
+              </button>
+            </>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -747,60 +868,70 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
           </button>
 
           {/* Nút bật/tắt khung Scan trên Desktop */}
-          <button
-            type="button"
-            onClick={() => setShowScan((prev) => !prev)}
-            className="hidden items-center gap-1.5 border border-heritage-border bg-heritage-paper px-3 py-1.5 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre lg:inline-flex dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink"
-          >
-            {showScan ? (
-              <EyeOff className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
-            ) : (
-              <Eye className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
-            )}
-            <span>{showScan ? 'Ẩn bản scan đối chiếu' : 'Hiện bản scan đối chiếu'}</span>
-          </button>
+          {!hideScan && (
+            <button
+              type="button"
+              onClick={() => setShowScan((prev) => !prev)}
+              className="hidden items-center gap-1.5 border border-heritage-border bg-heritage-paper px-3 py-1.5 text-xs font-semibold text-heritage-ink hover:border-caodai-ochre lg:inline-flex dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink"
+            >
+              {showScan ? (
+                <EyeOff className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
+              ) : (
+                <Eye className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
+              )}
+              <span>{showScan ? 'Ẩn bản scan đối chiếu' : 'Hiện bản scan đối chiếu'}</span>
+            </button>
+          )}
 
           {pdfUrlWithPage && (
             <a
               href={pdfUrlWithPage}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3 py-1.5 text-xs font-semibold text-caodai-ochre hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow"
+              title={`Mở tệp PDF gốc (Trang ${activePdfPage})`}
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-bold transition-colors ${
+                hideScan
+                  ? 'border-caodai-ochre bg-caodai-ochre text-white hover:bg-caodai-ochre/90 dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-wood'
+                  : 'border-caodai-ochre bg-heritage-paper text-caodai-ochre hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
+              }`}
             >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>Mở PDF gốc (Trang {activePdfPage})</span>
+              <FileText className="h-3.5 w-3.5" />
+              <span>{hideScan ? 'Xem PDF' : `Mở PDF gốc (Trang ${activePdfPage})`}</span>
+              <ExternalLink className="h-3 w-3 opacity-80" />
             </a>
           )}
         </div>
       </div>
 
       {/* Thanh Chuyển Tab trên Mobile (< lg) */}
-      <div className="grid grid-cols-2 border border-heritage-border lg:hidden dark:border-heritage-dark-border">
-        <button
-          type="button"
-          onClick={() => setMobileTab('TEXT')}
-          className={`flex items-center justify-center gap-2 py-2.5 text-xs font-bold uppercase tracking-wider ${
-            mobileTab === 'TEXT'
-              ? 'bg-caodai-vermilion text-white'
-              : 'bg-heritage-paper text-heritage-ink dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
-          }`}
-        >
-          <BookOpen className="h-4 w-4" />
-          <span>Bản Văn Số Hóa</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setMobileTab('SCAN')}
-          className={`flex items-center justify-center gap-2 py-2.5 text-xs font-bold uppercase tracking-wider ${
-            mobileTab === 'SCAN'
-              ? 'bg-caodai-vermilion text-white'
-              : 'bg-heritage-paper text-heritage-ink dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
-          }`}
-        >
-          <FileText className="h-4 w-4" />
-          <span>Bản Scan Gốc</span>
-        </button>
-      </div>
+      {!hideScan && (
+        <div className="grid grid-cols-2 border border-heritage-border lg:hidden dark:border-heritage-dark-border">
+          <button
+            type="button"
+            onClick={() => setMobileTab('TEXT')}
+            className={`flex items-center justify-center gap-2 py-2.5 text-xs font-bold uppercase tracking-wider ${
+              mobileTab === 'TEXT'
+                ? 'bg-caodai-vermilion text-white'
+                : 'bg-heritage-paper text-heritage-ink dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+            }`}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>Bản Văn Số Hóa</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('SCAN')}
+            className={`flex items-center justify-center gap-2 py-2.5 text-xs font-bold uppercase tracking-wider ${
+              mobileTab === 'SCAN'
+                ? 'bg-caodai-vermilion text-white'
+                : 'bg-heritage-paper text-heritage-ink dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+            }`}
+          >
+            <FileText className="h-4 w-4" />
+            <span>Bản Scan Gốc</span>
+          </button>
+        </div>
+      )}
 
       {/* Không Gian Đọc Song Song (Mục lục + Bản văn + Bản Scan PDF) */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -878,10 +1009,10 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
 
         {/* 2. Khung Bản Văn Điện Tử */}
         <section
-          className={`${mobileTab === 'TEXT' ? 'block' : 'hidden lg:block'} ${
-            showToc && showScan
+          className={`${hideScan || mobileTab === 'TEXT' ? 'block' : 'hidden lg:block'} ${
+            showToc && effectiveShowScan
               ? 'lg:col-span-5'
-              : showToc || showScan
+              : showToc || effectiveShowScan
                 ? 'lg:col-span-9'
                 : 'lg:col-span-12'
           }`}
@@ -1000,8 +1131,8 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                       activeSectionDetail.content.contentMarkdown,
                       FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
                       {
-                        showBells,
-                        isEditing: isEditingBells,
+                        showBells: showBellControls && showBells,
+                        isEditing: showBellControls && isEditingBells,
                         bellLines: activeBellLines,
                         inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],
                         onToggleLine: handleToggleBellLine,
@@ -1096,7 +1227,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
         </section>
 
         {/* 3. Khung Bản Scan PDF Gốc Đối Chiếu */}
-        {showScan && (
+        {effectiveShowScan && (
           <aside
             className={`${mobileTab === 'SCAN' ? 'block' : 'hidden lg:block'} ${
               showToc ? 'lg:col-span-4' : 'lg:col-span-6'
@@ -1181,20 +1312,22 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                 </button>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setShowBells((prev) => !prev)}
-                aria-pressed={showBells}
-                className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-xs font-semibold transition-colors ${
-                  showBells
-                    ? 'border-caodai-ochre bg-heritage-paper text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
-                    : 'border-heritage-border bg-heritage-paper text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-muted'
-                }`}
-                title="Bật/tắt biểu tượng đánh chuông"
-              >
-                <BellMalletIcon className="h-3.5 w-3.5" active={showBells} />
-                <span className="hidden xs:inline sm:inline">{showBells ? 'Chuông: Bật' : 'Chuông: Tắt'}</span>
-              </button>
+              {showBellControls && (
+                <button
+                  type="button"
+                  onClick={() => setShowBells((prev) => !prev)}
+                  aria-pressed={showBells}
+                  className={`inline-flex items-center gap-1.5 border px-2.5 py-1 text-xs font-semibold transition-colors ${
+                    showBells
+                      ? 'border-caodai-ochre bg-heritage-paper text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
+                      : 'border-heritage-border bg-heritage-paper text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-muted'
+                  }`}
+                  title="Bật/tắt biểu tượng đánh chuông"
+                >
+                  <BellMalletIcon className="h-3.5 w-3.5" active={showBells} />
+                  <span className="hidden xs:inline sm:inline">{showBells ? 'Chuông: Bật' : 'Chuông: Tắt'}</span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -1226,10 +1359,12 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
               <div className="py-6">
                 {activeSectionDetail.content?.contentMarkdown ? (
                   renderScriptureMarkdown(
-                    extractScriptureBodyOnly(activeSectionDetail.content.contentMarkdown),
+                    hideScan
+                      ? activeSectionDetail.content.contentMarkdown
+                      : extractScriptureBodyOnly(activeSectionDetail.content.contentMarkdown),
                     FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
                     {
-                      showBells,
+                      showBells: showBellControls && showBells,
                       isEditing: false,
                       bellLines: activeBellLines,
                       inlineBellPhrases: INLINE_BELL_PHRASES[activeSectionSlug],

@@ -363,13 +363,26 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
                         </span>
                       </div>
 
-                      <Link
-                        href={`/library/${doc.slug}`}
-                        className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
-                      >
-                        <span>Đọc & Đối chiếu bản gốc</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {doc.hideScanComparison && latestEdition?.files?.[0]?.storagePath && (
+                          <a
+                            href={latestEdition.files[0].storagePath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow dark:hover:bg-caodai-yellow dark:hover:text-heritage-wood"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>Xem PDF</span>
+                          </a>
+                        )}
+                        <Link
+                          href={`/library/${doc.slug}`}
+                          className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
+                        >
+                          <span>{doc.hideScanComparison ? 'Đọc tài liệu' : 'Đọc & Đối chiếu bản gốc'}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
                     </div>
                   </article>
                 );

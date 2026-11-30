@@ -1,3 +1,6 @@
+import { TAI_LIEU_LE_NHAC_DUONG_SECTIONS } from './data/tai-lieu-le-nhac-duong';
+import { TAI_LIEU_NGUYEN_VAI_LAY_SECTIONS } from './data/tai-lieu-nguyen-vai-lay';
+
 export type LibraryDomain = 'KINH_SACH' | 'LE_NHAC_DUONG';
 
 export interface LibraryCategory {
@@ -68,6 +71,7 @@ export interface LibraryDocument {
   summary?: string | null;
   historicalOrigin?: string | null;
   isComparativeReference: boolean;
+  hideScanComparison?: boolean;
   ritualTags: string[];
   purposeTags: string[];
   timingTags: string[];
@@ -162,11 +166,11 @@ export const FALLBACK_CATEGORIES: LibraryCategory[] = [
       'Kho tài liệu chuyên biệt: các văn bản hướng dẫn, kỷ yếu, tài liệu Lễ Nhạc Đường, nghi thức thiết đàn và hành lễ.',
     domain: 'LE_NHAC_DUONG',
     displayOrder: 8,
-    publishedDocumentCount: 0,
+    publishedDocumentCount: 2,
   },
 ];
 
-interface RawSectionDef {
+export interface RawSectionDef {
   slug: string;
   parentSlug?: string;
   title: string;
@@ -3567,33 +3571,39 @@ Hành Cơ tuyệt khổ độ sanh muôn loài.
   },
 ];
 
-export const FALLBACK_SECTIONS: LibrarySection[] = RAW_SECTIONS.map((raw, index) => ({
-  id: `sec-${raw.slug}`,
-  parentId: raw.parentSlug ? `sec-${raw.parentSlug}` : null,
-  slug: raw.slug,
-  title: raw.title,
-  orderIndex: index + 1,
-  printedPageLabel: raw.printedPageLabel,
-  pdfPageStart: raw.pdfPageStart,
-  pdfPageEnd: raw.pdfPageEnd ?? raw.pdfPageStart,
-  ritualTags: raw.ritualTags ?? [],
-  purposeTags: raw.purposeTags ?? [],
-  timingTags: raw.timingTags ?? [],
-  tuneType: raw.tuneType ?? null,
-  content: raw.contentMarkdown
-    ? {
-        id: `cnt-${raw.slug}`,
-        contentMarkdown: raw.contentMarkdown,
-        plainText: raw.contentMarkdown
-          .replace(/[*_#`>]/g, '')
-          .replace(/<u>|<\/u>/g, '')
-          .replace(/\s+/g, ' ')
-          .trim(),
-        originalScanPageRef: `Trang in ${raw.printedPageLabel} (PDF trang ${raw.pdfPageStart})`,
-        editorialNote: raw.editorialNote ?? null,
-      }
-    : null,
-}));
+export function buildSectionsFromRaw(rawList: RawSectionDef[]): LibrarySection[] {
+  return rawList.map((raw, index) => ({
+    id: `sec-${raw.slug}`,
+    parentId: raw.parentSlug ? `sec-${raw.parentSlug}` : null,
+    slug: raw.slug,
+    title: raw.title,
+    orderIndex: index + 1,
+    printedPageLabel: raw.printedPageLabel,
+    pdfPageStart: raw.pdfPageStart,
+    pdfPageEnd: raw.pdfPageEnd ?? raw.pdfPageStart,
+    ritualTags: raw.ritualTags ?? [],
+    purposeTags: raw.purposeTags ?? [],
+    timingTags: raw.timingTags ?? [],
+    tuneType: raw.tuneType ?? null,
+    content: raw.contentMarkdown
+      ? {
+          id: `cnt-${raw.slug}`,
+          contentMarkdown: raw.contentMarkdown,
+          plainText: raw.contentMarkdown
+            .replace(/[*_#`>]/g, '')
+            .replace(/<u>|<\/u>/g, '')
+            .replace(/\s+/g, ' ')
+            .trim(),
+          originalScanPageRef: `Trang in ${raw.printedPageLabel} (PDF trang ${raw.pdfPageStart})`,
+          editorialNote: raw.editorialNote ?? null,
+        }
+      : null,
+  }));
+}
+
+export const FALLBACK_SECTIONS: LibrarySection[] = buildSectionsFromRaw(RAW_SECTIONS);
+export const LE_NHAC_DUONG_SECTIONS: LibrarySection[] = buildSectionsFromRaw(TAI_LIEU_LE_NHAC_DUONG_SECTIONS);
+export const NGUYEN_VAI_LAY_SECTIONS: LibrarySection[] = buildSectionsFromRaw(TAI_LIEU_NGUYEN_VAI_LAY_SECTIONS);
 
 export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
   {
@@ -3641,6 +3651,92 @@ export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
           },
         ],
         sections: FALLBACK_SECTIONS,
+      },
+    ],
+  },
+  {
+    id: 'doc-2',
+    slug: 'tai-lieu-le-nhac-duong',
+    title: 'Tài Liệu Lễ Nhạc Đường',
+    authorOrIssuingBody:
+      'Hội Thánh Cao Đài Ban Chỉnh Đạo (Dưới quyền ủng hộ của Đức Giáo Tông Nguyễn Ngọc Tương)',
+    summary:
+      'Tài liệu hướng dẫn chuyên môn về Lễ Nhạc Đường (Đại Đạo Tam Kỳ Phổ Độ Năm thứ 43): Tôn chỉ lễ nhạc, tổ chức thờ phụng, đạo phục, nghi tiết Đại đàn, Trung đàn, Tây Thiên Điện, cách nguyện vái lạy, đánh chuông trống, cùng các nghi thức Khoa Nhơn Đạo, Khoa Đồng Nhi và áp dụng kinh.',
+    historicalOrigin:
+      'Ấn hành năm thứ 43 Đại Đạo Tam Kỳ Phổ Độ bởi Hội Thánh Cao Đài Ban Chỉnh Đạo, tập hợp các tài liệu giảng dạy tại Lễ Nhạc Đường từ năm Đạo thứ 14 để thống nhứt nghi thức hành lễ Thiên Đạo và Nhơn Đạo.',
+    isComparativeReference: false,
+    hideScanComparison: true,
+    ritualTags: ['Lễ Nhạc Đường', 'Thiên Đạo', 'Nhơn Đạo', 'Nghi tiết hành lễ'],
+    purposeTags: ['Hướng dẫn hành lễ', 'Đạo phục', 'Thiết đàn', 'Khoa Đồng Nhi'],
+    timingTags: ['Đại đàn & Trung đàn', 'Quan Hôn Tang Tế'],
+    category: {
+      id: 'cat-7',
+      slug: 'tai-lieu-le-nhac-duong',
+      name: 'Tài Liệu',
+      domain: 'LE_NHAC_DUONG',
+    },
+    editions: [
+      {
+        id: 'ed-2',
+        editionLabel: 'Tài Liệu Lễ Nhạc Đường — ĐĐTKPĐ Năm thứ 43 (47 trang)',
+        publicationYear: 1968,
+        publisher: 'Hội Thánh Cao Đài Ban Chỉnh Đạo',
+        sourceName: 'Bản PDF lưu trữ số hóa (47 trang)',
+        archiveReference: 'Lưu trữ nguyên bản 47 trang PDF',
+        usagePermission: 'PUBLIC_READ',
+        files: [
+          {
+            id: 'file-2',
+            fileType: 'SCAN_ORIGINAL_PDF',
+            fileName: 'tai-lieu-le-nhac-duong.pdf',
+            storagePath: '/scans/tai-lieu-le-nhac-duong.pdf',
+            fileSizeBytes: 15897293,
+            mimeType: 'application/pdf',
+          },
+        ],
+        sections: LE_NHAC_DUONG_SECTIONS,
+      },
+    ],
+  },
+  {
+    id: 'doc-3',
+    slug: 'tai-lieu-nguyen-vai-lay',
+    title: 'Tài Liệu Nguyện Vái Lạy',
+    authorOrIssuingBody: 'Hội Thánh Cao Đài Ban Chỉnh Đạo Ban Hành',
+    summary:
+      'Tài liệu tổng hợp cách thức nguyện vái lạy, bắt Ấn Tý, nguyện các lòng sớ Tam Giáo, sớ Thâu Nhập Môn, Cầu An, Cầu Lành, Cầu Siêu, quy định số lạy/gật cho từng bài kinh, áp dụng kinh cúng Tứ Thời, Sóc Vọng và hành lễ theo Khoa Đồng Nhi.',
+    historicalOrigin:
+      'Trích lục từ Thánh Ngôn Hiệp Tuyển, Kinh Cúng Tứ Thời và Quan Hôn Tang Tế, cùng tài liệu Lễ Nhạc Đường do Hội Thánh Cao Đài Ban Chỉnh Đạo ban hành nhằm thống nhứt cách hành lễ trong toàn Đạo.',
+    isComparativeReference: false,
+    hideScanComparison: true,
+    ritualTags: ['Nguyện Vái Lạy', 'Bắt Ấn Tý', 'Lòng Sớ', 'Khoa Đồng Nhi'],
+    purposeTags: ['Hướng dẫn hành lễ', 'Cúng Tứ Thời', 'Sóc Vọng', 'Tang lễ'],
+    timingTags: ['Tý - Mẹo - Ngọ - Dậu', 'Sóc Vọng', 'Đại lễ hằng năm'],
+    category: {
+      id: 'cat-7',
+      slug: 'tai-lieu-le-nhac-duong',
+      name: 'Tài Liệu',
+      domain: 'LE_NHAC_DUONG',
+    },
+    editions: [
+      {
+        id: 'ed-3',
+        editionLabel: 'Tài Liệu Nguyện Vái Lạy — Hội Thánh Ban Hành (60 trang)',
+        publisher: 'Hội Thánh Cao Đài Ban Chỉnh Đạo',
+        sourceName: 'Bản PDF lưu trữ số hóa (60 trang)',
+        archiveReference: 'Lưu trữ nguyên bản 60 trang PDF',
+        usagePermission: 'PUBLIC_READ',
+        files: [
+          {
+            id: 'file-3',
+            fileType: 'SCAN_ORIGINAL_PDF',
+            fileName: 'tai-lieu-nguyen-vai-lay.pdf',
+            storagePath: '/scans/tai-lieu-nguyen-vai-lay.pdf',
+            fileSizeBytes: 3113408,
+            mimeType: 'application/pdf',
+          },
+        ],
+        sections: NGUYEN_VAI_LAY_SECTIONS,
       },
     ],
   },

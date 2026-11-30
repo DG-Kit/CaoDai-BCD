@@ -285,6 +285,15 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
       1. **Tài Liệu Lễ Nhạc Đường** (47 trang, độ phân giải gốc 1200x1553, dung lượng 15.16 MB): [`tai-lieu-pdf/tai-lieu-le-nhac-duong.pdf`](tai-lieu-pdf/tai-lieu-le-nhac-duong.pdf)
       2. **Tài Liệu Nguyện Vái Lạy - Hội Thánh Ban Hành** (60 trang, độ phân giải gốc 800x1075, dung lượng 2.97 MB): [`tai-lieu-pdf/tai-lieu-nguyen-vai-lay.pdf`](tai-lieu-pdf/tai-lieu-nguyen-vai-lay.pdf)
     + Hai file PDF được tạo với độ phân giải và tỷ lệ trang gốc 100%, bảo toàn tính chân thực của tài liệu scan Ban Chỉnh Đạo theo đúng tôn chỉ tại [`AGENTS.md`](AGENTS.md).
+  - **Số Hóa & Tích Hợp 2 Tài Liệu Vào Phân Khu "Tài Liệu" Trên Web (2026-11-30):**
+    + Số hóa nguyên văn 100% toàn bộ 107 trang (giữ nguyên từ cổ, dấu câu, bảng biểu và bố cục gốc) thành 2 tệp dữ liệu chuyên biệt:
+      - [`apps/web/src/lib/data/tai-lieu-le-nhac-duong.ts`](apps/web/src/lib/data/tai-lieu-le-nhac-duong.ts) (31 mục lục chi tiết từ trang bìa đến mục 30).
+      - [`apps/web/src/lib/data/tai-lieu-nguyen-vai-lay.ts`](apps/web/src/lib/data/tai-lieu-nguyen-vai-lay.ts) (19 mục lục chi tiết từ Lời Tựa đến Cách Xưng Hô).
+    + Tích hợp vào [`apps/web/src/lib/library-data.ts`](apps/web/src/lib/library-data.ts) thuộc danh mục **Tài Liệu** (`domain: 'LE_NHAC_DUONG'`, `publishedDocumentCount: 2`), gắn cờ `hideScanComparison: true`.
+    + Nâng cấp [`SplitLibraryReader.tsx`](apps/web/src/components/library/SplitLibraryReader.tsx) & [`LibraryExplorer.tsx`](apps/web/src/components/library/LibraryExplorer.tsx):
+      - Bổ sung hỗ trợ hiển thị tiêu đề `#`, `##`, trích dẫn `>` và bảng Markdown (`| ... |`).
+      - Ẩn khung scan đối chiếu song song, tab scan mobile và công cụ đánh dấu chuông đối với các tài liệu văn bản dài (`hideScanComparison: true`), mở rộng khung đọc rộng rãi hơn (`lg:col-span-9` / `12`).
+      - Bổ sung nút **"Xem PDF"** nổi bật ngay trên thẻ danh sách tài liệu và thanh công cụ bộ đọc, mở trực tiếp tệp PDF gốc ở tab mới.
 
 ## 4. Kế hoạch tiếp theo
 
