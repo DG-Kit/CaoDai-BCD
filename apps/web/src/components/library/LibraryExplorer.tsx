@@ -6,17 +6,14 @@ import {
   ArrowRight,
   BookOpen,
   FileText,
-  Filter,
   ListOrdered,
   Search,
   Sparkles,
-  Tag,
   X,
 } from 'lucide-react';
 import {
   FALLBACK_CATEGORIES,
   FALLBACK_DOCUMENTS,
-  LibraryCategory,
   LibraryDocument,
   LibraryDomain,
 } from '@/lib/library-data';
@@ -28,10 +25,6 @@ interface LibraryExplorerProps {
 }
 
 export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) {
-  const initialCategories = useMemo(
-    () => FALLBACK_CATEGORIES.filter((c) => c.domain === domain),
-    [domain],
-  );
   const initialDocuments = useMemo(
     () =>
       FALLBACK_DOCUMENTS.filter((doc) => {
@@ -41,10 +34,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
     [domain],
   );
 
-  const [categories, setCategories] = useState<LibraryCategory[]>(initialCategories);
   const [documents, setDocuments] = useState<LibraryDocument[]>(initialDocuments);
-  const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
-  const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<'BOOKS' | 'RITUALS'>('BOOKS');
@@ -56,17 +46,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
     async function fetchLibraryData() {
       setLoading(true);
       try {
-        const [catRes, docRes] = await Promise.all([
-          fetch(`${apiBase}/library/categories?domain=${domain}`),
-          fetch(`${apiBase}/library/documents?domain=${domain}&limit=50`),
-        ]);
-
-        if (!cancelled && catRes.ok) {
-          const catJson = (await catRes.json()) as LibraryCategory[];
-          if (Array.isArray(catJson) && catJson.length > 0) {
-            setCategories(catJson);
-          }
-        }
+        const docRes = await fetch(`${apiBase}/library/documents?domain=${domain}&limit=50`);
 
         if (!cancelled && docRes.ok) {
           const docJson = (await docRes.json()) as { items?: LibraryDocument[] };
@@ -91,28 +71,9 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
     };
   }, [domain]);
 
-  const allTags = useMemo(() => {
-    const tagSet = new Set<string>();
-    documents.forEach((doc) => {
-      doc.ritualTags?.forEach((t) => tagSet.add(t));
-      doc.purposeTags?.forEach((t) => tagSet.add(t));
-    });
-    return Array.from(tagSet);
-  }, [documents]);
-
   const filteredDocuments = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return documents.filter((doc) => {
-      if (selectedCategory !== 'ALL' && doc.category?.slug !== selectedCategory) {
-        return false;
-      }
-      if (selectedTag !== 'ALL') {
-        const hasTag =
-          doc.ritualTags?.includes(selectedTag) ||
-          doc.purposeTags?.includes(selectedTag) ||
-          doc.timingTags?.includes(selectedTag);
-        if (!hasTag) return false;
-      }
       if (q !== '') {
         const inTitle = doc.title.toLowerCase().includes(q);
         const inSummary = doc.summary?.toLowerCase().includes(q) ?? false;
@@ -135,11 +96,9 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
       }
       return true;
     });
-  }, [documents, selectedCategory, selectedTag, searchQuery]);
+  }, [documents, searchQuery]);
 
   const clearFilters = () => {
-    setSelectedCategory('ALL');
-    setSelectedTag('ALL');
     setSearchQuery('');
   };
 
@@ -204,7 +163,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
             )}
           </div>
 
-          {(selectedCategory !== 'ALL' || selectedTag !== 'ALL' || searchQuery !== '') && (
+          {searchQuery !== '' && (
             <button
               type="button"
               onClick={clearFilters}
@@ -215,104 +174,11 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
             </button>
           )}
         </div>
-
-        {/* Lọc theo thẻ Nghi thức & Mục đích */}
-        {allTags.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-heritage-border/60 pt-4 dark:border-heritage-dark-border/60">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-heritage-muted dark:text-heritage-dark-muted">
-              <Tag className="h-3.5 w-3.5 text-caodai-ochre dark:text-caodai-yellow" />
-              Nghi thức & Mục đích:
-            </span>
-            <button
-              type="button"
-              onClick={() => setSelectedTag('ALL')}
-              className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
-                selectedTag === 'ALL'
-                  ? 'border-caodai-ochre bg-caodai-ochre text-white dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-dark-paper'
-                  : 'border-heritage-border bg-heritage-parchment/40 text-heritage-muted hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-surface/40 dark:text-heritage-dark-muted'
-              }`}
-            >
-              Tất cả
-            </button>
-            {allTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setSelectedTag(tag)}
-                className={`border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  selectedTag === tag
-                    ? 'border-caodai-ochre bg-caodai-ochre text-white dark:border-caodai-yellow dark:bg-caodai-yellow dark:text-heritage-dark-paper'
-                    : 'border-heritage-border bg-heritage-parchment/40 text-heritage-muted hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-surface/40 dark:text-heritage-dark-muted'
-                }`}
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
-      {/* Bố cục chính: Ẩn cột danh mục khi phân khu Tài Liệu chỉ có 1 danh mục để trưng bày dạng lưới Card bìa sách thoáng rộng */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {!(domain === 'LE_NHAC_DUONG' && categories.length <= 1) && (
-          <aside className="lg:col-span-4 xl:col-span-3">
-            <div className="border border-heritage-border bg-heritage-paper p-5 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
-              <div className="mb-3 flex items-center gap-2 border-b border-heritage-border pb-3 dark:border-heritage-dark-border">
-                <Filter className="h-4 w-4 text-caodai-ochre dark:text-caodai-yellow" />
-                <h2 className="font-serif text-base font-bold text-heritage-ink dark:text-heritage-dark-ink">
-                  Danh Mục Thư Viện
-                </h2>
-              </div>
-
-              <nav className="space-y-1" aria-label="Danh mục kinh sách">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCategory('ALL')}
-                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
-                    selectedCategory === 'ALL'
-                      ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
-                      : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
-                  }`}
-                >
-                  <span>Tất cả chuyên mục</span>
-                  <span className="text-xs text-heritage-muted dark:text-heritage-dark-muted">
-                    {documents.length}
-                  </span>
-                </button>
-
-                {categories.map((cat) => {
-                  const isActive = selectedCategory === cat.slug;
-                  return (
-                    <button
-                      key={cat.slug}
-                      type="button"
-                      onClick={() => setSelectedCategory(cat.slug)}
-                      className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
-                        isActive
-                          ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
-                          : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
-                      }`}
-                    >
-                      <span className="truncate pr-2">{cat.name}</span>
-                      <span className="shrink-0 text-xs text-heritage-muted dark:text-heritage-dark-muted">
-                        {cat.publishedDocumentCount}
-                      </span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-          </aside>
-        )}
-
-        {/* Danh sách Tác Phẩm */}
-        <div
-          className={
-            domain === 'LE_NHAC_DUONG' && categories.length <= 1
-              ? 'lg:col-span-12'
-              : 'lg:col-span-8 xl:col-span-9'
-          }
-        >
+      {/* Bố cục toàn chiều rộng: Tập trung hoàn toàn vào các thẻ bìa sách */}
+      <div>
+        <div>
           {loading ? (
             <div className="border border-heritage-border bg-heritage-paper p-12 text-center text-sm dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
               <TamGiaoLoader size="md" label="Đang tải danh mục tư liệu..." />
@@ -338,11 +204,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
             </div>
           ) : (
             /* Giao diện Lưới Thẻ Bìa Sách gọn gàng, đồng bộ cho cả Kinh Sách & Tài Liệu */
-            <div
-              className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
-                domain === 'LE_NHAC_DUONG' && categories.length <= 1 ? 'lg:grid-cols-3' : 'xl:grid-cols-3'
-              }`}
-            >
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filteredDocuments.map((doc) => {
                 const latestEdition = doc.editions?.[0];
                 const pdfStoragePath = latestEdition?.files?.[0]?.storagePath;
