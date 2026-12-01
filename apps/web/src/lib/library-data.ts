@@ -3618,6 +3618,7 @@ export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
     historicalOrigin:
       'Ban hành năm thứ 97 Đại Đạo Tam Kỳ Phổ Độ (2022) bởi Hội Thánh Cao Đài Ban Chỉnh Đạo tại Tòa Thánh Bến Tre (100C Trương Định, P.6, TP. Bến Tre), được Hội Thánh sửa bản in để áp dụng thống nhứt trong toàn Đạo.',
     isComparativeReference: false,
+    coverImageUrl: '/images/cover-kinh-cung-tu-thoi.jpg',
     ritualTags: ['Cúng Tứ Thời', 'Quan Hôn Tang Tế', 'Hành lễ tại gia', 'Làm tuần cửu'],
     purposeTags: ['Cúng Thầy', 'Cúng Phật Mẫu', 'Cầu an', 'Cầu siêu', 'Sám hối', 'Giải oan'],
     timingTags: ['Tý - Mẹo - Ngọ - Dậu', 'Sóc Vọng', 'Buổi tối', 'Sanh / Hôn / Tang / Tế'],

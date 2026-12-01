@@ -298,9 +298,13 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
                 Xem tất cả tác phẩm hiện có
               </button>
             </div>
-          ) : domain === 'LE_NHAC_DUONG' ? (
-            /* Giao diện Lưới Thẻ Bìa Sách gọn gàng cho phân khu Tài Liệu */
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          ) : (
+            /* Giao diện Lưới Thẻ Bìa Sách gọn gàng, đồng bộ cho cả Kinh Sách & Tài Liệu */
+            <div
+              className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
+                domain === 'LE_NHAC_DUONG' && categories.length <= 1 ? 'lg:grid-cols-3' : 'xl:grid-cols-3'
+              }`}
+            >
               {filteredDocuments.map((doc) => {
                 const latestEdition = doc.editions?.[0];
                 const pdfStoragePath = latestEdition?.files?.[0]?.storagePath;
@@ -333,7 +337,11 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
                     {/* Thông tin ngắn gọn & nút thao tác */}
                     <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
-                        <h3 className="font-serif text-lg font-bold leading-snug text-heritage-ink dark:text-heritage-dark-ink">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-caodai-ochre dark:text-caodai-yellow">
+                          <Sparkles className="h-3 w-3" />
+                          {doc.category?.name}
+                        </span>
+                        <h3 className="mt-1 font-serif text-lg font-bold leading-snug text-heritage-ink dark:text-heritage-dark-ink">
                           <Link
                             href={`/library/${doc.slug}`}
                             className="hover:text-caodai-vermilion dark:hover:text-caodai-yellow"
@@ -349,7 +357,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
                       </div>
 
                       <div className="mt-5 flex items-center gap-2.5 border-t border-heritage-border/70 pt-4 dark:border-heritage-dark-border/70">
-                        {pdfStoragePath && (
+                        {doc.hideScanComparison && pdfStoragePath && (
                           <a
                             href={pdfStoragePath}
                             target="_blank"
@@ -364,104 +372,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
                           href={`/library/${doc.slug}`}
                           className="inline-flex flex-1 items-center justify-center gap-1.5 bg-caodai-vermilion px-3 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
                         >
-                          <span>Đọc tài liệu</span>
-                          <ArrowRight className="h-3.5 w-3.5" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {filteredDocuments.map((doc) => {
-                const latestEdition = doc.editions?.[0];
-                return (
-                  <article
-                    key={doc.slug}
-                    className="border border-heritage-border bg-heritage-paper p-6 transition-colors hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:hover:border-caodai-yellow"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre dark:text-caodai-yellow">
-                        <Sparkles className="h-3.5 w-3.5" />
-                        {doc.category?.name}
-                      </span>
-                      {latestEdition?.publicationYear && (
-                        <span className="text-xs font-medium text-heritage-muted dark:text-heritage-dark-muted">
-                          Ấn bản năm {latestEdition.publicationYear}
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-2 font-serif text-xl font-bold text-heritage-ink sm:text-2xl dark:text-heritage-dark-ink">
-                      <Link
-                        href={`/library/${doc.slug}`}
-                        className="hover:text-caodai-vermilion dark:hover:text-caodai-yellow"
-                      >
-                        {doc.title}
-                      </Link>
-                    </h3>
-
-                    {doc.authorOrIssuingBody && (
-                      <p className="mt-1 text-xs font-medium text-heritage-muted dark:text-heritage-dark-muted">
-                        Ban hành: {doc.authorOrIssuingBody}
-                      </p>
-                    )}
-
-                    {doc.summary && (
-                      <p className="mt-3 text-sm leading-relaxed text-heritage-ink/90 dark:text-heritage-dark-ink/90">
-                        {doc.summary}
-                      </p>
-                    )}
-
-                    {/* Các thẻ phân loại nghi thức & mục đích */}
-                    {(doc.ritualTags?.length > 0 || doc.timingTags?.length > 0) && (
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {doc.ritualTags?.map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-heritage-border bg-heritage-parchment/60 px-2 py-0.5 text-xs text-heritage-muted dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-muted"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                        {doc.timingTags?.slice(0, 2).map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-heritage-border/70 px-2 py-0.5 text-xs text-heritage-muted dark:border-heritage-dark-border dark:text-heritage-dark-muted"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-heritage-border/70 pt-4 dark:border-heritage-dark-border/70">
-                      <div className="flex items-center gap-2 text-xs text-heritage-muted dark:text-heritage-dark-muted">
-                        <FileText className="h-4 w-4 text-caodai-ochre dark:text-caodai-yellow" />
-                        <span>
-                          {latestEdition?.editionLabel || `${doc.editions?.length || 1} ấn bản`}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        {doc.hideScanComparison && latestEdition?.files?.[0]?.storagePath && (
-                          <a
-                            href={latestEdition.files[0].storagePath}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3.5 py-2 text-xs font-bold uppercase tracking-wider text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow dark:hover:bg-caodai-yellow dark:hover:text-heritage-wood"
-                          >
-                            <FileText className="h-3.5 w-3.5" />
-                            <span>Xem PDF</span>
-                          </a>
-                        )}
-                        <Link
-                          href={`/library/${doc.slug}`}
-                          className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
-                        >
-                          <span>{doc.hideScanComparison ? 'Đọc tài liệu' : 'Đọc & Đối chiếu bản gốc'}</span>
+                          <span>{doc.hideScanComparison ? 'Đọc tài liệu' : 'Đọc & Đối chiếu'}</span>
                           <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
                       </div>
