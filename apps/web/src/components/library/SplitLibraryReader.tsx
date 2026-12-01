@@ -17,6 +17,7 @@ import {
   FileText,
   Info,
   List,
+  ListOrdered,
   Maximize2,
   Minimize2,
   Minus,
@@ -33,6 +34,7 @@ import {
   LibraryEdition,
   LibrarySection,
 } from '@/lib/library-data';
+import { RITUAL_SETS, RitualSet } from '@/lib/data/ritual-sets';
 
 interface SplitLibraryReaderProps {
   slug: string;
@@ -513,6 +515,8 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
     fallbackDoc.hideScanComparison ? 'PAGINATED' : 'SCROLL',
   );
   const [currentPageIdx, setCurrentPageIdx] = useState<number>(0);
+  const [activeRitualId, setActiveRitualId] = useState<string | null>(null);
+  const [activeRitualStepIdx, setActiveRitualStepIdx] = useState<number>(0);
   const [showBells, setShowBells] = useState<boolean>(true);
   const [isEditingBells, setIsEditingBells] = useState<boolean>(false);
   const [bellMarkersMap, setBellMarkersMap] = useState<Record<string, number[]>>(
@@ -520,6 +524,62 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   );
   const fullscreenContentRef = useRef<HTMLDivElement | null>(null);
   const readingPaneRef = useRef<HTMLElement | null>(null);
+
+  const activeRitual: RitualSet | null = useMemo(
+    () => (activeRitualId ? RITUAL_SETS.find((r) => r.id === activeRitualId) ?? null : null),
+    [activeRitualId],
+  );
+
+  const ritualPrayerSteps = useMemo(() => {
+    if (!activeRitual) return [];
+    return activeRitual.steps
+      .filter((s): s is Extract<typeof s, { type: 'PRAYER' }> => s.type === 'PRAYER')
+      .map((step, idx) => ({
+        ...step,
+        prayerIdx: idx,
+        section: sections.find((sec) => sec.slug === step.sectionSlug) ?? null,
+      }))
+      .filter((item) => item.section !== null);
+  }, [activeRitual, sections]);
+
+  // Đọc tham số ?ritual=...&section=... từ URL khi mở trang
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const ritualParam = params.get('ritual');
+    const sectionParam = params.get('section');
+
+    if (ritualParam) {
+      const foundRitual = RITUAL_SETS.find((r) => r.id === ritualParam);
+      if (foundRitual) {
+        setActiveRitualId(foundRitual.id);
+        const prayers = foundRitual.steps.filter(
+          (s): s is Extract<typeof s, { type: 'PRAYER' }> => s.type === 'PRAYER',
+        );
+        const targetIdx = sectionParam
+          ? Math.max(0, prayers.findIndex((p) => p.sectionSlug === sectionParam))
+          : 0;
+        const targetPrayer = prayers[targetIdx];
+        if (targetPrayer) {
+          const sec = sections.find((s) => s.slug === targetPrayer.sectionSlug);
+          if (sec) {
+            setActiveRitualStepIdx(targetIdx);
+            setActiveSectionId(sec.id);
+            setActiveSectionDetail(sec);
+          }
+        }
+        return;
+      }
+    }
+
+    if (sectionParam) {
+      const sec = sections.find((s) => s.slug === sectionParam);
+      if (sec) {
+        setActiveSectionId(sec.id);
+        setActiveSectionDetail(sec);
+      }
+    }
+  }, [sections]);
 
   const scrollToReadingStart = () => {
     if (isFullscreen) {
@@ -706,26 +766,44 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   }, [activeSectionId, sections]);
 
   const activeIndex = sections.findIndex((s) => s.id === activeSectionId);
-  const prevSection = activeIndex > 0 ? sections[activeIndex - 1] : null;
-  const nextSection =
+  const basePrevSection = activeIndex > 0 ? sections[activeIndex - 1] : null;
+  const baseNextSection =
     activeIndex >= 0 && activeIndex < sections.length - 1 ? sections[activeIndex + 1] : null;
 
-  // Tìm bài kinh có nội dung liền trước / liền sau (bỏ qua tiêu đề nhóm không có nội dung)
+  // Tìm bài kinh có nội dung liền trước / liền sau (ưu tiên thứ tự Bộ Kinh Theo Dịp Lễ nếu đang bật)
   const prevReadableSection = useMemo(() => {
+    if (activeRitual && ritualPrayerSteps.length > 0) {
+      return activeRitualStepIdx > 0
+        ? ritualPrayerSteps[activeRitualStepIdx - 1]?.section ?? null
+        : null;
+    }
     if (activeIndex <= 0) return null;
     for (let i = activeIndex - 1; i >= 0; i--) {
       if (sections[i]?.content?.contentMarkdown) return sections[i]!;
     }
-    return prevSection;
-  }, [sections, activeIndex, prevSection]);
+    return basePrevSection;
+  }, [activeRitual, ritualPrayerSteps, activeRitualStepIdx, sections, activeIndex, basePrevSection]);
 
   const nextReadableSection = useMemo(() => {
+    if (activeRitual && ritualPrayerSteps.length > 0) {
+      return activeRitualStepIdx < ritualPrayerSteps.length - 1
+        ? ritualPrayerSteps[activeRitualStepIdx + 1]?.section ?? null
+        : null;
+    }
     if (activeIndex < 0 || activeIndex >= sections.length - 1) return null;
     for (let i = activeIndex + 1; i < sections.length; i++) {
       if (sections[i]?.content?.contentMarkdown) return sections[i]!;
     }
-    return nextSection;
-  }, [sections, activeIndex, nextSection]);
+    return baseNextSection;
+  }, [activeRitual, ritualPrayerSteps, activeRitualStepIdx, sections, activeIndex, baseNextSection]);
+
+  const prevSection = activeRitual ? prevReadableSection : basePrevSection;
+  const nextSection = activeRitual ? nextReadableSection : baseNextSection;
+
+  const activeRitualNote =
+    activeRitual && ritualPrayerSteps[activeRitualStepIdx]?.note
+      ? ritualPrayerSteps[activeRitualStepIdx]!.note
+      : null;
 
   // Hỗ trợ phím Esc thoát chế độ toàn màn hình và khóa cuộn nền
   useEffect(() => {
@@ -838,28 +916,80 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
           </p>
         )}
 
-        {/* Bộ chọn Ấn bản (nếu có nhiều ấn bản lịch sử) */}
-        {document.editions.length > 0 && (
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-heritage-muted dark:text-heritage-dark-muted">
-              Ấn bản đang đọc:
-            </span>
-            {document.editions.map((ed) => (
-              <button
-                key={ed.id}
-                type="button"
-                onClick={() => setSelectedEditionId(ed.id)}
-                className={`border px-3 py-1 text-xs font-medium transition-colors ${
-                  ed.id === currentEdition?.id
-                    ? 'border-caodai-ochre bg-heritage-parchment font-semibold text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-surface dark:text-caodai-yellow'
-                    : 'border-heritage-border text-heritage-muted hover:border-caodai-ochre dark:border-heritage-dark-border dark:text-heritage-dark-muted'
-                }`}
+        {/* Bộ chọn Ấn bản & Bộ Kinh Theo Dịp Lễ */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+          {document.editions.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-heritage-muted dark:text-heritage-dark-muted">
+                Ấn bản đang đọc:
+              </span>
+              {document.editions.map((ed) => (
+                <button
+                  key={ed.id}
+                  type="button"
+                  onClick={() => setSelectedEditionId(ed.id)}
+                  className={`border px-3 py-1 text-xs font-medium transition-colors ${
+                    ed.id === currentEdition?.id
+                      ? 'border-caodai-ochre bg-heritage-parchment font-semibold text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-surface dark:text-caodai-yellow'
+                      : 'border-heritage-border text-heritage-muted hover:border-caodai-ochre dark:border-heritage-dark-border dark:text-heritage-dark-muted'
+                  }`}
+                >
+                  {ed.editionLabel}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {slug === 'kinh-cung-tu-thoi-va-quan-hon-tang-te' && (
+            <div className="flex flex-wrap items-center gap-2">
+              <label
+                htmlFor="ritual-mode-select"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre dark:text-caodai-yellow"
               >
-                {ed.editionLabel}
-              </button>
-            ))}
-          </div>
-        )}
+                <ListOrdered className="h-3.5 w-3.5" />
+                <span>Đọc theo dịp lễ:</span>
+              </label>
+              <select
+                id="ritual-mode-select"
+                value={activeRitualId ?? ''}
+                onChange={(e) => {
+                  const val = e.target.value || null;
+                  setActiveRitualId(val);
+                  if (val) {
+                    const found = RITUAL_SETS.find((r) => r.id === val);
+                    const firstPrayer = found?.steps.find(
+                      (s): s is Extract<typeof s, { type: 'PRAYER' }> => s.type === 'PRAYER',
+                    );
+                    if (firstPrayer) {
+                      const sec = sections.find((s) => s.slug === firstPrayer.sectionSlug);
+                      if (sec) {
+                        setActiveRitualStepIdx(0);
+                        setActiveSectionId(sec.id);
+                      }
+                    }
+                  }
+                }}
+                className="max-w-xs border border-heritage-border bg-heritage-parchment/60 px-2.5 py-1 text-xs font-medium text-heritage-ink focus:border-caodai-ochre focus:outline-none dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-heritage-dark-ink"
+              >
+                <option value="">-- Xem toàn bộ Mục lục sách --</option>
+                <optgroup label="I. Cúng Thầy Hằng Ngày & Định Kỳ">
+                  {RITUAL_SETS.filter((r) => r.group === 'CUNG_THAY').map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.title}
+                    </option>
+                  ))}
+                </optgroup>
+                <optgroup label="II. Hành Các Lễ Theo Khoa Đồng Nhi">
+                  {RITUAL_SETS.filter((r) => r.group === 'KHOA_DONG_NHI').map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.title}
+                    </option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+          )}
+        </div>
 
         {/* Chi tiết Lịch sử, Xuất bản & Bản quyền (mở rộng khi cần) */}
         {showEditionInfo && currentEdition && (
@@ -1099,7 +1229,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
             <div className="border border-heritage-border bg-heritage-paper p-4 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
               <div className="flex items-center justify-between gap-2 border-b border-heritage-border pb-2.5 dark:border-heritage-dark-border">
                 <h2 className="font-serif text-sm font-bold uppercase tracking-wider text-heritage-ink dark:text-heritage-dark-ink">
-                  Mục Lục Ấn Bản
+                  {activeRitual ? 'Trình Tự Dịp Lễ' : 'Mục Lục Ấn Bản'}
                 </h2>
                 <button
                   type="button"
@@ -1121,6 +1251,85 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                 }`}
               >
                 <nav className="overflow-hidden">
+                  {activeRitual ? (
+                    <div className="mt-3 space-y-2">
+                      <div className="border border-caodai-ochre/40 bg-heritage-parchment/50 p-2.5 text-xs dark:border-caodai-yellow/40 dark:bg-heritage-dark-surface/50">
+                        <p className="font-serif font-bold text-caodai-vermilion dark:text-caodai-yellow">
+                          {activeRitual.title}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => setActiveRitualId(null)}
+                          className="mt-1 text-[11px] font-semibold text-caodai-ochre hover:underline dark:text-caodai-yellow"
+                        >
+                          ← Quay lại Mục lục đầy đủ
+                        </button>
+                      </div>
+                      <div className="max-h-[400px] lg:max-h-[calc(100vh-16rem)] space-y-1 overflow-y-auto pr-1">
+                        {(() => {
+                          let prayerCursor = -1;
+                          return activeRitual.steps.map((step, idx) => {
+                            if (step.type === 'PHASE') {
+                              return (
+                                <div
+                                  key={`r-phase-${idx}`}
+                                  className="mt-2.5 border-b border-heritage-border pb-1 text-[11px] font-bold uppercase tracking-wide text-caodai-ochre dark:border-heritage-dark-border dark:text-caodai-yellow"
+                                >
+                                  {step.title}
+                                </div>
+                              );
+                            }
+                            if (step.type === 'ACTION') {
+                              return (
+                                <div
+                                  key={`r-act-${idx}`}
+                                  className="border-l-2 border-caodai-ochre/70 bg-heritage-parchment/30 px-2.5 py-1.5 text-[11px] italic text-heritage-muted dark:border-caodai-yellow/60 dark:bg-heritage-dark-surface/30 dark:text-heritage-dark-muted"
+                                >
+                                  {step.orderLabel ? `${step.orderLabel}. ` : ''}
+                                  {step.text}
+                                </div>
+                              );
+                            }
+                            prayerCursor++;
+                            const thisPrayerIdx = prayerCursor;
+                            const sec = sections.find((s) => s.slug === step.sectionSlug);
+                            const isActive =
+                              sec?.id === activeSectionId && activeRitualStepIdx === thisPrayerIdx;
+                            return (
+                              <button
+                                key={`r-pray-${idx}`}
+                                type="button"
+                                onClick={() => {
+                                  if (sec) {
+                                    setActiveRitualStepIdx(thisPrayerIdx);
+                                    setActiveSectionId(sec.id);
+                                    scrollToReadingStart();
+                                  }
+                                }}
+                                className={`flex w-full items-start gap-2 px-2.5 py-1.5 text-left text-xs transition-colors ${
+                                  isActive
+                                    ? 'bg-heritage-parchment font-bold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
+                                    : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
+                                }`}
+                              >
+                                <span className="shrink-0 font-bold text-caodai-ochre dark:text-caodai-yellow">
+                                  {step.orderLabel}.
+                                </span>
+                                <span className="flex-1 leading-snug">
+                                  {step.title}
+                                  {step.note && (
+                                    <span className="block text-[10px] font-normal italic text-heritage-muted dark:text-heritage-dark-muted">
+                                      ({step.note})
+                                    </span>
+                                  )}
+                                </span>
+                              </button>
+                            );
+                          });
+                        })()}
+                      </div>
+                    </div>
+                  ) : (
                   <div className="mt-3 max-h-[420px] lg:max-h-[calc(100vh-12rem)] space-y-0.5 overflow-y-auto pr-1">
                 {sections.map((sec) => {
                   const isActive = sec.id === activeSectionId;
@@ -1158,6 +1367,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                   );
                 })}
                   </div>
+                  )}
                 </nav>
               </div>
             </div>
@@ -1284,6 +1494,11 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
 
                 {/* Nội dung bài kinh */}
                 <div className="py-6">
+                  {activeRitualNote && (
+                    <div className="mb-4 border-l-2 border-caodai-vermilion bg-heritage-parchment/60 px-4 py-2 text-xs font-semibold text-caodai-vermilion dark:border-caodai-yellow dark:bg-heritage-dark-surface dark:text-caodai-yellow">
+                      Ghi chú trong dịp lễ ({activeRitual?.title}): {activeRitualNote}
+                    </div>
+                  )}
                   {activeSectionDetail.content?.contentMarkdown ? (
                     <>
                       {renderScriptureMarkdown(
@@ -1364,6 +1579,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                     disabled={!prevSection}
                     onClick={() => {
                       if (prevSection) {
+                        if (activeRitual) setActiveRitualStepIdx((i) => Math.max(0, i - 1));
                         setActiveSectionId(prevSection.id);
                         scrollToReadingStart();
                       }
@@ -1386,6 +1602,11 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                     disabled={!nextSection}
                     onClick={() => {
                       if (nextSection) {
+                        if (activeRitual) {
+                          setActiveRitualStepIdx((i) =>
+                            Math.min(ritualPrayerSteps.length - 1, i + 1),
+                          );
+                        }
                         setActiveSectionId(nextSection.id);
                         scrollToReadingStart();
                       }
@@ -1604,7 +1825,12 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
               <button
                 type="button"
                 disabled={!prevReadableSection}
-                onClick={() => prevReadableSection && setActiveSectionId(prevReadableSection.id)}
+                onClick={() => {
+                  if (prevReadableSection) {
+                    if (activeRitual) setActiveRitualStepIdx((i) => Math.max(0, i - 1));
+                    setActiveSectionId(prevReadableSection.id);
+                  }
+                }}
                 className="flex items-center gap-2 border border-heritage-border bg-heritage-paper px-2.5 py-2 text-left text-xs font-semibold text-heritage-ink transition-colors hover:border-caodai-ochre disabled:opacity-40 min-w-0 dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink"
               >
                 <ChevronLeft className="h-4 w-4 shrink-0 text-caodai-ochre dark:text-caodai-yellow" />
@@ -1621,7 +1847,14 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
               <button
                 type="button"
                 disabled={!nextReadableSection}
-                onClick={() => nextReadableSection && setActiveSectionId(nextReadableSection.id)}
+                onClick={() => {
+                  if (nextReadableSection) {
+                    if (activeRitual) {
+                      setActiveRitualStepIdx((i) => Math.min(ritualPrayerSteps.length - 1, i + 1));
+                    }
+                    setActiveSectionId(nextReadableSection.id);
+                  }
+                }}
                 className="flex items-center justify-end gap-2 border border-caodai-vermilion bg-caodai-vermilion px-2.5 py-2 text-right text-xs font-semibold text-white transition-colors hover:bg-caodai-vermilion/90 disabled:border-heritage-border disabled:bg-heritage-paper disabled:text-heritage-muted disabled:opacity-50 min-w-0 dark:disabled:border-heritage-dark-border dark:disabled:bg-heritage-dark-paper"
               >
                 <div className="min-w-0 flex-1 text-right">

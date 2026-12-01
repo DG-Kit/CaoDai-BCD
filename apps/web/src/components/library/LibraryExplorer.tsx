@@ -7,6 +7,7 @@ import {
   BookOpen,
   FileText,
   Filter,
+  ListOrdered,
   Search,
   Sparkles,
   Tag,
@@ -20,6 +21,7 @@ import {
   LibraryDomain,
 } from '@/lib/library-data';
 import { TamGiaoLoader } from '@/components/TamGiaoLoader';
+import { RitualSetsExplorer } from '@/components/library/RitualSetsExplorer';
 
 interface LibraryExplorerProps {
   domain?: LibraryDomain;
@@ -45,6 +47,7 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
   const [selectedTag, setSelectedTag] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<'BOOKS' | 'RITUALS'>('BOOKS');
 
   useEffect(() => {
     const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000/api';
@@ -142,6 +145,41 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
 
   return (
     <div className="space-y-8">
+      {/* Thanh chuyển chế độ xem trên trang Kinh Sách: Kho Kinh Sách vs Bộ Kinh Theo Dịp Lễ */}
+      {domain === 'KINH_SACH' && (
+        <div className="flex flex-wrap gap-2 border-b border-heritage-border pb-4 dark:border-heritage-dark-border">
+          <button
+            type="button"
+            onClick={() => setActiveTab('BOOKS')}
+            className={`inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
+              activeTab === 'BOOKS'
+                ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                : 'border-heritage-border bg-heritage-paper text-heritage-ink hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+            }`}
+          >
+            <BookOpen className="h-4 w-4" />
+            <span>Kho Kinh Sách</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('RITUALS')}
+            className={`inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all ${
+              activeTab === 'RITUALS'
+                ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                : 'border-heritage-border bg-heritage-paper text-heritage-ink hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:text-heritage-dark-ink'
+            }`}
+          >
+            <ListOrdered className="h-4 w-4" />
+            <span>Bộ Kinh Theo Dịp Lễ</span>
+          </button>
+        </div>
+      )}
+
+      {domain === 'KINH_SACH' && activeTab === 'RITUALS' ? (
+        <RitualSetsExplorer />
+      ) : (
+        <>
       {/* Thanh Tìm Kiếm Toàn Văn */}
       <div className="border border-heritage-border bg-heritage-paper p-5 sm:p-6 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
@@ -384,6 +422,8 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
           )}
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 }

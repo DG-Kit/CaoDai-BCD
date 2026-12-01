@@ -294,6 +294,12 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
       - Bổ sung hỗ trợ hiển thị tiêu đề `#`, `##`, trích dẫn `>` và bảng Markdown (`| ... |`).
       - Ẩn khung scan đối chiếu song song, tab scan mobile và công cụ đánh dấu chuông đối với các tài liệu văn bản dài (`hideScanComparison: true`), mở rộng khung đọc rộng rãi hơn (`lg:col-span-9` / `12`).
       - Bổ sung nút **"Xem PDF"** nổi bật ngay trên thẻ danh sách tài liệu và thanh công cụ bộ đọc, mở trực tiếp tệp PDF gốc ở tab mới.
+  - **Chức Năng Bộ Kinh Theo Từng Dịp Lễ & Đồng Bộ Giao Diện Thẻ Bìa Sách (2026-12-01):**
+    + Tổng hợp đầy đủ **31 bộ kinh cúng theo từng dịp lễ** (từ Mục 13–17 của *Tài Liệu Nguyện Vái Lạy*) tại [`apps/web/src/lib/data/ritual-sets.ts`](apps/web/src/lib/data/ritual-sets.ts), gồm Nhóm I (Cúng Tứ Thời, Sóc Vọng, Sám Hối, Cầu Phước, Nhà Tu Trung Thừa Nam, Sám Hối Đám Tang) và Nhóm II (23 nghi lễ theo Khoa Đồng Nhi từ Tắm Thánh, Gia Quan, Hôn Phối đến Tuần Cửu, Tiểu/Đại Tường, Kỵ Cơm).
+    + Xây dựng giao diện tra cứu [`RitualSetsExplorer.tsx`](apps/web/src/components/library/RitualSetsExplorer.tsx) tích hợp vào tab **"Bộ Kinh Theo Dịp Lễ"** trên trang `/library`, cho phép chọn dịp lễ để xem đúng thứ tự bài kinh (tách sẵn Tam Bửu, kèm bước hành lễ xen kẽ) và bấm đọc ngay.
+    + Nâng cấp [`SplitLibraryReader.tsx`](apps/web/src/components/library/SplitLibraryReader.tsx) hỗ trợ **Chế độ Đọc theo Dịp Lễ** (`?ritual=...&section=...` và menu chọn nhanh), tự động điều hướng `Mục trước / Mục tiếp theo` đúng theo trình tự của buổi lễ.
+    + Đồng bộ giao diện lưới thẻ bìa sách cho cả `/library` và `/tai-lieu`, cập nhật ảnh bìa chính thức cho cả 3 bộ tư liệu (`cover-kinh-cung-tu-thoi.jpg`, `cover-le-nhac-duong.jpg`, `cover-nguyen-vai-lay.jpg`).
+    + Cập nhật ảnh thực tế [`nha-tu-trung-thua-nam.jpg`](apps/web/public/images/nha-tu-trung-thua-nam.jpg) cho trang `/to-dinh`, tối ưu animation mượt cho menu mobile/mục lục và sửa responsive Lịch Đạo trên điện thoại.
 
 ## 4. Kế hoạch tiếp theo
 
