@@ -72,6 +72,7 @@ export interface LibraryDocument {
   historicalOrigin?: string | null;
   isComparativeReference: boolean;
   hideScanComparison?: boolean;
+  coverImageUrl?: string | null;
   ritualTags: string[];
   purposeTags: string[];
   timingTags: string[];
@@ -3666,6 +3667,7 @@ export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
       'Ấn hành năm thứ 43 Đại Đạo Tam Kỳ Phổ Độ bởi Hội Thánh Cao Đài Ban Chỉnh Đạo, tập hợp các tài liệu giảng dạy tại Lễ Nhạc Đường từ năm Đạo thứ 14 để thống nhứt nghi thức hành lễ Thiên Đạo và Nhơn Đạo.',
     isComparativeReference: false,
     hideScanComparison: true,
+    coverImageUrl: '/images/cover-le-nhac-duong.jpg',
     ritualTags: ['Lễ Nhạc Đường', 'Thiên Đạo', 'Nhơn Đạo', 'Nghi tiết hành lễ'],
     purposeTags: ['Hướng dẫn hành lễ', 'Đạo phục', 'Thiết đàn', 'Khoa Đồng Nhi'],
     timingTags: ['Đại đàn & Trung đàn', 'Quan Hôn Tang Tế'],
@@ -3701,7 +3703,7 @@ export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
   {
     id: 'doc-3',
     slug: 'tai-lieu-nguyen-vai-lay',
-    title: 'Tài Liệu Nguyện Vái Lạy',
+    title: 'Tài Liệu Nguyện Vái Lạy và Khoa Áp Dụng Kinh',
     authorOrIssuingBody: 'Hội Thánh Cao Đài Ban Chỉnh Đạo Ban Hành',
     summary:
       'Tài liệu tổng hợp cách thức nguyện vái lạy, bắt Ấn Tý, nguyện các lòng sớ Tam Giáo, sớ Thâu Nhập Môn, Cầu An, Cầu Lành, Cầu Siêu, quy định số lạy/gật cho từng bài kinh, áp dụng kinh cúng Tứ Thời, Sóc Vọng và hành lễ theo Khoa Đồng Nhi.',
@@ -3709,6 +3711,7 @@ export const FALLBACK_DOCUMENTS: LibraryDocument[] = [
       'Trích lục từ Thánh Ngôn Hiệp Tuyển, Kinh Cúng Tứ Thời và Quan Hôn Tang Tế, cùng tài liệu Lễ Nhạc Đường do Hội Thánh Cao Đài Ban Chỉnh Đạo ban hành nhằm thống nhứt cách hành lễ trong toàn Đạo.',
     isComparativeReference: false,
     hideScanComparison: true,
+    coverImageUrl: '/images/cover-nguyen-vai-lay.jpg',
     ritualTags: ['Nguyện Vái Lạy', 'Bắt Ấn Tý', 'Lòng Sớ', 'Khoa Đồng Nhi'],
     purposeTags: ['Hướng dẫn hành lễ', 'Cúng Tứ Thời', 'Sóc Vọng', 'Tang lễ'],
     timingTags: ['Tý - Mẹo - Ngọ - Dậu', 'Sóc Vọng', 'Đại lễ hằng năm'],

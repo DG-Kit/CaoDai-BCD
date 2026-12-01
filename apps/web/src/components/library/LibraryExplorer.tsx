@@ -214,60 +214,67 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
         )}
       </div>
 
-      {/* Bố cục chính: Cột Danh Mục (Trái) + Danh Sách Tác Phẩm (Phải) */}
+      {/* Bố cục chính: Ẩn cột danh mục khi phân khu Tài Liệu chỉ có 1 danh mục để trưng bày dạng lưới Card bìa sách thoáng rộng */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* Cột 9 Danh mục chuẩn */}
-        <aside className="lg:col-span-4 xl:col-span-3">
-          <div className="border border-heritage-border bg-heritage-paper p-5 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
-            <div className="mb-3 flex items-center gap-2 border-b border-heritage-border pb-3 dark:border-heritage-dark-border">
-              <Filter className="h-4 w-4 text-caodai-ochre dark:text-caodai-yellow" />
-              <h2 className="font-serif text-base font-bold text-heritage-ink dark:text-heritage-dark-ink">
-                Danh Mục Thư Viện
-              </h2>
+        {!(domain === 'LE_NHAC_DUONG' && categories.length <= 1) && (
+          <aside className="lg:col-span-4 xl:col-span-3">
+            <div className="border border-heritage-border bg-heritage-paper p-5 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
+              <div className="mb-3 flex items-center gap-2 border-b border-heritage-border pb-3 dark:border-heritage-dark-border">
+                <Filter className="h-4 w-4 text-caodai-ochre dark:text-caodai-yellow" />
+                <h2 className="font-serif text-base font-bold text-heritage-ink dark:text-heritage-dark-ink">
+                  Danh Mục Thư Viện
+                </h2>
+              </div>
+
+              <nav className="space-y-1" aria-label="Danh mục kinh sách">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory('ALL')}
+                  className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
+                    selectedCategory === 'ALL'
+                      ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
+                      : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
+                  }`}
+                >
+                  <span>Tất cả chuyên mục</span>
+                  <span className="text-xs text-heritage-muted dark:text-heritage-dark-muted">
+                    {documents.length}
+                  </span>
+                </button>
+
+                {categories.map((cat) => {
+                  const isActive = selectedCategory === cat.slug;
+                  return (
+                    <button
+                      key={cat.slug}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.slug)}
+                      className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
+                        isActive
+                          ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
+                          : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
+                      }`}
+                    >
+                      <span className="truncate pr-2">{cat.name}</span>
+                      <span className="shrink-0 text-xs text-heritage-muted dark:text-heritage-dark-muted">
+                        {cat.publishedDocumentCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
             </div>
-
-            <nav className="space-y-1" aria-label="Danh mục kinh sách">
-              <button
-                type="button"
-                onClick={() => setSelectedCategory('ALL')}
-                className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
-                  selectedCategory === 'ALL'
-                    ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
-                    : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
-                }`}
-              >
-                <span>Tất cả chuyên mục</span>
-                <span className="text-xs text-heritage-muted dark:text-heritage-dark-muted">
-                  {documents.length}
-                </span>
-              </button>
-
-              {categories.map((cat) => {
-                const isActive = selectedCategory === cat.slug;
-                return (
-                  <button
-                    key={cat.slug}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat.slug)}
-                    className={`flex w-full items-center justify-between px-3 py-2 text-left text-sm transition-colors ${
-                      isActive
-                        ? 'bg-heritage-parchment font-semibold text-caodai-vermilion dark:bg-heritage-dark-surface dark:text-caodai-yellow'
-                        : 'text-heritage-ink hover:bg-heritage-parchment/50 dark:text-heritage-dark-ink dark:hover:bg-heritage-dark-surface/50'
-                    }`}
-                  >
-                    <span className="truncate pr-2">{cat.name}</span>
-                    <span className="shrink-0 text-xs text-heritage-muted dark:text-heritage-dark-muted">
-                      {cat.publishedDocumentCount}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-        </aside>
+          </aside>
+        )}
 
         {/* Danh sách Tác Phẩm */}
-        <div className="lg:col-span-8 xl:col-span-9">
+        <div
+          className={
+            domain === 'LE_NHAC_DUONG' && categories.length <= 1
+              ? 'lg:col-span-12'
+              : 'lg:col-span-8 xl:col-span-9'
+          }
+        >
           {loading ? (
             <div className="border border-heritage-border bg-heritage-paper p-12 text-center text-sm dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
               <TamGiaoLoader size="md" label="Đang tải danh mục tư liệu..." />
@@ -290,6 +297,81 @@ export function LibraryExplorer({ domain = 'KINH_SACH' }: LibraryExplorerProps) 
               >
                 Xem tất cả tác phẩm hiện có
               </button>
+            </div>
+          ) : domain === 'LE_NHAC_DUONG' ? (
+            /* Giao diện Lưới Thẻ Bìa Sách gọn gàng cho phân khu Tài Liệu */
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredDocuments.map((doc) => {
+                const latestEdition = doc.editions?.[0];
+                const pdfStoragePath = latestEdition?.files?.[0]?.storagePath;
+
+                return (
+                  <article
+                    key={doc.slug}
+                    className="group flex flex-col border border-heritage-border bg-heritage-paper transition-colors hover:border-caodai-ochre dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:hover:border-caodai-yellow"
+                  >
+                    {/* Ảnh trang bìa sách */}
+                    <Link
+                      href={`/library/${doc.slug}`}
+                      className="relative block aspect-[3/4] w-full overflow-hidden border-b border-heritage-border bg-heritage-parchment/50 p-4 dark:border-heritage-dark-border dark:bg-heritage-dark-surface/60"
+                    >
+                      {doc.coverImageUrl ? (
+                        <img
+                          src={doc.coverImageUrl}
+                          alt={`Trang bìa ${doc.title}`}
+                          className="h-full w-full object-contain transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center text-heritage-muted">
+                          <BookOpen className="mb-2 h-10 w-10 opacity-40" />
+                          <span className="text-xs font-medium">Chưa có ảnh bìa</span>
+                        </div>
+                      )}
+                    </Link>
+
+                    {/* Thông tin ngắn gọn & nút thao tác */}
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <h3 className="font-serif text-lg font-bold leading-snug text-heritage-ink dark:text-heritage-dark-ink">
+                          <Link
+                            href={`/library/${doc.slug}`}
+                            className="hover:text-caodai-vermilion dark:hover:text-caodai-yellow"
+                          >
+                            {doc.title}
+                          </Link>
+                        </h3>
+                        {latestEdition?.editionLabel && (
+                          <p className="mt-1.5 text-xs text-heritage-muted dark:text-heritage-dark-muted">
+                            {latestEdition.editionLabel}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="mt-5 flex items-center gap-2.5 border-t border-heritage-border/70 pt-4 dark:border-heritage-dark-border/70">
+                        {pdfStoragePath && (
+                          <a
+                            href={pdfStoragePath}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex flex-1 items-center justify-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3 py-2 text-xs font-bold uppercase tracking-wider text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow dark:hover:bg-caodai-yellow dark:hover:text-heritage-wood"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            <span>Xem PDF</span>
+                          </a>
+                        )}
+                        <Link
+                          href={`/library/${doc.slug}`}
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 bg-caodai-vermilion px-3 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
+                        >
+                          <span>Đọc tài liệu</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           ) : (
             <div className="space-y-5">
