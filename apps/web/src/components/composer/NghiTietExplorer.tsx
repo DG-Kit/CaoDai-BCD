@@ -25,26 +25,28 @@ const FONT_SIZES = [
 
 function renderNghiTietLines(lines: string[], textClass: string) {
   return (
-    <div className={`space-y-2 font-serif text-heritage-ink dark:text-heritage-dark-ink ${textClass}`}>
+    <div className={`font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
         // Bỏ qua dòng lặp lại tiêu đề đầu tiên nếu trùng với heading
         if (idx === 0 && /^(NGHI TIẾT|NGHI CÚNG|BẢNG XƯỚNG|LỄ THƯỢNG PHƯỚN)/i.test(line)) {
           return null;
         }
 
-        // Bước xướng đánh số: "1./ ...", "48/ ..."
-        const stepMatch = line.match(/^(\d+)\s*\.?\/\s*(.+)$/);
+        // Bước xướng đánh số: "1./ ...", "48/ ...", "51. ...", hoặc "5./"
+        const stepMatch = line.match(/^(\d+)\s*(?:\.?\/|\.)\s*(.*)$/);
         if (stepMatch) {
           const [, num, body] = stepMatch;
           return (
             <div
               key={idx}
-              className="flex items-start gap-3 border-b border-heritage-border/50 py-2 last:border-b-0 dark:border-heritage-dark-border/50"
+              className="flex items-center gap-3.5 border-b border-heritage-border py-2.5 last:border-b-0"
             >
-              <span className="mt-0.5 flex h-7 min-w-[2rem] shrink-0 items-center justify-center border border-heritage-border bg-heritage-parchment/70 px-1.5 font-sans text-xs font-bold text-caodai-vermilion dark:border-heritage-dark-border dark:bg-heritage-dark-surface dark:text-caodai-yellow">
+              <span className="flex h-7 min-w-[2.25rem] shrink-0 items-center justify-center border border-heritage-border bg-heritage-parchment px-1.5 font-sans text-xs font-bold text-caodai-ochre">
                 {num}
               </span>
-              <span className="flex-1">{body}</span>
+              <span className="flex-1 leading-snug">
+                {body || <span className="italic text-heritage-muted">(Theo nghi thức)</span>}
+              </span>
             </div>
           );
         }
@@ -54,7 +56,7 @@ function renderNghiTietLines(lines: string[], textClass: string) {
           return (
             <div
               key={idx}
-              className="my-2 border-l-2 border-caodai-ochre bg-heritage-parchment/50 px-3.5 py-2 text-sm italic text-heritage-wood dark:border-caodai-yellow dark:bg-heritage-dark-surface/50 dark:text-heritage-dark-ink/90"
+              className="my-2.5 border-l-2 border-caodai-ochre bg-heritage-parchment px-3.5 py-2 text-sm italic text-heritage-wood"
             >
               {line}
             </div>
@@ -242,8 +244,8 @@ export function NghiTietExplorer() {
                       onClick={() => setSelectedId(item.id)}
                       className={`w-full border px-3 py-2.5 text-left transition-colors ${
                         isActive
-                          ? 'border-caodai-vermilion bg-heritage-parchment/80 dark:border-caodai-yellow dark:bg-heritage-dark-surface'
-                          : 'border-heritage-border/70 bg-heritage-paper hover:border-caodai-ochre/70 hover:bg-heritage-parchment/40 dark:border-heritage-dark-border dark:bg-heritage-dark-paper dark:hover:bg-heritage-dark-surface/50'
+                          ? 'border-caodai-vermilion bg-heritage-parchment'
+                          : 'border-heritage-border bg-heritage-paper hover:border-caodai-ochre hover:bg-heritage-parchment'
                       }`}
                     >
                       <span
