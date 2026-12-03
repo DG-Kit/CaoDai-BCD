@@ -300,6 +300,10 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
     + Nâng cấp [`SplitLibraryReader.tsx`](apps/web/src/components/library/SplitLibraryReader.tsx) hỗ trợ **Chế độ Đọc theo Dịp Lễ** (`?ritual=...&section=...` và menu chọn nhanh), tự động điều hướng `Mục trước / Mục tiếp theo` đúng theo trình tự của buổi lễ.
     + Đồng bộ giao diện lưới thẻ bìa sách cho cả `/library` và `/tai-lieu`, cập nhật ảnh bìa chính thức cho cả 3 bộ tư liệu (`cover-kinh-cung-tu-thoi.jpg`, `cover-le-nhac-duong.jpg`, `cover-nguyen-vai-lay.jpg`).
     + Cập nhật ảnh thực tế [`nha-tu-trung-thua-nam.jpg`](apps/web/public/images/nha-tu-trung-thua-nam.jpg) cho trang `/to-dinh`, tối ưu animation mượt cho menu mobile/mục lục và sửa responsive Lịch Đạo trên điện thoại.
+  - **Trang Biểu Mẫu (`/composer`) & Nghi Tiết Các Đàn Cúng (2026-12-03):**
+    + Đổi nhãn hiển thị trên Navbar & Trang chủ: `Lịch Đạo` → **Lịch**, `Soạn Sớ Văn` → **Biểu Mẫu**.
+    + Trích xuất và chuyển mã Unicode 15 tệp Word bảng xướng nghi tiết từ `Xuong.zip` (loại bỏ nhóm Đình/Miễu và tệp mục lục lỗi `THAO XA HIEN CUNG.docx`) vào [`apps/web/src/lib/data/nghi-tiet-data.ts`](apps/web/src/lib/data/nghi-tiet-data.ts).
+    + Xây dựng trang [`/composer`](apps/web/src/app/composer/page.tsx) và bộ đọc [`NghiTietExplorer.tsx`](apps/web/src/components/composer/NghiTietExplorer.tsx) (tìm kiếm, lọc 2 nhóm Đàn Cúng & Cúng Vong/Tuần Tự, tăng/giảm cỡ chữ, xem Toàn màn hình).
 
 ## 4. Kế hoạch tiếp theo
 

@@ -54,11 +54,11 @@ export default function HomePage() {
     },
     {
       title: 'Biểu Mẫu',
-      description: 'Tổng hợp các biểu mẫu, lòng sớ và văn bản mẫu được trích lục từ Tài Liệu Lễ Nhạc Đường nhằm phục vụ thuận tiện cho công việc hành lễ.',
+      description: 'Tổng hợp bảng xướng nghi tiết các đàn cúng cùng các biểu mẫu, lòng sớ trích lục từ Tài Liệu Lễ Nhạc Đường phục vụ công việc hành lễ.',
       icon: FileEdit,
       href: '/composer',
       tag: 'Nghi Lễ',
-      highlights: ['Trích lục từ Lễ Nhạc Đường', 'Lòng sớ & văn bản hành lễ', 'Tra cứu & sử dụng trực tiếp'],
+      highlights: ['Nghi tiết các đàn cúng', 'Trích lục từ Lễ Nhạc Đường', 'Lòng sớ & văn bản hành lễ'],
     },
     {
       title: 'Đạo Sử & Gương Tiền Bối',
