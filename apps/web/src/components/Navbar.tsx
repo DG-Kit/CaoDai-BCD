@@ -27,9 +27,9 @@ export function Navbar() {
     { href: '/', label: 'Trang Chủ', icon: Home },
     { href: '/library', label: 'Kinh Sách', icon: BookOpen },
     { href: '/tai-lieu', label: 'Tài Liệu', icon: FileText },
-    { href: '/calendar', label: 'Lịch Đạo', icon: Calendar },
+    { href: '/calendar', label: 'Lịch', icon: Calendar },
     { href: '/to-dinh', label: 'Tòa Thánh Bến Tre', icon: MapPin },
-    { href: '/composer', label: 'Soạn Sớ Văn', icon: FileEdit },
+    { href: '/composer', label: 'Biểu Mẫu', icon: FileEdit },
     { href: '/research', label: 'Đạo Sử', icon: Search },
   ];
 

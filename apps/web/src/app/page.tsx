@@ -37,7 +37,7 @@ export default function HomePage() {
       highlights: ['Văn bản & Kỷ yếu', 'Nghi thức & Hướng dẫn', 'Tài liệu chuyên biệt'],
     },
     {
-      title: 'Lịch Đạo & Ngày Ăn Chay',
+      title: 'Lịch',
       description: 'Lịch âm dương, ngày sóc vọng, các ngày lễ vía lớn trong năm cùng tùy chọn xem lịch ăn chay (lục trai, thập trai, thiên ngươn) và Can Chi.',
       icon: Calendar,
       href: '/calendar',
@@ -53,12 +53,12 @@ export default function HomePage() {
       highlights: ['Tòa Thánh & Diêu Trì Bửu Điện', 'Vườn Kỳ Thọ & 4 Nhà Tu Nam Nữ', 'Lịch sử, Xây dựng & Đường đi đến'],
     },
     {
-      title: 'Soạn Sớ Văn & Biểu Mẫu',
-      description: 'Hỗ trợ đồng đạo soạn thảo sớ văn dâng lễ, sớ cầu an, cầu siêu và các biểu mẫu nghi lễ gia đạo theo đúng khuôn phép truyền thống.',
+      title: 'Biểu Mẫu',
+      description: 'Tổng hợp các biểu mẫu, lòng sớ và văn bản mẫu được trích lục từ Tài Liệu Lễ Nhạc Đường nhằm phục vụ thuận tiện cho công việc hành lễ.',
       icon: FileEdit,
       href: '/composer',
       tag: 'Nghi Lễ',
-      highlights: ['Mẫu sớ văn cúng tế', 'Xem trước khi in ấn', 'Xuất bản in rõ nét'],
+      highlights: ['Trích lục từ Lễ Nhạc Đường', 'Lòng sớ & văn bản hành lễ', 'Tra cứu & sử dụng trực tiếp'],
     },
     {
       title: 'Đạo Sử & Gương Tiền Bối',
