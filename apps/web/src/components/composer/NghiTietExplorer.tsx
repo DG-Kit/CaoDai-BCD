@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
   ChevronLeft,
   ChevronRight,
   ListOrdered,
@@ -9,6 +10,7 @@ import {
   Minimize2,
   Minus,
   Plus,
+  RotateCcw,
   ScrollText,
   Search,
   Sparkles,
@@ -23,7 +25,15 @@ const FONT_SIZES = [
   { label: 'Rất lớn', textClass: 'text-xl leading-loose' },
 ];
 
-function renderNghiTietLines(lines: string[], textClass: string) {
+const STEP_REGEX = /^(\d+)\s*(?:\.?\/|\.)\s*(.*)$/;
+
+function renderNghiTietLines(
+  lines: string[],
+  textClass: string,
+  activeStepLineIdx: number | null,
+  onToggleStep: (lineIdx: number) => void,
+  activeRowRef: React.MutableRefObject<HTMLButtonElement | null>,
+) {
   return (
     <div className={`font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
@@ -33,21 +43,47 @@ function renderNghiTietLines(lines: string[], textClass: string) {
         }
 
         // Bước xướng đánh số: "1./ ...", "48/ ...", "51. ...", hoặc "5./"
-        const stepMatch = line.match(/^(\d+)\s*(?:\.?\/|\.)\s*(.*)$/);
+        const stepMatch = line.match(STEP_REGEX);
         if (stepMatch) {
           const [, num, body] = stepMatch;
+          const isCurrent = activeStepLineIdx === idx;
+          const isCompleted = activeStepLineIdx !== null && idx < activeStepLineIdx;
+
           return (
-            <div
+            <button
               key={idx}
-              className="flex items-center gap-3.5 border-b border-heritage-border py-2.5 last:border-b-0"
+              ref={isCurrent ? activeRowRef : undefined}
+              type="button"
+              onClick={() => onToggleStep(idx)}
+              aria-pressed={isCurrent}
+              className={`group flex w-full items-center gap-3.5 border-b border-heritage-border text-left transition-all duration-150 last:border-b-0 ${
+                isCurrent
+                  ? 'border-l-4 border-l-caodai-vermilion bg-heritage-parchment px-3 py-3 font-semibold text-heritage-wood'
+                  : isCompleted
+                    ? 'px-2 py-2.5 opacity-45 hover:opacity-80'
+                    : 'px-2 py-2.5 hover:bg-heritage-parchment/50'
+              }`}
+              title={
+                isCurrent
+                  ? 'Đang xướng câu này (nhấn để bỏ đánh dấu)'
+                  : 'Nhấn để đánh dấu đang xướng câu này'
+              }
             >
-              <span className="flex h-7 min-w-[2.25rem] shrink-0 items-center justify-center border border-heritage-border bg-heritage-parchment px-1.5 font-sans text-xs font-bold text-caodai-ochre">
-                {num}
+              <span
+                className={`flex h-7 min-w-[2.25rem] shrink-0 items-center justify-center border px-1.5 font-sans text-xs font-bold transition-colors ${
+                  isCurrent
+                    ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                    : isCompleted
+                      ? 'border-heritage-border bg-heritage-parchment text-heritage-muted'
+                      : 'border-heritage-border bg-heritage-parchment text-caodai-ochre group-hover:border-caodai-ochre'
+                }`}
+              >
+                {isCompleted ? <Check className="h-3.5 w-3.5" /> : num}
               </span>
               <span className="flex-1 leading-snug">
                 {body || <span className="italic text-heritage-muted">(Theo nghi thức)</span>}
               </span>
-            </div>
+            </button>
           );
         }
 
@@ -95,6 +131,8 @@ export function NghiTietExplorer() {
   const [selectedId, setSelectedId] = useState<string>(NGHI_TIET_ITEMS[0]!.id);
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [activeStepLineIdx, setActiveStepLineIdx] = useState<number | null>(null);
+  const activeRowRef = useRef<HTMLButtonElement | null>(null);
 
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -119,17 +157,65 @@ export function NghiTietExplorer() {
   const nextItem =
     activeIdx >= 0 && activeIdx < filteredItems.length - 1 ? filteredItems[activeIdx + 1] : null;
 
+  const stepLineIndices = useMemo(() => {
+    if (!activeItem) return [];
+    const list: number[] = [];
+    activeItem.lines.forEach((l, idx) => {
+      if (idx === 0 && /^(NGHI TIẾT|NGHI CÚNG|BẢNG XƯỚNG|LỄ THƯỢNG PHƯỚN)/i.test(l)) return;
+      if (STEP_REGEX.test(l)) list.push(idx);
+    });
+    return list;
+  }, [activeItem]);
+
+  const currentStepPos =
+    activeStepLineIdx !== null ? stepLineIndices.indexOf(activeStepLineIdx) : -1;
+
+  useEffect(() => {
+    setActiveStepLineIdx(null);
+  }, [activeItem?.id]);
+
+  const handleToggleStep = (lineIdx: number) => {
+    setActiveStepLineIdx((prev) => (prev === lineIdx ? null : lineIdx));
+  };
+
+  const handleStepDelta = (delta: 1 | -1) => {
+    if (stepLineIndices.length === 0) return;
+    let nextPos = 0;
+    if (currentStepPos === -1) {
+      nextPos = delta === 1 ? 0 : stepLineIndices.length - 1;
+    } else {
+      nextPos = Math.max(0, Math.min(stepLineIndices.length - 1, currentStepPos + delta));
+    }
+    const targetIdx = stepLineIndices[nextPos] ?? null;
+    setActiveStepLineIdx(targetIdx);
+    requestAnimationFrame(() => {
+      activeRowRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'Escape' && isFullscreen) {
+        setIsFullscreen(false);
+      } else if ((isFullscreen || activeStepLineIdx !== null) && e.key === 'ArrowDown') {
+        e.preventDefault();
+        handleStepDelta(1);
+      } else if ((isFullscreen || activeStepLineIdx !== null) && e.key === 'ArrowUp') {
+        e.preventDefault();
+        handleStepDelta(-1);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
   useEffect(() => {
     if (!isFullscreen) return;
     const prevOverflow = window.document.body.style.overflow;
     window.document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsFullscreen(false);
-    };
-    window.addEventListener('keydown', onKey);
     return () => {
       window.document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKey);
     };
   }, [isFullscreen]);
 
@@ -328,11 +414,61 @@ export function NghiTietExplorer() {
                   </p>
                 </div>
 
+                {/* Thanh gợi ý & điều khiển đánh dấu từng câu xướng */}
+                {stepLineIndices.length > 0 && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-heritage-border bg-heritage-parchment/60 px-3.5 py-2 text-xs">
+                    <span className="text-heritage-muted">
+                      {currentStepPos >= 0 ? (
+                        <>
+                          Đang xướng: <strong className="text-caodai-vermilion">Câu {currentStepPos + 1} / {stepLineIndices.length}</strong>
+                          <span className="hidden sm:inline"> (Dùng phím ↑ / ↓ hoặc nhấn câu tiếp theo)</span>
+                        </>
+                      ) : (
+                        'Nhấn vào từng câu bên dưới để đánh dấu vị trí đang xướng'
+                      )}
+                    </span>
+
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleStepDelta(-1)}
+                        disabled={currentStepPos <= 0}
+                        className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2.5 py-1 font-semibold text-heritage-wood hover:border-caodai-ochre disabled:opacity-40"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" />
+                        <span>Câu trước</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleStepDelta(1)}
+                        disabled={currentStepPos >= stepLineIndices.length - 1}
+                        className="inline-flex items-center gap-1 border border-caodai-vermilion bg-caodai-vermilion px-2.5 py-1 font-bold text-white hover:bg-caodai-vermilion/90 disabled:opacity-40"
+                      >
+                        <span>Câu tiếp</span>
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </button>
+                      {activeStepLineIdx !== null && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveStepLineIdx(null)}
+                          className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2 py-1 font-medium text-heritage-muted hover:text-caodai-vermilion"
+                          title="Xóa đánh dấu"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {/* Danh sách từng câu xướng */}
                 <div className="py-5">
                   {renderNghiTietLines(
                     activeItem.lines,
                     FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-relaxed',
+                    activeStepLineIdx,
+                    handleToggleStep,
+                    activeRowRef,
                   )}
                 </div>
 
@@ -433,10 +569,59 @@ export function NghiTietExplorer() {
                 {renderNghiTietLines(
                   activeItem.lines,
                   FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-relaxed',
+                  activeStepLineIdx,
+                  handleToggleStep,
+                  activeRowRef,
                 )}
               </div>
             </article>
           </div>
+
+          {/* Thanh điều khiển đánh dấu câu ở đáy màn hình Toàn màn hình */}
+          {stepLineIndices.length > 0 && (
+            <footer className="border-t border-heritage-border bg-heritage-parchment px-4 py-2.5 sm:px-6">
+              <div className="mx-auto flex max-w-3xl items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleStepDelta(-1)}
+                  disabled={currentStepPos <= 0}
+                  className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-paper px-3.5 py-2 text-xs font-semibold text-heritage-wood hover:border-caodai-ochre disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                  <span>Câu trước</span>
+                </button>
+
+                <div className="flex items-center gap-2 text-xs font-semibold text-heritage-muted">
+                  <span>
+                    {currentStepPos >= 0
+                      ? `Câu ${currentStepPos + 1} / ${stepLineIndices.length}`
+                      : `Tổng ${stepLineIndices.length} câu`}
+                  </span>
+                  {activeStepLineIdx !== null && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveStepLineIdx(null)}
+                      className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2 py-1 text-[11px] hover:text-caodai-vermilion"
+                      title="Đặt lại đánh dấu"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span className="hidden sm:inline">Đặt lại</span>
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => handleStepDelta(1)}
+                  disabled={currentStepPos >= stepLineIndices.length - 1}
+                  className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-4 py-2 text-xs font-bold text-white hover:bg-caodai-vermilion/90 disabled:opacity-40"
+                >
+                  <span>Câu tiếp theo</span>
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </footer>
+          )}
         </div>
       )}
     </div>
