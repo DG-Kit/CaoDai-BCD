@@ -269,59 +269,61 @@ export function NghiTietExplorer() {
           <section className="lg:col-span-8">
             {activeItem && (
               <div className="border border-heritage-border bg-heritage-paper p-5 sm:p-8 dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-heritage-border pb-4 dark:border-heritage-dark-border">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre dark:text-caodai-yellow">
+                <div className="border-b border-heritage-border pb-4">
+                  {/* Hàng trên: Nhãn phân loại bên trái + Nút cỡ chữ & Toàn màn hình cố định bên phải (không bị đẩy xuống khi tiêu đề dài) */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre">
                       <Sparkles className="h-3.5 w-3.5" />
                       {activeItem.group === 'DAN_CUNG'
                         ? 'Nghi Tiết Đàn Cúng'
                         : 'Cúng Vong & Tuần Tự'}
                     </span>
-                    <h3 className="mt-1.5 font-serif text-2xl font-bold text-heritage-ink dark:text-heritage-dark-ink">
-                      {activeItem.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-heritage-muted dark:text-heritage-dark-muted">
-                      {activeItem.subtitle}
-                    </p>
-                  </div>
 
-                  {/* Thanh điều chỉnh cỡ chữ & Toàn màn hình */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="flex items-center border border-heritage-border bg-heritage-paper dark:border-heritage-dark-border dark:bg-heritage-dark-paper">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center border border-heritage-border bg-heritage-paper">
+                        <button
+                          type="button"
+                          onClick={() => setFontSizeIdx((p) => Math.max(0, p - 1))}
+                          disabled={fontSizeIdx === 0}
+                          className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
+                          title="Giảm cỡ chữ"
+                        >
+                          <Minus className="h-3.5 w-3.5" />
+                        </button>
+                        <span className="border-x border-heritage-border px-2 py-1 text-xs font-medium text-heritage-muted">
+                          {FONT_SIZES[fontSizeIdx]?.label}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFontSizeIdx((p) => Math.min(FONT_SIZES.length - 1, p + 1))
+                          }
+                          disabled={fontSizeIdx === FONT_SIZES.length - 1}
+                          className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
+                          title="Tăng cỡ chữ"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+
                       <button
                         type="button"
-                        onClick={() => setFontSizeIdx((p) => Math.max(0, p - 1))}
-                        disabled={fontSizeIdx === 0}
-                        className="px-2 py-1.5 text-xs text-heritage-ink disabled:opacity-40 dark:text-heritage-dark-ink"
-                        title="Giảm cỡ chữ"
+                        onClick={() => setIsFullscreen(true)}
+                        className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-caodai-vermilion/90"
                       >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="border-x border-heritage-border px-2 py-1 text-xs font-medium text-heritage-muted dark:border-heritage-dark-border dark:text-heritage-dark-muted">
-                        {FONT_SIZES[fontSizeIdx]?.label}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setFontSizeIdx((p) => Math.min(FONT_SIZES.length - 1, p + 1))
-                        }
-                        disabled={fontSizeIdx === FONT_SIZES.length - 1}
-                        className="px-2 py-1.5 text-xs text-heritage-ink disabled:opacity-40 dark:text-heritage-dark-ink"
-                        title="Tăng cỡ chữ"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
+                        <Maximize2 className="h-3.5 w-3.5" />
+                        <span>Toàn màn hình</span>
                       </button>
                     </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setIsFullscreen(true)}
-                      className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-caodai-vermilion/90"
-                    >
-                      <Maximize2 className="h-3.5 w-3.5" />
-                      <span>Toàn màn hình</span>
-                    </button>
                   </div>
+
+                  {/* Tiêu đề toàn chiều rộng để không chèn ép các nút */}
+                  <h3 className="mt-2 font-serif text-2xl font-bold text-heritage-wood">
+                    {activeItem.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-heritage-muted">
+                    {activeItem.subtitle}
+                  </p>
                 </div>
 
                 {/* Danh sách từng câu xướng */}

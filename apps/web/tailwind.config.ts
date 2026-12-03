@@ -27,6 +27,13 @@ const config: Config = {
           indigo: 'var(--caodai-indigo)',
           pine: 'var(--caodai-pine)',
           pineSubtle: 'var(--caodai-pine-subtle)',
+          // Aliases đảm bảo các class dark:border-heritage-dark-border dùng đúng biến màu tối ấm
+          ink: 'var(--text-primary)',
+          'dark-paper': 'var(--bg-canvas)',
+          'dark-surface': 'var(--bg-surface)',
+          'dark-border': 'var(--border-subtle)',
+          'dark-ink': 'var(--text-primary)',
+          'dark-muted': 'var(--text-muted)',
         },
         // Ba màu sắc chủ đạo Tam Giáo của Đạo Cao Đài & Thanh Trai
         caodai: {
