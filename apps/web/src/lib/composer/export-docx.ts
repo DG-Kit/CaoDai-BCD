@@ -2,11 +2,13 @@ import { AlignmentType, Document, Packer, Paragraph, TextRun } from 'docx';
 import { classifySoVanLine } from './so-van-placeholders';
 
 const FONT_NAME = 'Times New Roman';
-const COLOR_RED = '9E2A2B';
-const COLOR_GOLD = '8B5E1A';
-const COLOR_TEXT = '111111';
+const COLOR_BLACK = '000000';
 
 export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
+  const isLongSo = resolvedLines.length > 32 || resolvedLines.join('').length > 1800;
+  const fontSize = isLongSo ? 20 : 22; // 10pt cho sớ dài, 11pt cho sớ chuẩn để vừa 1 mặt A4
+  const lineSpacing = isLongSo ? 230 : 250;
+
   const paragraphs = resolvedLines.map((line, idx) => {
     const trimmed = line.trim();
     const { kind, topSpace } = classifySoVanLine(trimmed, idx);
@@ -19,32 +21,28 @@ export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
       kind === 'closingStart' ||
       kind === 'closing';
 
-    const isRed =
+    const bold =
       kind === 'topHeader' ||
       kind === 'topHeaderDuy' ||
+      kind === 'centeredGroupHeading' ||
       kind === 'closingStart' ||
       kind === 'closing';
 
-    const isGold = kind === 'centeredGroupHeading';
-
-    const color = isRed ? COLOR_RED : isGold ? COLOR_GOLD : COLOR_TEXT;
-    const bold = isRed || isGold;
-
     return new Paragraph({
       alignment: isCentered ? AlignmentType.CENTER : AlignmentType.LEFT,
-      indent: kind === 'deityList' ? { left: 600 } : undefined,
+      indent: kind === 'deityList' ? { left: 480 } : undefined,
       spacing: {
-        before: topSpace ? 160 : 40,
-        after: kind === 'topHeaderDuy' ? 120 : 60,
-        line: 320,
+        before: topSpace ? (isLongSo ? 60 : 90) : 0,
+        after: kind === 'topHeaderDuy' ? 60 : isLongSo ? 15 : 25,
+        line: lineSpacing,
       },
       children: [
         new TextRun({
           text: trimmed,
           font: FONT_NAME,
-          size: 26, // 13pt
+          size: fontSize,
           bold,
-          color,
+          color: COLOR_BLACK,
         }),
       ],
     });
@@ -56,14 +54,14 @@ export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
         properties: {
           page: {
             size: {
-              width: 11906, // A4 width in twips
-              height: 16838, // A4 height in twips
+              width: 11906, // A4 width (210mm)
+              height: 16838, // A4 height (297mm)
             },
             margin: {
-              top: 1020,
-              right: 1134,
-              bottom: 1020,
-              left: 1134,
+              top: 567, // 10mm
+              right: 720, // ~12.7mm
+              bottom: 567, // 10mm
+              left: 720, // ~12.7mm
             },
           },
         },
