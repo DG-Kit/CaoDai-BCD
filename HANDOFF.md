@@ -304,7 +304,7 @@ Theo kế hoạch chi tiết [`docs/06-planning/PHASE_1_CALENDAR_PLAN.md`](docs/
     + Đổi nhãn hiển thị trên Navbar & Trang chủ: `Lịch Đạo` → **Lịch**, `Soạn Sớ Văn` → **Biểu Mẫu**.
     + Trích xuất và chuyển mã Unicode 15 tệp Word bảng xướng nghi tiết từ `Xuong.zip` (loại bỏ nhóm Đình/Miễu và tệp mục lục lỗi `THAO XA HIEN CUNG.docx`) vào [`apps/web/src/lib/data/nghi-tiet-data.ts`](apps/web/src/lib/data/nghi-tiet-data.ts).
     + Xây dựng trang [`/composer`](apps/web/src/app/composer/page.tsx) và bộ đọc [`NghiTietExplorer.tsx`](apps/web/src/components/composer/NghiTietExplorer.tsx) (tìm kiếm, lọc 2 nhóm Đàn Cúng & Cúng Vong/Tuần Tự, trình đánh dấu từng câu xướng, tăng/giảm cỡ chữ, xem Toàn màn hình).
-    + Chuyển mã Unicode & chuẩn hóa **87 mẫu Sớ Văn Thiên Đạo (47 mẫu) & Nhơn Đạo (40 mẫu: Cầu Nguyện, Văn Tế, Văn Cúng)** từ `Thien_Dao.zip` & `Nhon_Dao.zip` (đã thay địa danh Thánh Thất Hưng Mỹ - Vĩnh Long / Trà Vinh thành chỗ điền linh hoạt) vào [`apps/web/src/lib/data/so-van-data.ts`](apps/web/src/lib/data/so-van-data.ts), tích hợp trình tra cứu & sao chép [`SoVanExplorer.tsx`](apps/web/src/components/composer/SoVanExplorer.tsx) vào mục **Lòng Sớ & Biểu Mẫu Hành Lễ** tại `/composer`.
+    + Chuyển mã Unicode & chuẩn hóa **86 mẫu Sớ Văn Thiên Đạo (47 mẫu) & Nhơn Đạo (39 mẫu: Cầu Nguyện, Văn Tế, Văn Cúng)** từ `Thien_Dao.zip` & `Nhon_Dao.zip` (đã gộp 2 bản trùng *Văn Cúng Cha Mẹ (Làm Tuần)* và thay địa danh Thánh Thất Hưng Mỹ - Vĩnh Long / Trà Vinh thành chỗ điền linh hoạt) vào [`apps/web/src/lib/data/so-van-data.ts`](apps/web/src/lib/data/so-van-data.ts), tích hợp trình tra cứu & sao chép [`SoVanExplorer.tsx`](apps/web/src/components/composer/SoVanExplorer.tsx) vào mục **Lòng Sớ & Biểu Mẫu Hành Lễ** tại `/composer`.
 
 ## 4. Kế hoạch tiếp theo
 
