@@ -41,7 +41,7 @@
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "computedHash": "c2e0695f4d6bb9e1cc0b4c68d9965d062271cff387000fa59c1c2d31a18c25b8"
+      "computedHash": "0bd2a1dd6c8f3171267f1be0b404bb71004cd7ae800c39b39b727260f6ee889a"
     },
     "dataviz": {
       "source": "JimLiu/baoyu-design",
@@ -65,7 +65,7 @@
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "482387065ecc2502379bbd95c6b8170d528380c94ce357434d05b2cbb63cd550"
+      "computedHash": "665ec70f91dfe865921b3d1a0ea7411c1962a7f7e70cc60d29151fe52e8f280d"
     },
     "motion-director": {
       "source": "JimLiu/baoyu-design",
