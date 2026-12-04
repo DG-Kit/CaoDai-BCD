@@ -2724,17 +2724,18 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "subGroup": "Tế Chiến Sĩ",
     "title": "Văn Tế Chiến Sĩ (In mẫu)",
     "lines": [
-      "DUY",
-      "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
+      "DUY:",
+      "Tuế thứ ………………… niên, kiến …………………, ………………… sóc, Việt ………………… lương thần.",
+      "Tế chủ Chức Sắc Chức Việc lưỡng phái hiệp bổn đạo nam nữ đẳng cẩn dĩ thời trân hương, đăng, hoa, trà, quả, trầm, đàn thanh chước thứ phẩm chi nghi.",
       "TRÍ TẾ VU:",
-      "!!!",
-      "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
-      "Rằng hỡi ơi !!!",
-      "Giòng khổ ải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng, thoi tàn thế ấy vực thẩm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oang, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
-      "NHỚ LINH XƯA !!!",
-      "Sang hèn cũng Đạo Tam Kỳ, già trẻ vốn người Thiên cổ, thảy đều bồi đắp Quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thất cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần cũng có người vì nước quên mình, lúc kiểu táng nương theo miền tiển thổ, trường đốn tịch mà phôi phai niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài mà tan tát chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay !!! Nền Đạo Đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chử báo ân gọi chút tình nầy, bứt rức gan vàng người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trủng cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chổ oan khưu, người thân thích biết đâu nhắn nhủ. Xưa nghe ân nhuần Tây-Bá, rộng lòng điếu truất, hồn oan lương đà vui chử tiêu diêu. Nay nhờ Đạo xiển khai Nam thiện, tạm lễ huyền nghi phách lãnh lạc, cho khỏi cơn bộc lộ. Ôi !!! thôi !!!",
-      "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội, nước có nguồn, tầm quán chỉ ở đâu về đó,văn quốc ngữ vài hàng ái truất, vật lễ sẳn bày, rượu thuần cam ba chén kính dưng, lòng son xin tỏ, xưa còn ở thế nhờ ơn tất đất ngọn rau, nay đã về Thần, xin ủng hộ vững bền Quốc Tổ.",
-      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
+      "Hiển chư vong linh chiến sĩ hy sinh vì tổ quốc.",
+      "RẰNG HỠI ÔI!!!",
+      "Giòng khổ hải sầu mưa, cỏi khô lâu thảm gió, khỏi ba thước đã an nơi huỳnh nhượng, thoi tàn thế ấy, vực nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không giữ nắm phần anh, man mác dường nầy dâu hóa bể.",
+      "NHỚ LINH XƯA!!!",
+      "Sang hèn cũng khách Cửu-nguyên (Đạo Tam-Kỳ) già trẻ vốn người thiên cổ, thảy đều bồi đắp quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thấy cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần, cũng có người vì nước quên mình, lúc kiểu táng nương theo miền kiển thổ. Trường đốn tịch mà phôi pha niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài tan tác chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay!!! Nền Đạo-đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chữ báo ân gọi chút tình này, bức rức gan vàng, người sanh ký đôi hàng lụy nhỏ, mưa nắng mấy gò cổ trũng, cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chỗ hoan khưu, người thân thích biết đâu nhắn nhủ, xưa nghe ân nhuần Tây-bá, rộng lòng điếu truất, hồn oan lương đà vui chữ tiêu diêu, nay nhờ Đạo xiển khai Nam-Thiện, tạm lễ huyền nghi phách lảnh lạc, cho khỏi cơn bộc lộ.",
+      "ÔI THÔI!!!",
+      "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội nước có nguồn, tầm quán chỉ ở đâu về đó, văn quốc ngữ vài hàng ái truất, vật lễ sẵn bày, rượu thuần cam ba chén kính dưng, lòng thành xin tỏ, xưa còn ở thế nhờ ơn tấc đất ngọn rau nay đã về thần, xin ủng hộ vững bền Quốc Tổ.",
+      "HỠI ÔI!!! THƯƠNG THAY!!! HỒN LINH XIN CHỨNG!!!"
     ]
   },
   {
@@ -2763,7 +2764,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU:",
+      "TRÍ TẾ VU:",
       "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
@@ -2844,17 +2845,18 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "subGroup": "Tế Chiến Sĩ",
     "title": "Văn Tế Chiến Sĩ (Bản In Mẫu)",
     "lines": [
-      "DUY",
-      "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
+      "DUY:",
+      "Tuế thứ ………………… niên, kiến …………………, ………………… sóc, Việt ………………… lương thần.",
+      "Tế chủ Chức Sắc Chức Việc lưỡng phái hiệp bổn đạo nam nữ đẳng cẩn dĩ thời trân hương, đăng, hoa, trà, quả, trầm, đàn thanh chước thứ phẩm chi nghi.",
       "TRÍ TẾ VU:",
-      "!!!",
-      "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
-      "Rằng hỡi ơi !!!",
-      "Giòng khổ ải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng, thoi tàn thế ấy vực thẩm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oang, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
-      "NHỚ LINH XƯA !!!",
-      "Sang hèn cũng Đạo Tam Kỳ, già trẻ vốn người Thiên cổ, thảy đều bồi đắp Quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thất cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần cũng có người vì nước quên mình, lúc kiểu táng nương theo miền tiển thổ, trường đốn tịch mà phôi phai niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài mà tan tát chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay !!! Nền Đạo Đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chử báo ân gọi chút tình nầy, bứt rức gan vàng người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trủng cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chổ oan khưu, người thân thích biết đâu nhắn nhủ. Xưa nghe ân nhuần Tây-Bá, rộng lòng điếu truất, hồn oan lương đà vui chử tiêu diêu. Nay nhờ Đạo xiển khai Nam thiện, tạm lễ huyền nghi phách lãnh lạc, cho khỏi cơn bộc lộ. Ôi !!! thôi !!!",
-      "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội, nước có nguồn, tầm quán chỉ ở đâu về đó,văn quốc ngữ vài hàng ái truất, vật lễ sẳn bày, rượu thuần cam ba chén kính dưng, lòng son xin tỏ, xưa còn ở thế nhờ ơn tất đất ngọn rau, nay đã về Thần, xin ủng hộ vững bền Quốc Tổ.",
-      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
+      "Hiển chư vong linh chiến sĩ hy sinh vì tổ quốc.",
+      "RẰNG HỠI ÔI!!!",
+      "Giòng khổ hải sầu mưa, cỏi khô lâu thảm gió, khỏi ba thước đã an nơi huỳnh nhượng, thoi tàn thế ấy, vực nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không giữ nắm phần anh, man mác dường nầy dâu hóa bể.",
+      "NHỚ LINH XƯA!!!",
+      "Sang hèn cũng khách Cửu-nguyên (Đạo Tam-Kỳ) già trẻ vốn người thiên cổ, thảy đều bồi đắp quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thấy cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần, cũng có người vì nước quên mình, lúc kiểu táng nương theo miền kiển thổ. Trường đốn tịch mà phôi pha niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài tan tác chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay!!! Nền Đạo-đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chữ báo ân gọi chút tình này, bức rức gan vàng, người sanh ký đôi hàng lụy nhỏ, mưa nắng mấy gò cổ trũng, cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chỗ hoan khưu, người thân thích biết đâu nhắn nhủ, xưa nghe ân nhuần Tây-bá, rộng lòng điếu truất, hồn oan lương đà vui chữ tiêu diêu, nay nhờ Đạo xiển khai Nam-Thiện, tạm lễ huyền nghi phách lảnh lạc, cho khỏi cơn bộc lộ.",
+      "ÔI THÔI!!!",
+      "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội nước có nguồn, tầm quán chỉ ở đâu về đó, văn quốc ngữ vài hàng ái truất, vật lễ sẵn bày, rượu thuần cam ba chén kính dưng, lòng thành xin tỏ, xưa còn ở thế nhờ ơn tấc đất ngọn rau nay đã về thần, xin ủng hộ vững bền Quốc Tổ.",
+      "HỠI ÔI!!! THƯƠNG THAY!!! HỒN LINH XIN CHỨNG!!!"
     ]
   },
   {
@@ -2870,7 +2872,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Giá nữ ……………………………tế ………….…………………..",
       "Cung hiệp Mẫu: ………………………………….. chi mạng Cung thừa Phụ: …….…………………………….. chi mạng Nội Tôn Nam ………………….…………………………………… Nội Tôn Nữ ………………….……………………………………..",
       "Ngoại Tôn Nam …………….……………………………………… Ngoại Tôn Nữ …………………………………….………………... đồng Tang môn đẳng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU:",
+      "TRÍ TẾ VU:",
       "Cố Thân ………………………………..…..tánh …………. tự (Hiệu) ………………………………chi ….…. tiền.",
       "RẰNG HỞI ÔI"
     ]

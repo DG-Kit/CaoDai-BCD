@@ -189,16 +189,16 @@ export function classifySoVanLine(trimmed: string, idx: number): {
   }
 
   const isCenteredSacred =
-    /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
+    /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI(?:\s*THÔI)?\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
       trimmed,
     );
   if (isCenteredSacred) {
     const isGroupHeading =
-      /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
+      /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI(?:\s*THÔI)?\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
         trimmed,
       );
     const isTopSpacing =
-      /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
+      /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*(?:ĐIỆN|TẾ)|RẰNG\s*H[ỞỠ]I\s*ÔI|NHỚ\s*(?:TIÊN\s*)?LINH\s*XƯA|KHÁ\s*THƯƠNG\s*THAY|ÔI(?:\s*THÔI)?\s*!+|H[ỞỠ]I\s*ÔI\s*!+)/i.test(
         trimmed,
       );
     return {
