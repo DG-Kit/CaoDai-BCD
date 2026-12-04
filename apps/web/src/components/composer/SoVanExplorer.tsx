@@ -34,37 +34,68 @@ const GROUP_LABELS: Record<SoVanGroup, string> = {
 
 function renderSoVanLines(lines: string[], textClass: string) {
   return (
-    <div className={`space-y-3 font-serif text-heritage-wood ${textClass}`}>
+    <div className={`space-y-2.5 font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
-        const isHeaderCenter =
+        const trimmed = line.trim();
+
+        // 1. Khối đề hiệu đầu sớ (căn giữa)
+        const isTopHeader =
           idx < 5 &&
-          /^(ĐẠI\s*ĐẠO|Đệ\s|TAM\s*GIÁO|THỜI\s*DUY|DUY$|VĂN\s*TẾ|BÀI\s*VĂN)/i.test(line);
-        if (isHeaderCenter) {
+          /^(ĐẠI\s*ĐẠO|Đệ\s|TAM\s*GIÁO|THỜI\s*DUY|DUY$|VĂN\s*TẾ|BÀI\s*VĂN)/i.test(trimmed);
+        if (isTopHeader) {
+          const isDuy = /^(THỜI\s*DUY|DUY)$/i.test(trimmed);
           return (
             <p
               key={idx}
-              className="text-center font-bold tracking-wide text-caodai-vermilion"
+              className={`text-center font-bold tracking-wide text-caodai-vermilion ${
+                isDuy ? 'pt-3 pb-1' : ''
+              }`}
             >
-              {line}
+              {trimmed}
             </p>
           );
         }
 
-        const isClosing = /^(CẨN\s*SỚ|DĨ\s*VĂN|THƯỢNG\s*TẤU|PHỤNG\s*HÀNH)/i.test(line);
+        // 2. Các tiêu đề nhóm thiêng liêng & Ngọc Hoàng / Chí Tôn / Phật Mẫu (căn giữa theo mẫu chuẩn)
+        const isCenteredSacred =
+          /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
+            trimmed,
+          );
+        if (isCenteredSacred) {
+          const isGroupHeading =
+            /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
+              trimmed,
+            );
+          return (
+            <p
+              key={idx}
+              className={`text-center ${
+                isGroupHeading ? 'pt-3 font-bold uppercase tracking-wide text-caodai-ochre' : ''
+              }`}
+            >
+              {trimmed}
+            </p>
+          );
+        }
+
+        // 3. Kết sớ (THIỆT TRIÊM, THƯỢNG TẤU - DĨ VĂN, CẨN SỚ, DĨ VĂN — căn giữa in đậm)
+        const isClosing =
+          /^(THIỆT\s*TRIÊM|THƯỢNG\s*TẤU|CẨN\s*SỚ|DĨ\s*VĂN|PHỤNG\s*HÀNH)/i.test(trimmed);
         if (isClosing) {
           return (
             <p
               key={idx}
-              className="pt-2 text-right font-bold uppercase tracking-wider text-caodai-ochre"
+              className="pt-2 text-center font-bold uppercase tracking-wider text-caodai-vermilion"
             >
-              {line}
+              {trimmed}
             </p>
           );
         }
 
+        // 4. Các dòng danh xưng & thân sớ căn trái gọn gàng
         return (
           <p key={idx} className="leading-relaxed">
-            {line}
+            {trimmed}
           </p>
         );
       })}

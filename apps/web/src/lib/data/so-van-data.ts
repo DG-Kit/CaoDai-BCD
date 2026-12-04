@@ -16,7 +16,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Mẫu Sớ Chung (Thiên Đạo)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ …………. ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên ………………. Ngoạt ……………Nhựt",
@@ -79,7 +79,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Bế Mạc Lễ Khánh Thành",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường",
@@ -118,7 +118,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Đại Đàn (Mẫu chung)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường",
@@ -166,7 +166,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Trình Thầy",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ….........................…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất thất chi trung.",
@@ -225,7 +225,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "13/3 ÂL — Kỷ Niệm Lý Giáo Tông Thọ Mạng (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Tam Ngoạt, Thập tam Nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -269,7 +269,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "13/3 ÂL — Đại Đạo Hoằng Khai (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Tam Ngoạt , Thập tam nhựt, Tý thời .",
@@ -312,7 +312,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "14/10 ÂL — Lễ Hạ Ngươn (Thời Dậu)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, Thập Ngọat, Thập tứ nhựt, ……… thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -342,7 +342,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/1 ÂL — Lễ Thượng Ngươn (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………… niên Chánh ngoạt, thập ngũ nhựt, Ngọ thời.Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -383,7 +383,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/1 ÂL — Lễ Thượng Ngươn (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên,Chánh ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -421,7 +421,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/2 ÂL — Vía Thái Thượng Lão Quân (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên Nhị ngoạt, thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -459,7 +459,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/2 ÂL — Vía Thái Thượng Lão Quân (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Nhị Ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -497,7 +497,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/5 ÂL — Kỷ Niệm Đại Đức Đạo Thành (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên Ngũ ngoạt, thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -536,7 +536,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/5 ÂL — Đức Giáo Tông Nguyễn Ngọc Tương Đăng Tiên (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên, Ngũ ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -575,7 +575,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/7 ÂL — Lễ Trung Ngươn Cầu Siêu (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên, Thất ngoạt, thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -620,7 +620,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/7 ÂL — Lễ Trung Ngươn (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …….……….… niên, thất ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -658,7 +658,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/8 ÂL — Vía Đức Phật Mẫu (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên, Bát ngoạt, thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -687,7 +687,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/8 ÂL — Vía Đức Phật Mẫu (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …….……….… niên, Bát ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -727,7 +727,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/10 ÂL — Lễ Hạ Ngươn (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên, Thập ngoạt, thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -767,7 +767,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "15/10 ÂL — Lễ Hạ Ngươn (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …….…….… niên, Thập ngoạt, thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -805,7 +805,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "18/4 ÂL — Lễ Kỷ Niệm 18/4 (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Tứ ngoạt, thập bát nhựt Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -842,7 +842,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "18/4 ÂL — Lễ Kỷ Niệm 18/4 (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Tứ ngoạt, thập bát nhựt Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -879,7 +879,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "18/8 ÂL — Vía Đức Lý Đại Tiên Trưởng (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên ………………. Ngoạt …………..….....nhựt",
@@ -917,7 +917,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "18/8 ÂL — Vía Đức Lý Đại Tiên Trưởng (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, Bát Ngoạt, Thập bát nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -955,7 +955,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "19/2 ÂL — Sớ Cầu An (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá ………..………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, nhị ngoạt, thập cửu nhựt Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -993,7 +993,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "19/2 ÂL — Vía Quan Thế Âm Bồ Tát (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá …….. ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, nhị ngoạt, thập cửu nhựt Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1031,7 +1031,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/2 ÂL — Lý Giáo Tông Thọ Truyền Bửu Pháp (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, nhị Ngoạt, nhị thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1073,7 +1073,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/2 ÂL — Kỷ Niệm Đức Lý Giáo Tông (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên, nhị ngoạt , nhị thập ngũ nhựt, Tý thời .",
@@ -1120,7 +1120,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/5 ÂL — Kỷ Niệm Đức Giáo Tông Nguyễn Ngọc Tương Giáng Sinh (Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên Ngũ ngoạt, nhị thập lục nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1158,7 +1158,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/5 ÂL — Kỷ Niệm Đức Giáo Tông Nguyễn Ngọc Tương Giáng Sinh (Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên ngũ ngoạt, nhị thập lục nhựt, Tý thời . Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1199,7 +1199,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/6 ÂL — Vía Quan Thánh Đế Quân (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên Lục ngoạt, nhị thập ngũ nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1237,7 +1237,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "25/6 ÂL — Vía Quan Thánh Đế Quân (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên Lục ngoạt, nhị thập ngũ nhựt, Tý thời . Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1275,7 +1275,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "26/8 ÂL — Vía Khổng Thánh Tiên Sư (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên , Bát Ngoạt, Nhị thập lục nhựt. Ngọ thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1313,7 +1313,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "26/8 ÂL — Vía Khổng Thánh Tiên Sư (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ………..……… niên Bát Ngoạt, Nhị thập lục nhựt. Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1350,7 +1350,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "26/12 ÂL — Vía Gia Tô Giáo Chủ (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên ………………. Ngoạt ……………Nhựt",
@@ -1390,7 +1390,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "26/12 ÂL — Vía Gia Tô Giáo Chủ (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên,……………… ngoạt, ………… nhựt, Tý thời. Hiện tại Việt Nam Quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1432,7 +1432,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "29/5 ÂL — Đức Thượng Chưởng Pháp Lê Bá Trang Đắc Vị (Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên Ngũ ngoạt, nhị thập cửu nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1476,7 +1476,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "8/1 ÂL — Vía Đức Chí Tôn Ngọc Hoàng (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………… niên Chánh Ngoạt, Sơ Cửu nhựt Ngọ thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1514,7 +1514,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "8/1 ÂL — Vía Đức Chí Tôn Ngọc Hoàng (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên Chánh Ngoạt, Sơ Cửu nhựt Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1554,7 +1554,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "8/4 ÂL — Vía Phật Thích Ca Mâu Ni (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên tứ ngoạt, sơ bát nhựt, Ngọ thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1595,7 +1595,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "8/4 ÂL — Vía Phật Thích Ca Mâu Ni (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….… niên tứ ngoạt, sơ bát nhựt, Tý thời . Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1635,7 +1635,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cáo Hoàng Thiên Hậu Thổ (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường",
@@ -1672,7 +1672,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Nguơn Đàn (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Nhứt Bá Linh ………. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên , Chánh Ngoạt, Sơ nhứt Nhựt, Tý thời . Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -1721,7 +1721,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Sóc Vọng — Mùng 1 & Rằm (Thời Ngọ)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ……................. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên ………………. Ngoạt ………..….....nhựt",
@@ -1760,7 +1760,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Sóc Vọng — Mùng 1 & Rằm (Thời Tý)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ……................…. Niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………… niên ………………. Ngoạt …………..….....nhựt",
@@ -1820,7 +1820,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Lễ Thượng Tượng — Sớ Thượng Tượng",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ..........................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Gia đàn chi trung.",
@@ -1887,7 +1887,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Mẫu Sớ Chung (Nhơn Đạo)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ………… ……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh ….…………….… Huyện ………............................... xã. Cư trụ Thánh Thất chi trung.",
@@ -1918,7 +1918,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu An — Tại Thánh Thất",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ .....................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh thất chi trung.",
@@ -1948,7 +1948,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu An — Tại Tư Gia",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ....................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ ………………. chi trung.",
@@ -1977,7 +1977,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu An — Vạn Gia Bá Tánh",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ........................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:…………..………niên, ……….………. Ngọat, ……………",
@@ -2011,7 +2011,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu An — Vạn Gia Bá Tánh (Mẫu 1)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ .......................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ ……………. chi trung.",
@@ -2040,7 +2040,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu An — Vạn Gia Bá Tánh (Mẫu 2)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ...........................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ ……………. chi trung.",
@@ -2071,7 +2071,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Phước (Đại Tang Phục / Thành Phục)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ........................……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat,………………..……",
@@ -2109,7 +2109,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Thọ (Đáo Tuế)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ….........................…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ ………………… chi trung.",
@@ -2143,7 +2143,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Lành Bệnh",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ….........................…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2175,7 +2175,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Lành Bệnh (Án Chung / Đặc biệt)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ….........................…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2208,7 +2208,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu (Thông dụng)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ....................…….. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên, ……………… ngoạt, ………………… nhựt, …………. thời. Hiện tại Việt Nam Quốc…………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2277,7 +2277,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu — Cửu Huyền Thất Tổ",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ....................…….. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên, ……………… ngoạt, ………………… nhựt, …………. thời. Hiện tại Việt Nam Quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2337,7 +2337,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu — Người Mới Từ Trần",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ .........................…. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên, ……………… ngoạt, ………………… nhựt, …………. thời. Hiện tại Việt Nam Quốc…………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2406,7 +2406,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu — Người Chưa Có Đạo",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ……………..…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh thất chi trung.",
@@ -2466,7 +2466,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu — Bách Nhật (100 Ngày)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ........................... niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ............................. niên, ............................... Ngọat, ….......................... nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2527,7 +2527,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cầu Siêu — Nạn Nhân Covid-19",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ Cửu thập ……...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh thất chi trung.",
@@ -2556,7 +2556,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cúng Tuần Cửu",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ ........................…….. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận …………….. niên,……………… ngoạt,…………………..nhựt, ………. thời. Hiện tại Việt Nam Quốc , …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2595,7 +2595,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Cúng Tuần Cửu (Ngoài Tỉnh)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ …………. …….. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên, ……………… ngoạt, ………………… nhựt, …………. thời. Hiện tại Việt Nam Quốc, …………… Tỉnh, …………… Xã/Phường . Cư trụ Thánh Thất chi trung.",
@@ -2633,7 +2633,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Lễ Tiểu Tường (Giỗ Đầu)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ …........................…...niên.",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận:………………niên, ………………. Ngọat, ……………….. nhựt, …….. thời. Hiện tại Việt Nam quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
@@ -2703,7 +2703,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "title": "Sớ Lễ Đại Tường (Mãn Tang)",
     "lines": [
       "ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ",
-      "Đệ .....................…….. niên",
+      "Đệ Nhứt Bá ………. Niên.",
       "TAM GIÁO QUI NGUYÊN NGŨ CHI HIỆP NHỨT",
       "THỜI DUY",
       "Thiên vận ……………..niên, ……………… ngoạt, ………………… nhựt, …………. thời. Hiện tại Việt Nam Quốc, …………… Tỉnh, …………… Xã/Phường Cư trụ Thánh Thất chi trung.",
