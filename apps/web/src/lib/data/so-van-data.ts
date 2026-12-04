@@ -2529,7 +2529,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Aùc lại tây đoài, thỏ về đông các, nền tòa ngọc im lìm nhà tối, bóng hồng la thấp la thấp thoáng trước nhà tang ( Nếu cúng tuần thì bóng quang âm thấp thoáng đến tuần…….",
       "………..) hình đông châu lấp ló dưới đường mê, hồn linh bạch vật vờn trên kỷ ân. ÔI !!!",
       "Nước chảy xa chưng, hoa trôi man mác, người tử biệt một ngày một mất, một đoàn viên hết tưởng sum vầy, niềm Thục diệt đã đành tan tát. Lùm lán trước mưa chan gió giục, tưởng không cùng tất dạ ai bi, tuần ………………… …. rượu lạc trà thô lòng thảo kỉnh dưng đôi từng đạm bạc.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng.",
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG.",
       "43"
     ]
   },
@@ -2548,7 +2548,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Em về cõi Bắc, nhạn lại miền Nam, tác mấy mươi, ước chẳng bao lâm, sao đành giục giả, tuổi hai mươi kỷ mới vừa có lẽ, cách biệt khôn tầm.",
       "Nhớ Linh xưa !!!",
       "Thông minh là tánh, thuận hòa là tâm, tưởng cùng nhau sông cạn non mòn, trước mai trọn Đạo, hay đâu nổi trăng mờ, sao lặn, mới đặng mấy năm đò biển ái, bến sông ân, dốc bồi nền Đạo nghĩa, trách tại căn hay tại số, khiến âm dương chia rẻ đôi đường, trăm năm ở thế còn lâu, em nỡ theo đò Tạo Hóa, hai chử ân tình chưa trọn, bạn bao đành tầm chốn âm cung. Ôi !!! ngàn năm bặc bặc, một giấc đầm đầm, bởi vì số hay vì căn, mà xảy cuộc biến đổi tang thương, đạo hữu đây, Thánh Thất còn đây, em bao nở nương mây thoát tục, phận sự đó, anh em còn đó, sao bao đành cởi gió tăm tăm lưng vơi đạm bạc lễ dưng, rạng để an tình muôn thuở, rượu rót ba từng xin chứng ngõ soi nghĩa đạo ngàn năm.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2567,7 +2567,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Nhớ Linh xưa !!!",
       "Tánh vốn đa đoan, lòng gìn tình nghĩa, thiên tư đường hoa nở trăng tròn, phẩm hạnh sánh vàng ròng bạc đúc, ngoài xóm làng giữ hạnh khiêm cung, trong tộc thuộc nết na thuần thục, việc cửa nhà chăm chỉ ân cần, bề gia đạo lo toan lắm lúc, tưởng nghiệp phủ trước sau nối hậu tông môn, sớm muộn cũng trổ sanh lân phụng hết tơ duyên hỡi còn đây, nhìn trước sau thềm, thêm bặc dấu uy xa, xe mây sao khéo vội giục, giây lát tưởng tại trời ách gió, hay đâu vội tầm Tiên lánh tục, ngày sáu khắc đổ quyên khóc thãm, tưởng tới bâng khâng, đêm năm canh ngậm sầu, chạnh nhớ tòng xa cúc, tình cầm sắc mấy năm hòa tiếng yêu đương, nay xa cách âm dương, ba tất đất đành chôn thể nhục, ngậm ngùi, phận bèo, cam chịu linh đinh, sóng dạt tơi bời, phận tòng bá biết đâu nương tựa, hận thay cảnh bầy trớ triêu, đem duyên hiệp Tấn Tần, chỉ đỏ ấy khéo se chi niềm loan phụng.",
       "Nay tiệc dưng đơn sơ đạm bạc, lễ ……………………….. ba từng rượu rót xin chứng tỏ chút tình nghĩa nhân muôn thuở.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2587,7 +2587,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "ÔI !!!",
       "Ngọc nát non còn vàng ròng trôi sông lệ, mưa sầu chan ướt lá liễu dương, gió thãm phất phơ màu lan huệ. Tưởng long đong tai Trời ách gió, toan mưu nầy, tính kế kia, không phương tầm chạy, hay đâu nỗi vội lánh tục tầm tiên, bổng thấy đó, liền mất đó, thương mà tiếc, tiếc bao xiết kể, ÔI !!! phải có phép tung mây rẻ ngút, kiếm ông Nam Tàu mà dò số tử sanh, hay có tài vạch nước tầm châu, tâu ông Diêm Chúa cho tỏ tường số hệ.",
       "Thấm thoát đã đến tuần …………………………, sống gởi, thác về, đơn sơ rượu lạc ba từng, tỏ lòng trắc ẩn gọi rằng đáp lễ.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2606,7 +2606,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Hình dung thường bực, ăn nói dịu dàng, đời thời thuận, Đạo thời hòa, mừng vui lắm lúc, vào thường nhường, ra thường kính, đẹp đẻ đôi đàng. Nơi Thánh đường người người đều bước công quả em chị rất yêu thương.",
       "ÔI !!!",
       "Đào thơ tuyết đóng, liễu yếu mưa chan, thương là thương Chị mất an phần, hể vắng vẻ đêm trông ngày nhắc thảm là thảm em còn hiu quạnh, biết cậy ai sớm hỏi tối han( Thánh đường, Nhà Tu) đây sao chẳng ở đây, Chị đi đâu cho phân tình (đồng đạo) đoàn thể chiều kinh sớm kệ, chi đi đâu cắt đoạn can tràng, nhạn ở hồng về chạnh tủi giòng châu lai láng, kẻ còn người mất, cảm thương lụy ngọc chứa chan, sống thời gởi thác thời về, đáp nghĩa ba từng rượu lạt.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2625,7 +2625,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Nhớ Nhạc Phụ ( Mẫu) xưa !!!",
       "Tánh sáng ngọc vàng, lòng bền sắt đá, từ thuở tuổi dư mấy kỷ, giữ Đạo đã tròn chử nghĩa nhân, đến tác ngoài sáu mươi tuần, xử thế không sai câu nhi hóa, trước sau như một, không ham kẻ phú, phụ kẻ bần, con trẻ lớn nhỏ đồng thương, chẳng bỏ đứa nghèo theo đứa khá, bổng chốc đất bằng sóng dậy, khôn thay xây đổi máy âm dương; tự nhiên biển lặng hóa cồn, mới biết vần vòng Tạo - Hóa. Ôi !!!",
       "Cúc thảm mưa thu, sen sầu nắng hạ, xét tủi phận, tuy niềm bán tử, sống yêu đương bằng nghĩa sanh thành, gẩm sự mình đáng sánh với Nam nhi, mà tôn kính hơn hằng Thúc Bá, ơn bảo bọc ơn sâu bằng biển, biết chừng nào trả đặng cho ngôi, nghĩa bù chi nghĩa nặng bằng non, biết bao thuở đền bồi cho thỏa, tế dùng một tiệc cơm sơ, xin cảm đến một tấm lòng rượu rót ba từng ngỏ cho khuây tấc dạ..",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2643,7 +2643,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Vầy hiệp bạn tích linh, xấn văn bầy con bay con đổ, sởn sơ cây vườn đệ, oan uổng chi bông nở, bông tàn, thấy vật càng thêm thảm thiết, xem mây thầm tủi xốn xang.",
       "Nhớ Anh( Em)xưa !!!",
       "Hình dung tuấn tú, đi đứng dịu dàng, đời thời thuận, đạo thời hòa, mừng vui lắm lúc vào thời nhường, ra thời kính đẹp đẻ đôi đàng, trong tộc đẳng người đều thương mến, ngoài xóm làng ai cũng yêu đương, ÔI !!! Đa mồi tuyết đông, tóc bạc sương che, thương là thương Anh(Em) mất đã an phần, hể vắng vẻ là đêm trông ngày nhắc, thãm là thãm Anh(Em) còn hiu quạnh, biết cậy ai sớm tối hỏi han, nhà cửa đây, sau chẳng ở đây anh (em) đi đâu mà cắt phân tình cốt nhục, sự nghiệp đó anh(em) đi đâu cắt đoạn cang trường, nhạn ở hồng về, chạnh tủi giòng châu lai láng, kẻ còn người mất, cảm thương lụy ngọc chứa chan, sống thì gởi, thác thì về, đơn sơ đạm bạc, rượu rót ba từng, tế dụng nghiêm, điếu dụng lễ, xin chứng chiếu tấm lòng son.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2661,7 +2661,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Cơ trời đất nắng mưa khó hẹn, cơn biến thường nghĩ đến đau lòng, người mất sớm tối khôn ngăn, tình em chị nghĩ càng xót dạ.",
       "Nhớ Hiền Tỷ (Muội) xưa !!!",
       "Tánh hạnh dịu dàng, nết na thuần nhã, trong gia đình gầy dựng phương xử thế vẹn tròn, trong đạo đức, ngoài hương lân tỏ rạng giá thinh người dường ấy ngỡ là có phước, tưởng trăm năm ở thế đặng lâu dài, nào hay đâu xãy một phúc lang tiên giục giả. ÔI !!! lá héo sương tàn, hoa sầu nắng hạ, xưa những tưởng sum vầy một cửa, đông người nầy, tây người nọ, đã có lúc hàn vi, trong có đạo ngoài có đời, cùng nhau nâng đỡ hồi nghiêng ngã, tiếc là tiếc đầu xanh, tác còn trẻ, lặn lội chi mà khuất mặt cõi trần, thương là thương số đã vắng mạng lại hèn, bực bội thay là chúng quỉ bá, chẳng gắn đôi năm nữa, kẻo đường kia nẽo nọ chưa vuông tròn, phải lần hồi lấy một hay thu, đặng nghĩa trả ơn đền mới thỏa, mai đó nữa còn trông chi nữa, đành cam thương gió nhớ mây, nay mà sao xiết mong chi sao, khôn xiết thăm mồ viếng mã, thắm thoát đã đến tuần………………… lễ dưng đơn sơ, rượu rót ba từng, ngỏ xin định tỉnh tinh thần, kỉnh dưng đáp đền nghĩa cả.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2677,7 +2677,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "RẰNG HỞI ÔI !!!",
       "Bóng kim ô chớp nhoáng, chừng trăm năm ước mơ màng, sao Nam Cực chói lòa, hiệp một thuở đành sao giục giả, cảnh âm dương xây đổi lẹ làng, thuyền bát nhã rước người quày quả. Nhớ Hiền hữu xưa? Tánh đức ngọc lành, lòng dồi sương sáng, nghĩ từ thuở thuế gia nhập Đạo, nhờ Ơn Trên ban bố xiết bao, cũng lắm phen khổ hạnh cần lao, dìu sanh chúng tu theo nong nã, công phổ độ cũng nhiều âm chất, tưởng ngày sau nương Đạo đức đặng thanh cao, cuộc biến sanh xãy nẽo tang thương về ngôi củ theo Thầy làm công quả. ÔI !!! Một giấc dương gian ngàn năm truyền hạ, những ước mong cõi thế độ sanh linh, hay đâu nỗi xác trần vội thác hóa, thôi từ đây anh em vĩnh biệt ngàn thu, lễ….",
       "……………………….. Muối dưa gọi tình lòng hằng đoái tưởng, đạm bạc thô sơ chúc đạo hữu cho mau kết quả.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2695,7 +2695,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Mặt ngọc diệu sương mù, lòng bâng khâng nút tán, kiếp phù sanh như bóng lọt, nào hay đâu thời vận bất tế, lò Tạo Hóa xây dần, đâu biết chử tử sanh hữu mạng.",
       "Nhớ linh xưa !!! Sắc sảo dung nghi, lược thao bĩng dáng, mĩa mai ngọc lĩt vàng rịng, mường tượng giá trong tuyết rạng, những tưởng Trời cao đất rộng, nguyền trăm năm nương tựa Đạo Trời, nào hay đâu Nguyệt đổi sao dời, khiến một chút xa chơi suối hạt. Ơi !",
       "Giấc điệp im lìm, giịng châu lai láng, xiết bao giĩ thảm mưa sầu, đâu chẳng Trời kinh đất hoảng, thời những tưởng người quen trong xĩm, vắng lời ăn tiếng nơi mặt ủ mày châu, huống chi chị em đồng Đạo thấy đường ra nẽo vơ, sao chẳng lịng đau ruột nát, nhìn phong cảnh hoa sầu cỏ héo, tuyết đơng thiên thu hiu hắt bĩng sương tàn, đối Thánh đường bặt dạng vắng hình, tiếng đổ vủ ngậm ngùi cơn bán dạ ( Tịch diện) Lễ Tống chung đơn sơ đạm bạc, dỉa muối dư đặt sẳn bày, kỉnh dưng rượu rĩt ba từng, xin linh cảm suối vàng chứng giám.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2714,7 +2714,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Nhớ Tiên Sư xưa !!!",
       "Lòng ở nhơn từ, dồi nên gương sáng, dạ hiền lành gần kẻ thảo ngay, tiếng đoan chánh xa người tà dại, lời dạy trẻ gắn công học tập cũng như chim nọ hằng bay, lớn lên người có chí giồi mài chẳng khác cá kia đặng nhảy, chử hiếu trung truyền để đành rành, câu tín nghĩa vốn không sai chạy, người dường ấy, tánh tình dường ấy, về cỏi Tiên đệ tử mến trông, căn vì đâu, số mạng về đâu, nẽo dạy dổ hết trông nhờ cậy. Ôi !!!",
       "Tiếng hạt kêu thu, bóng ai thoát chạy, những ngỡ trăm năm mưa hòa gió thuận, hay đâu đèn sao bóng tạc, Thầy chín suối nương lần huỳnh hạc, từ đây thãm bầy môn đệ, một lòng thọ phục tâm tang, còn đâu nữa hỏi han giảng dạy, nơi đông bích thơ hãy còn đó. Thầy đi đâu cho môn đệ khóc than, chốn học đường Đạo Đức còn đây. Thầy đi đâu mà lớn trông bé nhắc, nay đã tạm an nơi thích sử, tiệc thô sơ tế trước linh tiền, rượu rót ba từng vật mọn tạm dùng, gọi lễ báo đáp dưng bốn lạy.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng.",
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG.",
       "44"
     ]
   },
@@ -2734,7 +2734,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "NHỚ LINH XƯA !!!",
       "Sang hèn cũng Đạo Tam Kỳ, già trẻ vốn người Thiên cổ, thảy đều bồi đắp Quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thất cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần cũng có người vì nước quên mình, lúc kiểu táng nương theo miền tiển thổ, trường đốn tịch mà phôi phai niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài mà tan tát chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay !!! Nền Đạo Đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chử báo ân gọi chút tình nầy, bứt rức gan vàng người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trủng cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chổ oan khưu, người thân thích biết đâu nhắn nhủ. Xưa nghe ân nhuần Tây-Bá, rộng lòng điếu truất, hồn oan lương đà vui chử tiêu diêu. Nay nhờ Đạo xiển khai Nam thiện, tạm lễ huyền nghi phách lãnh lạc, cho khỏi cơn bộc lộ. Ôi !!! thôi !!!",
       "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội, nước có nguồn, tầm quán chỉ ở đâu về đó,văn quốc ngữ vài hàng ái truất, vật lễ sẳn bày, rượu thuần cam ba chén kính dưng, lòng son xin tỏ, xưa còn ở thế nhờ ơn tất đất ngọn rau, nay đã về Thần, xin ủng hộ vững bền Quốc Tổ.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2772,25 +2772,29 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Thông thả dung nghi, thiết tha bóng dáng, mỉa mai ngọc tốt vàng ròng, mường tượng giá trong tuyết rạng, uốn nhánh hòe, vun cội quế, hào tử tôn đã đủ mặt gái trai, sắm ruộng đất, lập nhà cửa, nguyện trăm năm mà nương tựa dưới bóng kiều, nào hay nguyệt đổi sao dời, xảy một phúc xa chơi miền suối hạ!",
       "ÔI !!!!",
       "Giấc mộng điệp mơ màng, giòng châu lai láng, xiết bao gió thãm mưa sầu, đâu chẳng Trời kinh Đất hoảng, con còn lại lấy ai mà nương cậy, bơ vơ hồng nhạn lạc bầy, Cha(Mẹ) khuất rồi đã khôn kẻ đở nưng, xao xác nữa cành sương gió tạc, thế những bà quen ngoài xóm nhớ lời ăn tiếng nói, hãy còn mặt ủ mày châu, huống chi con cháu trong nhà, thấy đường vô nẻo ra, sao chẳng lòng đau ruột nát, nhìn phong cảnh hoa sầu cỏ héo, Trời đông thiên heo hắt sương tàn, đoái cung đường vắng trước quạnh sau, tiếng đổ vũ ngậm ngùi cơn bán dạ, thấm thoát đã đến tuần ……………………………. Đơn sơ lễ dưng ba từng rượu lạt, tấc dạ đơn thành xin chứng chiếu tình đạm bạc.",
-      "HỞI ÔI !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
     "id": "nd-van-cac-loai-cuu-huyen",
     "group": "NHON_DAO_VAN",
     "subGroup": "Văn Cúng",
-    "title": "Văn Cúng Cửu Huyền Thất Tổ",
+    "title": "Văn Cúng Cửu Huyền Thất Tổ (Giỗ Hội)",
     "lines": [
-      "DUY",
-      "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
+      "DUY:",
+      "Tuế thứ ………………… niên, kiến …………………, ………………… sóc, Việt ………………… lương thần.",
+      "Tế chủ Chức Sắc Chức Việc lưỡng phái hiệp bổn đạo nam nữ đẳng cẩn dĩ thời trân hương, đăng, hoa, trà, quả, trầm, đàn thanh chước thứ phẩm chi nghi.",
       "TRÍ TẾ VU:",
-      "!!!",
-      "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
-      "Rằng hỡi ôi !!!",
-      "Giòng khổ hải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng thoi tàn thế ấy vực thẳm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oan, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
-      "NHỚ TIÊN LINH XƯA Sang hèn cũng ĐạoTam Kỳ, già trẻ vốn người Thiên cổ, hoặc tìm tòi bốn phương độ dẫn, cửa Bửu tòa xưa đã hiến thân, hoặc ta bà mấy lượt phổ thông, nơi Thánh thất nay đà bặt dấu, hoặc là khách ngũ hồ trí tích gởi nắn xương bạch cốt ngày xưa, hoặc là trang trí giã vi gia, xảy giấc mộng hùynh lương thuở nọ, trường đốn tịch bơ vơ miền thánh địa, cũng nhiều tay lý bóc nho y, nẽo quan khách chốn giai thành cũng lắm bực sĩ nông công cổ, người còn thêm thảm nổi thương cuộc biến vì đâu, kẻ thác đã an mồ, tủi bầy xác phàm vội bỏ. Khá thương thay !!! Nền Đại Đạo gầy nên nghĩa đấy, lễ đơn sơ đạm bạc, hồn tinh linh đòi đọan đau lòng, chử báo ân gọi chút tình nầy, bức rức gan vàng người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trũng, cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chổ oang khưu, người đạo đức xiết bao ái mộ. Xưa nghe ân nhuần Tây Bá, rộng lòng điếu truất, hồn oan lương mấy lượt đặng tiêu diêu. Nay nhờ Đạo xiển khai nam thiện, tạm dùng quyền nghi tế chư Bổn Đạo trong ngày...................................................................................",
-      "Ôi !!! phưởng phất non bồng sông nhược, hằng cám câu tưởng tượng âm dung, bơ vơ phách quế hồn hoa, xin về nẽo siêu thăng tịnh dộ, tế dụng nghiêm, lễ dụng kiệm, cuộc thô sơ kẻ hưởng người hâm, cây có cội, nuớc có nguồn, tầm quán chỉ ở đâu về đó, văn quốc ngữ vài hàng ái truất, vật đặt sẳn bày, rượu thuần cam ba chén kỉnh dưng kính, lòng thành xin tỏ, xưa còn ở thế, hiệp đồng môn phổ độ chúng sanh nay đã về Thần, xin Tiên giác hiển linh phò hộ.",
-      "Hỡi ôi !!! Hồn linh xin chứng"
+      "Hiển chư Tiên-linh Chức-sắc, Chức-việc, Đạo-hữu Nam Nữ phủ quân chi linh tiền.",
+      "RẰNG HỠI ÔI!!!",
+      "Giòng khổ hải sầu mưa, cõi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng, thoi tàn thế ấy, vực thẳm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không giữ nắm phần oan, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
+      "NHỚ TIÊN LINH XƯA!!!",
+      "Sang hèn cũng Đạo-Tam-Kỳ, già trẻ vốn người thiên cổ, hoặc tìm tới bốn phương độ dẫn, cửa Bửu-Tòa xưa đã hiến thân, hoặc ta bà mấy lượt phổ thông, nơi Thánh-Thất nay đà bặt dấu, hoặc là khách ngũ hồ trí tích, gởi nắm xương bạch cốt ngày xưa, hoặc là trang trí giả vi gia, xảy giấc mộng huỳnh lương thuở nọ, trường đốn tịch bơ vơ miền Thánh-địa, cũng nhiều tay lý bóc nho y, nẽo quan khách, chốn giai thành, cũng lắm bực sĩ nông công cổ, người còn thêm thảm nỗi thương cuộc biến vì đâu, kẻ thác đã an mồ, tủi bày xác phàm vội bỏ.",
+      "KHÁ THƯƠNG THAY",
+      "Nền Đại Đạo gầy nên nghĩa đấy, lễ đơn sơ đạm bạc, hồn tinh linh đòi đoạn đau lòng, chữ báo ân gọi chút tình nầy, bức rức gan vàng, người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trũng, cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chỗ oang khưu, người Đạo đức xiết bao ái mộ xưa nghe ân nhuần Tây Bá, rộng điếu truất hồn oan lương mấy lượt đặng tiêu diêu, nay nhờ Đạo xiển khai Nam thiện, tạm dùng quyền nghi tế, chư Bổn Đạo trong ngày Giỗ Hội.",
+      "ÔI !!!",
+      "Phưởng phất non bồng sông nhược, hằng cảm câu trường tượng tâm dung, bơ vơ phách quế hồn hoa, xin về nẽo siêu thăng tịnh độ, tế dụng nghiêm, lễ dụng kiệm, cuộc thô sơ kẻ hưởng người hâm, cây có cội nước có nguồn, tầm quán chỉ ở đâu về đó, văn quốc ngữ vài hàng ái truất, vật đặt sẵn bày, rượu thuần cam ba chén kính dưng, lòng thành xin tỏ, xưa còn ở thế, hiệp đồng môn phổ-độ chúng sanh, nay về Thầy, xin tiên giác hiển linh phò hộ.",
+      "HỠI ÔI!!! THƯƠNG THAY!!! HỒN LINH XIN CHỨNG!!!"
     ]
   },
   {
@@ -2812,7 +2816,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Nhớ Linh xưa !",
       "Tánh ở nhơn từ, lòng dồi trí hóa, trong gia đạo hay hòa, hay thuận, chẳng để lòng mắc mõ với ……… con, ngoài hương lân đải bạn đải người, không tự phụ khoe khoan cùng thiên hạ. Những tưởng dựng nên công kết quả, người hiền hành hưởng thọ được lâu dài, nào hay đâu ………………………………….",
       "….. mươi …. tuổi đổi dời dòng tạo hóa. Thấm thoát lễ dưng Triêu Tịch cảm nghĩa sâu, tạm dùng phỉ nghi, lưng vơi rượu rót 03 từng, rằng …….. thảo, gọi là đáp trả.",
-      "HỠI ÔI! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2831,7 +2835,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "TRÍ …………………. ĐIỆN DU Cố Thân ….………………………….…..…..…..tánh …..………. tự (Hiệu) ………………………………………chi …..…. tiền.",
       "RẰNG HỞI ÔI",
       "Ngút tỏa nhà Thung ( Huyên) sương tàn lá họ, về ba thước xa linh còn thấy đó, cuộc chia ly Trời đất nỡ đành lòng, chừng trăm năm cõi thọ đã xa rồi, nẽo u hiễm non sông thêm ứa lụy, đèn lạp chút gió day hiu hắt, chín đoạn sụt sùi, cỏ xanh sơ cánh, giục vấn giây sầu, trăm chìu nặng nhẹ, xe thiên cổ tưng bừng xuôi hạt giá, từ đây rời chốn minh dương, khôn nỗi viếng thăm. Tang ngũ luân đau đớn chắc viên tường, nơi Thánh thất càng thêm vắng vẽ, quan cửu nay còn trước mặt, cửa tang môn ai điếu khách ngậm ngùi, xe linh nghe gần, sẽ băng ngàn nhà hiếu phục sẽ thuần hôn quạnh quẻ, rồi sẽ an nơi huỳnh nhượng cảnh sầu người ngơ ngẫn xiết bao, còn đầy trong bứt hồng la, vật choáng tiết não nùng bao xiết kể, đạm bạc mùi non rượu biển, tất đau lòng Tăng - Tử chày ngưu, đơn sơ cơm hẩm trà thô, thêm nỗi buồn Trọng - Do phu mễ, lễ gọi ngàn năm vĩnh quyết, ngõ tiêu điều an phận tử qui, tiệc dưng một cuộc tống chung, xin linh giám hộ đoàn sanh ký.",
-      "HỠI ÔI! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
@@ -2850,7 +2854,7 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "NHỚ LINH XƯA !!!",
       "Sang hèn cũng Đạo Tam Kỳ, già trẻ vốn người Thiên cổ, thảy đều bồi đắp Quốc gia thủy thổ, chốn sa trường xảy máy mạng vong, cũng lẫy lừng thao lược sách trù, nơi chiến địa thất cơ bặt dấu, cũng lắm kẻ dùng mưu sâu hủy mạng, cơn tiện nghi tạm gởi chốn cô phần cũng có người vì nước quên mình, lúc kiểu táng nương theo miền tiển thổ, trường đốn tịch mà phôi phai niềm cốt tủy, cũng nhiều tay lý bóc nho y, mãnh hình hài mà tan tát chốn sầu thành, cũng lắm bực sĩ nông công cổ, khá thương thay !!! Nền Đạo Đức gầy nên nghĩa đấy, tan tành xương trắng, hồn tinh linh đòi đoạn đau lòng, chử báo ân gọi chút tình nầy, bứt rức gan vàng người sanh ký đôi hàng lụy nhỏ, nắng mưa mấy gò cổ trủng cuộc tử sanh thấy vậy ngậm ngùi, tuyết sương nhiều chổ oan khưu, người thân thích biết đâu nhắn nhủ. Xưa nghe ân nhuần Tây-Bá, rộng lòng điếu truất, hồn oan lương đà vui chử tiêu diêu. Nay nhờ Đạo xiển khai Nam thiện, tạm lễ huyền nghi phách lãnh lạc, cho khỏi cơn bộc lộ. Ôi !!! thôi !!!",
       "Tế dụng nghiêm, lễ dụng kiệm, tiệc thô sơ kẻ hưởng người hâm, cây có cội, nước có nguồn, tầm quán chỉ ở đâu về đó,văn quốc ngữ vài hàng ái truất, vật lễ sẳn bày, rượu thuần cam ba chén kính dưng, lòng son xin tỏ, xưa còn ở thế nhờ ơn tất đất ngọn rau, nay đã về Thần, xin ủng hộ vững bền Quốc Tổ.",
-      "Hởi ôi !!! Thương thay !!! Hồn linh xin chứng."
+      "HỠI ÔI !!! THƯƠNG THAY !!! HỒN LINH XIN CHỨNG."
     ]
   },
   {
