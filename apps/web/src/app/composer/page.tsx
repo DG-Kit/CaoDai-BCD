@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight, FileEdit, ListOrdered, ScrollText } from 'lucide-react';
 import { NghiTietExplorer } from '@/components/composer/NghiTietExplorer';
+import { SoVanExplorer } from '@/components/composer/SoVanExplorer';
 import { NGHI_TIET_ITEMS } from '@/lib/data/nghi-tiet-data';
+import { SO_VAN_ITEMS } from '@/lib/data/so-van-data';
 
 export default function ComposerBieuMauPage() {
   const [selectedSection, setSelectedSection] = useState<'OVERVIEW' | 'NGHI_TIET' | 'LONG_SO'>(
@@ -62,8 +64,8 @@ export default function ComposerBieuMauPage() {
                   <ScrollText className="h-4 w-4" />
                   <span>Văn Bản Mẫu</span>
                 </span>
-                <span className="border border-heritage-border bg-heritage-parchment px-2 py-0.5 text-[11px] font-medium text-heritage-muted">
-                  Đang cập nhật
+                <span className="border border-caodai-ochreBorder bg-caodai-ochreSubtle px-2 py-0.5 text-[11px] font-bold text-caodai-ochre">
+                  {SO_VAN_ITEMS.length} mẫu
                 </span>
               </div>
               <h2 className="mt-3 font-serif text-xl font-bold text-heritage-wood group-hover:text-caodai-vermilion">
@@ -114,17 +116,7 @@ export default function ComposerBieuMauPage() {
 
       {selectedSection === 'NGHI_TIET' && <NghiTietExplorer />}
 
-      {selectedSection === 'LONG_SO' && (
-        <div className="border border-heritage-border bg-heritage-paper p-10 text-center">
-          <ScrollText className="mx-auto mb-3 h-9 w-9 text-caodai-ochre/70" />
-          <h2 className="font-serif text-xl font-bold text-heritage-wood">
-            Lòng Sớ & Biểu Mẫu Hành Lễ
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-heritage-muted">
-            Phân mục này sẽ trích lục các mẫu lòng sớ và văn bản hành lễ từ <em>Tài Liệu Lễ Nhạc Đường</em> để đồng đạo tra cứu và sử dụng trực tiếp.
-          </p>
-        </div>
-      )}
+      {selectedSection === 'LONG_SO' && <SoVanExplorer />}
     </div>
   );
 }
