@@ -13,7 +13,6 @@ import {
   Maximize2,
   Minimize2,
   Minus,
-  PenLine,
   Plus,
   Printer,
   RotateCcw,
@@ -26,6 +25,7 @@ import {
   DefaultFieldKey,
   extractSoVanSlots,
   resolveSoVanLines,
+  SoVanPlaceholderSlot,
   splitLineIntoSegments,
 } from '@/lib/composer/so-van-placeholders';
 import { exportSoVanDocx } from '@/lib/composer/export-docx';
@@ -49,7 +49,10 @@ const GROUP_LABELS: Record<SoVanGroup, string> = {
 function renderSoVanLines(
   lines: string[],
   values: Record<string, string>,
+  onChangeValue: (slotId: string, val: string) => void,
+  slotMap: Map<string, SoVanPlaceholderSlot>,
   textClass: string,
+  readOnly = false,
 ) {
   return (
     <div className={`so-van-print-body space-y-1.5 font-serif text-heritage-wood ${textClass}`}>
@@ -62,20 +65,35 @@ function renderSoVanLines(
           if (seg.type === 'text') {
             return <React.Fragment key={sIdx}>{seg.text}</React.Fragment>;
           }
-          if (seg.value) {
+
+          if (readOnly) {
             return (
-              <span
-                key={seg.slotId}
-                className="border-b border-caodai-ochre/70 bg-caodai-ochreSubtle/40 px-1 font-semibold print:border-none print:bg-transparent print:px-0 print:font-normal"
-              >
-                {seg.value}
+              <span key={seg.slotId}>
+                {seg.value || seg.rawDots}
               </span>
             );
           }
+
+          const meta = slotMap.get(seg.slotId);
+          const minCh = Math.min(34, Math.max(9, Math.round(seg.rawDots.length * 0.8)));
+          const widthCh = Math.max(minCh, (values[seg.slotId]?.length ?? 0) + 2);
+
           return (
-            <span key={seg.slotId} className="text-heritage-muted/80 print:text-inherit">
-              {seg.rawDots}
-            </span>
+            <React.Fragment key={seg.slotId}>
+              <input
+                type="text"
+                value={values[seg.slotId] ?? ''}
+                onChange={(e) => onChangeValue(seg.slotId, e.target.value)}
+                placeholder={meta?.label ?? 'Điền...'}
+                title={meta?.label}
+                aria-label={meta?.label ?? 'Chỗ điền'}
+                style={{ width: `${widthCh}ch` }}
+                className="mx-0.5 inline-block max-w-full border-b border-dashed border-caodai-ochre/80 bg-caodai-ochreSubtle/35 px-1.5 py-0 text-center font-serif text-inherit placeholder:text-[11px] placeholder:font-sans placeholder:text-heritage-muted/75 focus:border-solid focus:border-caodai-vermilion focus:bg-caodai-ochreSubtle/70 focus:outline-none print:hidden"
+              />
+              <span className="hidden print:inline">
+                {seg.value || seg.rawDots}
+              </span>
+            </React.Fragment>
           );
         });
 
@@ -148,12 +166,17 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
-  const [showForm, setShowForm] = useState<boolean>(true);
   const [values, setValues] = useState<Record<string, string>>({});
   const [defaultsSaved, setDefaultsSaved] = useState<boolean>(false);
   const [exportingDocx, setExportingDocx] = useState<boolean>(false);
 
   const slots = useMemo(() => extractSoVanSlots(item.lines), [item.lines]);
+  const slotMap = useMemo(() => {
+    const map = new Map<string, SoVanPlaceholderSlot>();
+    for (const s of slots) map.set(s.id, s);
+    return map;
+  }, [slots]);
+
   const resolvedLines = useMemo(
     () => resolveSoVanLines(item.lines, values),
     [item.lines, values],
@@ -198,6 +221,10 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
     };
   }, [isFullscreen]);
 
+  const handleChangeValue = (slotId: string, val: string) => {
+    setValues((prev) => ({ ...prev, [slotId]: val }));
+  };
+
   const handleCopy = () => {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
     navigator.clipboard.writeText(resolvedLines.join('\n'));
@@ -236,6 +263,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
   };
 
   const hasDefaultableSlots = slots.some((s) => Boolean(s.defaultKey));
+  const hasAnyValue = Object.values(values).some((v) => v.trim().length > 0);
 
   return (
     <div className="space-y-6">
@@ -252,18 +280,26 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              {slots.length > 0 && (
+              {hasDefaultableSlots && (
                 <button
                   type="button"
-                  onClick={() => setShowForm((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 border px-3 py-1 text-xs font-semibold transition-colors ${
-                    showForm
-                      ? 'border-caodai-vermilion bg-caodai-vermilion/10 text-caodai-vermilion'
-                      : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
-                  }`}
+                  onClick={handleSaveDefaults}
+                  className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-parchment px-3 py-1 text-xs font-semibold text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white"
+                  title="Lưu Năm Đạo, Năm Can Chi, Tỉnh, Xã/Phường, Thánh Thất để tự điền cho các sớ khác"
                 >
-                  <PenLine className="h-3.5 w-3.5" />
-                  <span>{showForm ? 'Ẩn ô điền' : `Điền sớ (${slots.length})`}</span>
+                  <BookmarkCheck className="h-3.5 w-3.5" />
+                  <span>{defaultsSaved ? 'Đã lưu mặc định!' : 'Lưu mặc định Thánh Thất'}</span>
+                </button>
+              )}
+
+              {hasAnyValue && (
+                <button
+                  type="button"
+                  onClick={() => setValues({})}
+                  className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2.5 py-1 text-xs font-semibold text-heritage-muted hover:text-heritage-wood"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Xóa trắng</span>
                 </button>
               )}
 
@@ -340,69 +376,19 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
             <h1 className="mt-1.5 font-serif text-2xl font-bold text-heritage-wood sm:text-3xl">
               {item.title}
             </h1>
+            <p className="mt-1 text-xs italic text-heritage-muted">
+              Nhấp trực tiếp vào các ô gạch chân trong lòng sớ để điền thông tin. Ô nào bỏ trống sẽ giữ nguyên dấu chấm khi in hoặc xuất Word.
+            </p>
           </div>
         </div>
 
-        {/* Biểu mẫu điền tự động các chỗ trống (ẩn khi in A4) */}
-        {showForm && slots.length > 0 && (
-          <div className="mt-6 border border-heritage-border bg-heritage-parchment/70 p-4 sm:p-5 print:hidden">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-heritage-border pb-2.5">
-              <div>
-                <h2 className="font-serif text-sm font-bold text-heritage-wood">
-                  Điền thông tin vào chỗ trống ({slots.length} mục)
-                </h2>
-                <p className="text-[11px] text-heritage-muted">
-                  Nhập tới đâu nội dung sớ tự động cập nhật tới đó. Chỗ nào bỏ trống sẽ giữ nguyên dấu chấm khi in hoặc xuất Word.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                {hasDefaultableSlots && (
-                  <button
-                    type="button"
-                    onClick={handleSaveDefaults}
-                    className="inline-flex items-center gap-1 border border-caodai-ochre bg-heritage-paper px-2.5 py-1 text-[11px] font-semibold text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white"
-                  >
-                    <BookmarkCheck className="h-3.5 w-3.5" />
-                    <span>{defaultsSaved ? 'Đã lưu mặc định!' : 'Lưu mặc định Thánh Thất'}</span>
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setValues({})}
-                  className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2.5 py-1 text-[11px] font-semibold text-heritage-muted hover:text-heritage-wood"
-                >
-                  <RotateCcw className="h-3 w-3" />
-                  <span>Xóa trắng</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {slots.map((slot) => (
-                <label key={slot.id} className="block">
-                  <span className="mb-1 block text-xs font-semibold text-heritage-wood">
-                    {slot.label}
-                  </span>
-                  <input
-                    type="text"
-                    value={values[slot.id] ?? ''}
-                    onChange={(e) =>
-                      setValues((prev) => ({ ...prev, [slot.id]: e.target.value }))
-                    }
-                    placeholder={slot.placeholder}
-                    className="w-full border border-heritage-border bg-heritage-paper px-2.5 py-1.5 text-sm text-heritage-wood placeholder:text-heritage-muted/70 focus:border-caodai-ochre focus:outline-none"
-                  />
-                </label>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Nội dung sớ mở rộng toàn chiều rộng khung */}
+        {/* Nội dung sớ với ô điền trực tiếp ngay tại chỗ trống */}
         <div className="w-full py-8 print:py-0">
           {renderSoVanLines(
             item.lines,
             values,
+            handleChangeValue,
+            slotMap,
             FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
           )}
         </div>
@@ -527,6 +513,8 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
                 {renderSoVanLines(
                   item.lines,
                   values,
+                  handleChangeValue,
+                  slotMap,
                   FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
                 )}
               </div>
