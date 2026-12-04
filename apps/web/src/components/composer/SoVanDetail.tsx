@@ -1,20 +1,36 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
+  BookmarkCheck,
   Check,
   ChevronLeft,
   ChevronRight,
   Copy,
+  Download,
   Maximize2,
   Minimize2,
   Minus,
+  PenLine,
   Plus,
+  Printer,
+  RotateCcw,
   Sparkles,
 } from 'lucide-react';
 import { SO_VAN_ITEMS, SoVanGroup, SoVanItem } from '@/lib/data/so-van-data';
+import {
+  classifySoVanLine,
+  DEFAULT_FIELD_KEYS,
+  DefaultFieldKey,
+  extractSoVanSlots,
+  resolveSoVanLines,
+  splitLineIntoSegments,
+} from '@/lib/composer/so-van-placeholders';
+import { exportSoVanDocx } from '@/lib/composer/export-docx';
+
+const DEFAULTS_STORAGE_KEY = 'caodai_sovan_defaults_v1';
 
 const FONT_SIZES = [
   { label: 'Nhỏ', textClass: 'text-sm leading-relaxed' },
@@ -30,93 +46,94 @@ const GROUP_LABELS: Record<SoVanGroup, string> = {
   NHON_DAO_VAN: 'Nhơn Đạo — Văn Cúng',
 };
 
-function renderSoVanLines(lines: string[], textClass: string) {
+function renderSoVanLines(
+  lines: string[],
+  values: Record<string, string>,
+  textClass: string,
+) {
   return (
     <div className={`space-y-1.5 font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
         const trimmed = line.trim();
+        const { kind, topSpace } = classifySoVanLine(trimmed, idx);
+        const segments = splitLineIntoSegments(trimmed, idx, values);
 
-        // 1. Khối đề hiệu đầu sớ (căn giữa nửa bên phải trên desktop theo mẫu chuẩn)
-        const isTopHeader =
-          idx < 5 &&
-          /^(ĐẠI\s*ĐẠO|Đệ\s|TAM\s*GIÁO|THỜI\s*DUY|DUY$|VĂN\s*TẾ|BÀI\s*VĂN)/i.test(trimmed);
-        if (isTopHeader) {
-          const isDuy = /^(THỜI\s*DUY|DUY)$/i.test(trimmed);
+        const content = segments.map((seg, sIdx) => {
+          if (seg.type === 'text') {
+            return <React.Fragment key={sIdx}>{seg.text}</React.Fragment>;
+          }
+          if (seg.value) {
+            return (
+              <span
+                key={seg.slotId}
+                className="border-b border-caodai-ochre/70 bg-caodai-ochreSubtle/40 px-1 font-semibold print:border-none print:bg-transparent print:px-0 print:font-normal"
+              >
+                {seg.value}
+              </span>
+            );
+          }
+          return (
+            <span key={seg.slotId} className="text-heritage-muted/80 print:text-inherit">
+              {seg.rawDots}
+            </span>
+          );
+        });
+
+        if (kind === 'topHeader' || kind === 'topHeaderDuy') {
           return (
             <p
               key={idx}
               className={`text-center font-bold tracking-wide text-caodai-vermilion ${
-                isDuy ? 'pt-3 pb-1' : ''
+                kind === 'topHeaderDuy' ? 'pt-3 pb-1' : ''
               }`}
             >
-              {trimmed}
+              {content}
             </p>
           );
         }
 
-        // 2. Các tiêu đề nhóm thiêng liêng & Ngọc Hoàng / Chí Tôn / Phật Mẫu (căn giữa nửa bên phải)
-        const isCenteredSacred =
-          /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
-            trimmed,
-          );
-        if (isCenteredSacred) {
-          const isGroupHeading =
-            /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
-              trimmed,
-            );
-          const isTopSpacing =
-            /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG)/i.test(trimmed);
+        if (kind === 'centeredSacred' || kind === 'centeredGroupHeading') {
           return (
             <p
               key={idx}
               className={`text-center ${
-                isGroupHeading ? 'font-bold uppercase tracking-wide text-caodai-ochre' : ''
-              } ${isTopSpacing ? 'pt-3' : ''}`}
+                kind === 'centeredGroupHeading'
+                  ? 'font-bold uppercase tracking-wide text-caodai-ochre'
+                  : ''
+              } ${topSpace ? 'pt-3' : ''}`}
             >
-              {trimmed}
+              {content}
             </p>
           );
         }
 
-        // 3. Kết sớ (THIỆT TRIÊM, THƯỢNG TẤU - DĨ VĂN, CẨN SỚ, DĨ VĂN — căn giữa nửa bên phải)
-        const isClosing =
-          /^(THIỆT\s*TRIÊM|THƯỢNG\s*TẤU|CẨN\s*SỚ|DĨ\s*VĂN|PHỤNG\s*HÀNH)/i.test(trimmed);
-        if (isClosing) {
-          const isThietTriem = /^THIỆT\s*TRIÊM/i.test(trimmed);
+        if (kind === 'closingStart' || kind === 'closing') {
           return (
             <p
               key={idx}
               className={`text-center font-bold uppercase tracking-wider text-caodai-vermilion ${
-                isThietTriem ? 'pt-3' : 'pt-1'
+                kind === 'closingStart' ? 'pt-3' : 'pt-1'
               }`}
             >
-              {trimmed}
+              {content}
             </p>
           );
         }
 
-        // 4. Danh xưng Chư Phật, Tiên, Thánh, Thần (thụt đầu dòng bên trái theo mẫu)
-        const isDeityList =
-          /^(Tây\s*Phương\s*Giáo\s*Chủ|Thái\s*Thượng|Khổng\s*Thánh|Thường\s*cư|Lý\s*Đại\s*Tiên|Hiệp\s*Thiên|Gia\s*Tô|Thái\s*Công|Đại\s*Đạo\s*Tam\s*Kỳ\s*Phổ\s*Độ\s*Lý|Tam\s*Châu|Chư\s*Phật)/i.test(
-            trimmed,
-          );
-        if (isDeityList) {
-          const isGroupStart = /^(Tây\s*Phương\s*Giáo\s*Chủ|Thường\s*cư)/i.test(trimmed);
+        if (kind === 'deityList') {
           return (
             <p
               key={idx}
-              className={`pl-4 leading-relaxed sm:pl-12 ${isGroupStart ? 'pt-1' : ''}`}
+              className={`pl-4 leading-relaxed sm:pl-12 ${topSpace ? 'pt-1' : ''}`}
             >
-              {trimmed}
+              {content}
             </p>
           );
         }
 
-        // 5. Các đoạn thân sớ căn trái toàn chiều rộng
-        const isSectionStart = /^(Kim\s*vì|Thiên\s*Phong|Thiên\s*ân)/i.test(trimmed);
         return (
-          <p key={idx} className={`leading-relaxed ${isSectionStart ? 'pt-3' : ''}`}>
-            {trimmed}
+          <p key={idx} className={`leading-relaxed ${topSpace ? 'pt-3' : ''}`}>
+            {content}
           </p>
         );
       })}
@@ -128,6 +145,34 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
+  const [showForm, setShowForm] = useState<boolean>(true);
+  const [values, setValues] = useState<Record<string, string>>({});
+  const [defaultsSaved, setDefaultsSaved] = useState<boolean>(false);
+  const [exportingDocx, setExportingDocx] = useState<boolean>(false);
+
+  const slots = useMemo(() => extractSoVanSlots(item.lines), [item.lines]);
+  const resolvedLines = useMemo(
+    () => resolveSoVanLines(item.lines, values),
+    [item.lines, values],
+  );
+
+  // Tải thông tin Thánh Thất mặc định từ localStorage nếu có
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = window.localStorage.getItem(DEFAULTS_STORAGE_KEY);
+      const saved: Partial<Record<DefaultFieldKey, string>> = raw ? JSON.parse(raw) : {};
+      const initial: Record<string, string> = {};
+      for (const slot of slots) {
+        if (slot.defaultKey && saved[slot.defaultKey]) {
+          initial[slot.id] = saved[slot.defaultKey] as string;
+        }
+      }
+      setValues(initial);
+    } catch {
+      setValues({});
+    }
+  }, [item.id, slots]);
 
   const currentIdx = SO_VAN_ITEMS.findIndex((i) => i.id === item.id);
   const prevItem = currentIdx > 0 ? SO_VAN_ITEMS[currentIdx - 1] : null;
@@ -152,15 +197,48 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
 
   const handleCopy = () => {
     if (typeof navigator === 'undefined' || !navigator.clipboard) return;
-    navigator.clipboard.writeText(item.lines.join('\n'));
+    navigator.clipboard.writeText(resolvedLines.join('\n'));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleSaveDefaults = () => {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = window.localStorage.getItem(DEFAULTS_STORAGE_KEY);
+      const current: Partial<Record<DefaultFieldKey, string>> = raw ? JSON.parse(raw) : {};
+      for (const slot of slots) {
+        if (slot.defaultKey && DEFAULT_FIELD_KEYS.includes(slot.defaultKey)) {
+          const val = values[slot.id]?.trim();
+          if (val) {
+            current[slot.defaultKey] = val;
+          }
+        }
+      }
+      window.localStorage.setItem(DEFAULTS_STORAGE_KEY, JSON.stringify(current));
+      setDefaultsSaved(true);
+      setTimeout(() => setDefaultsSaved(false), 2200);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleExportDocx = async () => {
+    setExportingDocx(true);
+    try {
+      await exportSoVanDocx(item.title, resolvedLines);
+    } finally {
+      setExportingDocx(false);
+    }
+  };
+
+  const hasDefaultableSlots = slots.some((s) => Boolean(s.defaultKey));
+
   return (
     <div className="space-y-6">
-      <section className="border border-heritage-border bg-heritage-paper p-5 sm:p-8 lg:p-12">
-        <div className="border-b border-heritage-border pb-4">
+      <section className="so-van-print-sheet border border-heritage-border bg-heritage-paper p-5 sm:p-8 lg:p-12">
+        {/* Thanh công cụ & Tiêu đề (ẩn khi in A4) */}
+        <div className="border-b border-heritage-border pb-4 print:hidden">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/composer/so-van"
@@ -171,6 +249,21 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
             </Link>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {slots.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowForm((v) => !v)}
+                  className={`inline-flex items-center gap-1.5 border px-3 py-1 text-xs font-semibold transition-colors ${
+                    showForm
+                      ? 'border-caodai-vermilion bg-caodai-vermilion/10 text-caodai-vermilion'
+                      : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
+                  }`}
+                >
+                  <PenLine className="h-3.5 w-3.5" />
+                  <span>{showForm ? 'Ẩn ô điền' : `Điền sớ (${slots.length})`}</span>
+                </button>
+              )}
+
               <div className="flex items-center border border-heritage-border bg-heritage-paper">
                 <button
                   type="button"
@@ -208,6 +301,25 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
 
               <button
                 type="button"
+                onClick={() => typeof window !== 'undefined' && window.print()}
+                className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment px-3 py-1 text-xs font-semibold text-heritage-wood transition-colors hover:border-caodai-ochre"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>In A4</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleExportDocx}
+                disabled={exportingDocx}
+                className="inline-flex items-center gap-1.5 border border-caodai-indigo bg-caodai-indigo/10 px-3 py-1 text-xs font-semibold text-caodai-indigo transition-colors hover:bg-caodai-indigo hover:text-white disabled:opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{exportingDocx ? 'Đang xuất...' : 'Xuất Word'}</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setIsFullscreen(true)}
                 className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-caodai-vermilion/90"
               >
@@ -225,22 +337,75 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
             <h1 className="mt-1.5 font-serif text-2xl font-bold text-heritage-wood sm:text-3xl">
               {item.title}
             </h1>
-            <p className="mt-1 text-xs italic text-heritage-muted">
-              Các chỗ có dấu chấm (……………) là nơi điền tên Tỉnh/Xã/Thánh Thất, năm Đạo, họ tên và tuổi theo thực tế hành lễ.
-            </p>
           </div>
         </div>
 
+        {/* Biểu mẫu điền tự động các chỗ trống (ẩn khi in A4) */}
+        {showForm && slots.length > 0 && (
+          <div className="mt-6 border border-heritage-border bg-heritage-parchment/70 p-4 sm:p-5 print:hidden">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-heritage-border pb-2.5">
+              <div>
+                <h2 className="font-serif text-sm font-bold text-heritage-wood">
+                  Điền thông tin vào chỗ trống ({slots.length} mục)
+                </h2>
+                <p className="text-[11px] text-heritage-muted">
+                  Nhập tới đâu nội dung sớ tự động cập nhật tới đó. Chỗ nào bỏ trống sẽ giữ nguyên dấu chấm khi in hoặc xuất Word.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {hasDefaultableSlots && (
+                  <button
+                    type="button"
+                    onClick={handleSaveDefaults}
+                    className="inline-flex items-center gap-1 border border-caodai-ochre bg-heritage-paper px-2.5 py-1 text-[11px] font-semibold text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white"
+                  >
+                    <BookmarkCheck className="h-3.5 w-3.5" />
+                    <span>{defaultsSaved ? 'Đã lưu mặc định!' : 'Lưu mặc định Thánh Thất'}</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setValues({})}
+                  className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2.5 py-1 text-[11px] font-semibold text-heritage-muted hover:text-heritage-wood"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Xóa trắng</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {slots.map((slot) => (
+                <label key={slot.id} className="block">
+                  <span className="mb-1 block text-xs font-semibold text-heritage-wood">
+                    {slot.label}
+                  </span>
+                  <input
+                    type="text"
+                    value={values[slot.id] ?? ''}
+                    onChange={(e) =>
+                      setValues((prev) => ({ ...prev, [slot.id]: e.target.value }))
+                    }
+                    placeholder={slot.placeholder}
+                    className="w-full border border-heritage-border bg-heritage-paper px-2.5 py-1.5 text-sm text-heritage-wood placeholder:text-heritage-muted/70 focus:border-caodai-ochre focus:outline-none"
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Nội dung sớ mở rộng toàn chiều rộng khung */}
-        <div className="w-full py-8">
+        <div className="w-full py-8 print:py-0">
           {renderSoVanLines(
             item.lines,
+            values,
             FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
           )}
         </div>
 
-        {/* Điều hướng bài trước / sau */}
-        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-heritage-border pt-5 sm:grid-cols-2">
+        {/* Điều hướng bài trước / sau (ẩn khi in A4) */}
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-heritage-border pt-5 sm:grid-cols-2 print:hidden">
           {prevItem ? (
             <Link
               href={`/composer/so-van/${prevItem.id}`}
@@ -307,7 +472,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
           role="dialog"
           aria-modal="true"
           aria-label={`Toàn màn hình: ${item.title}`}
-          className="fixed inset-0 z-50 flex flex-col bg-heritage-paper"
+          className="fixed inset-0 z-50 flex flex-col bg-heritage-paper print:hidden"
         >
           <header className="flex items-center justify-between border-b border-heritage-border bg-heritage-parchment px-4 py-2.5 sm:px-6">
             <span className="truncate font-serif text-sm font-bold text-heritage-wood sm:text-base">
@@ -321,6 +486,23 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>{copied ? 'Đã chép' : 'Sao chép'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => typeof window !== 'undefined' && window.print()}
+                className="inline-flex items-center gap-1 border border-heritage-border bg-heritage-paper px-2.5 py-1 text-xs font-semibold text-heritage-wood"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                <span>In A4</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleExportDocx}
+                disabled={exportingDocx}
+                className="inline-flex items-center gap-1 border border-caodai-indigo bg-heritage-paper px-2.5 py-1 text-xs font-semibold text-caodai-indigo"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Word</span>
               </button>
               <button
                 type="button"
@@ -341,6 +523,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
               <div className="py-5">
                 {renderSoVanLines(
                   item.lines,
+                  values,
                   FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
                 )}
               </div>

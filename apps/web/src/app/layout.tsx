@@ -60,7 +60,7 @@ export default function RootLayout({
           </Suspense>
 
           {/* Thông báo tôn chỉ nghiên cứu & bảo tồn - Tôn nghiêm, ấm áp */}
-          <div className="bg-heritage-parchment border-b border-heritage-border text-xs text-heritage-woodLight text-center py-2 px-4 font-medium tracking-wide">
+          <div className="bg-heritage-parchment border-b border-heritage-border text-xs text-heritage-woodLight text-center py-2 px-4 font-medium tracking-wide print:hidden">
             Thư viện số bảo tồn tư liệu Đạo Cao Đài • Căn cứ theo các bản in và tư liệu lịch sử
           </div>
 
@@ -73,7 +73,7 @@ export default function RootLayout({
           </main>
 
           {/* Footer Trang Nhã, Tối Giản */}
-          <footer className="bg-heritage-parchment border-t border-heritage-border mt-auto">
+          <footer className="bg-heritage-parchment border-t border-heritage-border mt-auto print:hidden">
             {/* Dải 3 màu sắc chủ đạo Tam Giáo Cao Đài (Vàng - Xanh - Đỏ) ở đầu Footer */}
             <TamGiaoStripe className="h-1.5 w-full" />
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

@@ -599,3 +599,38 @@ body, header, nav, footer, div, button {
     opacity: 0.4;
   }
 }
+
+
+@page {
+  size: A4 portrait;
+  margin: 18mm 20mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .so-van-print-sheet {
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .so-van-print-sheet .text-caodai-vermilion {
+    color: #9e2a2b !important;
+  }
+
+  .so-van-print-sheet .text-caodai-ochre {
+    color: #8b5e1a !important;
+  }
+
+  .so-van-print-sheet .text-heritage-wood {
+    color: #111111 !important;
+  }
+}

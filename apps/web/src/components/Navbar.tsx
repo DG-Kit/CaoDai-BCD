@@ -34,7 +34,7 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-heritage-paper/95 backdrop-blur-sm border-b border-heritage-border transition-colors">
+    <header className="sticky top-0 z-40 bg-heritage-paper/95 backdrop-blur-sm border-b border-heritage-border transition-colors print:hidden">
       {/* Dải 3 màu sắc chủ đạo Tam Giáo Cao Đài (Vàng - Xanh - Đỏ) ở đầu Header */}
       <TamGiaoStripe className="h-1.5 w-full" />
 
