@@ -45,7 +45,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
           return (
             <p
               key={idx}
-              className={`text-center font-bold tracking-wide text-caodai-vermilion md:ml-auto md:w-[50%] ${
+              className={`text-center font-bold tracking-wide text-caodai-vermilion ${
                 isDuy ? 'pt-3 pb-1' : ''
               }`}
             >
@@ -69,7 +69,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
           return (
             <p
               key={idx}
-              className={`text-center md:ml-auto md:w-[50%] ${
+              className={`text-center ${
                 isGroupHeading ? 'font-bold uppercase tracking-wide text-caodai-ochre' : ''
               } ${isTopSpacing ? 'pt-3' : ''}`}
             >
@@ -86,7 +86,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
           return (
             <p
               key={idx}
-              className={`text-center font-bold uppercase tracking-wider text-caodai-vermilion md:ml-auto md:w-[50%] ${
+              className={`text-center font-bold uppercase tracking-wider text-caodai-vermilion ${
                 isThietTriem ? 'pt-3' : 'pt-1'
               }`}
             >
@@ -231,8 +231,8 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
           </div>
         </div>
 
-        {/* Nội dung sớ mở rộng tối đa trong khung */}
-        <div className="mx-auto w-full max-w-6xl py-8">
+        {/* Nội dung sớ mở rộng toàn chiều rộng khung */}
+        <div className="w-full py-8">
           {renderSoVanLines(
             item.lines,
             FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
@@ -334,7 +334,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
           </header>
 
           <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
-            <article className="mx-auto max-w-6xl border border-heritage-border bg-heritage-paper p-6 sm:p-10 lg:p-12">
+            <article className="mx-auto w-full max-w-screen-2xl border border-heritage-border bg-heritage-paper p-6 sm:p-10 lg:p-14">
               <h1 className="border-b border-heritage-border pb-4 font-serif text-2xl font-bold text-heritage-wood sm:text-3xl">
                 {item.title}
               </h1>
