@@ -2522,7 +2522,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Aùc lại tây đoài, thỏ về đông các, nền tòa ngọc im lìm nhà tối, bóng hồng la thấp la thấp thoáng trước nhà tang ( Nếu cúng tuần thì bóng quang âm thấp thoáng đến tuần…….",
@@ -2540,7 +2541,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Em về cõi Bắc, nhạn lại miền Nam, tác mấy mươi, ước chẳng bao lâm, sao đành giục giả, tuổi hai mươi kỷ mới vừa có lẽ, cách biệt khôn tầm.",
@@ -2557,7 +2559,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Gió gảy cành mai, mưa dầm cội trước, cuộc tan thương xem thấy dửng dưng, máy tạo hóa gẩm âu lắm lúc, dây cầm sắc tiếng hòa đương nhặc lối, chốn loan phòng nghe đã hiệp vần, ống quần điểu hơi thổi đã xa đưa, nơi huệ trướng phút đà lổi khúc.",
@@ -2575,7 +2578,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế……………………cung hiệp mẫu( cung thửa Phu)…………………………….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "RẰNG HỞI ÔI !!!",
       "Sông tình dạ sóng xao tình ái, bâng khuân đà chít bóng gương loan, non hằng sơn gió tạc cỏ hoa, phút chốc thổi tan tành cội rể, cuộc tang thương xem thấy lẹ làng, câu bỉ thới đành xây nên lệ.",
       "Nhớ Lang Quân xưa !!!",
@@ -2594,7 +2598,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Núi có ngàn năm cội cả, đất hởi vun trồng, đời không trăm tuổi người già. Nhớ Chị xưa !!!",
@@ -2612,7 +2617,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Mây phủ non cao sương cội cả, những ước mong Phụ( Mẫu) hiệp một nhà, hay đâu nỗi âm dương phân hay ngã.",
@@ -2630,7 +2636,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Vầy hiệp bạn tích linh, xấn văn bầy con bay con đổ, sởn sơ cây vườn đệ, oan uổng chi bông nở, bông tàn, thấy vật càng thêm thảm thiết, xem mây thầm tủi xốn xang.",
@@ -2647,7 +2654,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Cơ trời đất nắng mưa khó hẹn, cơn biến thường nghĩ đến đau lòng, người mất sớm tối khôn ngăn, tình em chị nghĩ càng xót dạ.",
@@ -2664,7 +2672,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế……………………cung hiệp mẫu( cung thửa Phu)…………………………….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "RẰNG HỞI ÔI !!!",
       "Bóng kim ô chớp nhoáng, chừng trăm năm ước mơ màng, sao Nam Cực chói lòa, hiệp một thuở đành sao giục giả, cảnh âm dương xây đổi lẹ làng, thuyền bát nhã rước người quày quả. Nhớ Hiền hữu xưa? Tánh đức ngọc lành, lòng dồi sương sáng, nghĩ từ thuở thuế gia nhập Đạo, nhờ Ơn Trên ban bố xiết bao, cũng lắm phen khổ hạnh cần lao, dìu sanh chúng tu theo nong nã, công phổ độ cũng nhiều âm chất, tưởng ngày sau nương Đạo đức đặng thanh cao, cuộc biến sanh xãy nẽo tang thương về ngôi củ theo Thầy làm công quả. ÔI !!! Một giấc dương gian ngàn năm truyền hạ, những ước mong cõi thế độ sanh linh, hay đâu nỗi xác trần vội thác hóa, thôi từ đây anh em vĩnh biệt ngàn thu, lễ….",
       "……………………….. Muối dưa gọi tình lòng hằng đoái tưởng, đạm bạc thô sơ chúc đạo hữu cho mau kết quả.",
@@ -2679,7 +2688,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Mặt ngọc diệu sương mù, lòng bâng khâng nút tán, kiếp phù sanh như bóng lọt, nào hay đâu thời vận bất tế, lò Tạo Hóa xây dần, đâu biết chử tử sanh hữu mạng.",
@@ -2696,7 +2706,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Hướng Bắc sao dời, giòng Đông nước chảy, xuân qua hè lại nhà học đường xưa thấy còn đông, ngày đổi tháng dời, nữa trạch trường nay đã vắng dạy.",
@@ -2715,7 +2726,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "Trí tế vu !!!",
+      "TRÍ TẾ VU:",
+      "!!!",
       "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
       "Rằng hỡi ơi !!!",
       "Giòng khổ ải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng, thoi tàn thế ấy vực thẩm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oang, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
@@ -2738,7 +2750,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Giá nữ ……………………………tế ………….…………………..",
       "Cung hiệp Mẫu: ………………………………….. chi mạng Cung thừa Phụ: …….…………………………….. chi mạng Nội Tôn Nam ………………….…………………………………… Nội Tôn Nữ ………………….……………………………………..",
       "Ngoại Tôn Nam …………….……………………………………… Ngoại Tôn Nữ …………………………………….………………... đồng Tang môn đẳng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN DU Cố Thân ………………………………..…..tánh …………. tự (Hiệu) ………………………………chi ….…. tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân ………………………………..…..tánh …………. tự (Hiệu) ………………………………chi ….…. tiền.",
       "RẰNG HỞI ÔI"
     ]
   },
@@ -2750,7 +2763,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………..…….……niên, kiến,………..……………………Sóc, Việt …..…………………..Lương thần Tang chủ Cô(Ai) tử ……..……....……………….chủ phu,……….…………..…….Thứ tử,………..…………………tức …….…………………… Cô(Ai) nữ ………..……….giá nữ……..……………..tế………………… cung hiệp mẫu( cung thừa Phụ) Nguyễn Thị …….chi mạng. Nội tôn Nam…………………………. Nội tôn Nữ……………………… Ngoại tôn Nam……………………………. Ngoại tôn Nữ……….…………………… đồng Tang môn đảng (tùy theo trường hợp mà xưng hô) cẩn dĩ thời trân: hương, đăng, hoa, trà, quả trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN VU Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân Phụ ( Mẫu) đương Tam Kỳ ………………………………………… tánh ……………………………. tự (Hiệu) …………………………………Phủ quân ( hay nhụ nhơn) chi cửu ( linh) tiền.",
       "Phụ chú: Nếu Cha chết thì xưng hô: Cô Tử, Mẹ chết thì xưng hô Ai Tử, nếu đám làm tuần thì để hiển thảo hay hiển Tỷ.",
       "RẰNG HỞI ÔI !!!",
       "Non Hộ(Ty)sương tàn, đài gương ngút tán, kiếp phù sanh như bóng bọt, nào hay đâu thời vận bất tề, là tạo hóa khéo xây vần, đâu biết chử tử sanh hữu mạng.",
@@ -2769,7 +2783,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "Trí tế vu !!!",
+      "TRÍ TẾ VU:",
+      "!!!",
       "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
       "Rằng hỡi ôi !!!",
       "Giòng khổ hải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng thoi tàn thế ấy vực thẳm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oan, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
@@ -2827,7 +2842,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
     "lines": [
       "DUY",
       "Tuế thứ ………………… kiến …………………,………………… Sóc ………………. nhựt, việt …………. Lương thần Họ Đạo đồng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "Trí tế vu !!!",
+      "TRÍ TẾ VU:",
+      "!!!",
       "Hiển Chư Tiên linh Chức sắc, chức việc, Đạo hữu Nam nữ phủ quân chi linh tiền.",
       "Rằng hỡi ơi !!!",
       "Giòng khổ ải sầu mưa, cỏi giai thành cảm gió, khỏi ba thước đất đã an nơi huỳnh nhượng, thoi tàn thế ấy vực thẩm nên cồn, càng ngơ ngẩn non sông, rồi trăm năm không nắm giữ phần oang, man mác dường nầy, dâu hóa bể luống tơi bời cây cỏ.",
@@ -2850,7 +2866,8 @@ export const SO_VAN_ITEMS: SoVanItem[] = [
       "Giá nữ ……………………………tế ………….…………………..",
       "Cung hiệp Mẫu: ………………………………….. chi mạng Cung thừa Phụ: …….…………………………….. chi mạng Nội Tôn Nam ………………….…………………………………… Nội Tôn Nữ ………………….……………………………………..",
       "Ngoại Tôn Nam …………….……………………………………… Ngoại Tôn Nữ …………………………………….………………... đồng Tang môn đẳng cẩn dĩ thời trân: hương, đăng, hoa, trà, quả, trầm đàn thanh chước thứ phẩm chi nghi.",
-      "TRÍ ĐIỆN DU Cố Thân ………………………………..…..tánh …………. tự (Hiệu) ………………………………chi ….…. tiền.",
+      "TRÍ ĐIỆN VU:",
+      "Cố Thân ………………………………..…..tánh …………. tự (Hiệu) ………………………………chi ….…. tiền.",
       "RẰNG HỞI ÔI"
     ]
   }
