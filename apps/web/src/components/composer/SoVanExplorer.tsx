@@ -2,11 +2,11 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Check,
   ChevronLeft,
   ChevronRight,
   Copy,
-  ListOrdered,
   Maximize2,
   Minimize2,
   Minus,
@@ -129,7 +129,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
 export function SoVanExplorer() {
   const [groupFilter, setGroupFilter] = useState<'ALL' | SoVanGroup>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [selectedId, setSelectedId] = useState<string>(SO_VAN_ITEMS[0]!.id);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [fontSizeIdx, setFontSizeIdx] = useState<number>(1);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
@@ -148,14 +148,21 @@ export function SoVanExplorer() {
   }, [groupFilter, searchQuery]);
 
   const activeItem: SoVanItem | undefined = useMemo(
-    () => filteredItems.find((i) => i.id === selectedId) ?? filteredItems[0],
-    [filteredItems, selectedId],
+    () => (selectedId ? SO_VAN_ITEMS.find((i) => i.id === selectedId) : undefined),
+    [selectedId],
   );
 
   const activeIdx = activeItem ? filteredItems.findIndex((i) => i.id === activeItem.id) : -1;
   const prevItem = activeIdx > 0 ? filteredItems[activeIdx - 1] : null;
   const nextItem =
     activeIdx >= 0 && activeIdx < filteredItems.length - 1 ? filteredItems[activeIdx + 1] : null;
+
+  const handleOpenItem = (id: string) => {
+    setSelectedId(id);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     if (!isFullscreen) return;
@@ -193,233 +200,226 @@ export function SoVanExplorer() {
 
   return (
     <div className="space-y-6">
-      {/* Thanh tìm kiếm & lọc nhóm */}
-      <div className="border border-heritage-border bg-heritage-paper p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="font-serif text-lg font-bold text-heritage-wood">
-              Kho Lòng Sớ & Văn Tế Hành Lễ
-            </h2>
-            <p className="mt-1 text-xs text-heritage-muted">
-              Tổng hợp {SO_VAN_ITEMS.length} mẫu sớ Thiên Đạo (theo các ngày lễ Âm lịch trong năm, thời Tý & Ngọ) và Nhơn Đạo (Cầu An, Cầu Siêu, Cầu Lành Bệnh, Văn Tế, Văn Cúng).
-            </p>
-          </div>
-
-          <div className="relative w-full lg:w-80">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-heritage-muted" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Tìm ngày lễ (15/1, 8/1...), cầu an, văn tế..."
-              className="w-full border border-heritage-border bg-heritage-parchment py-2 pl-9 pr-8 text-sm text-heritage-wood placeholder:text-heritage-muted focus:border-caodai-ochre focus:outline-none"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-heritage-muted hover:text-heritage-wood"
-                aria-label="Xóa từ khóa"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setGroupFilter('ALL')}
-            className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              groupFilter === 'ALL'
-                ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
-                : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
-            }`}
-          >
-            Tất cả ({SO_VAN_ITEMS.length})
-          </button>
-          {(Object.keys(GROUP_LABELS) as SoVanGroup[]).map((grp) => (
-            <button
-              key={grp}
-              type="button"
-              onClick={() => setGroupFilter(grp)}
-              className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                groupFilter === grp
-                  ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
-                  : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
-              }`}
-            >
-              {GROUP_LABELS[grp]} ({counts[grp]})
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {filteredItems.length === 0 ? (
-        <div className="border border-heritage-border bg-heritage-paper p-10 text-center">
-          <ScrollText className="mx-auto mb-3 h-8 w-8 text-caodai-ochre" />
-          <p className="font-serif text-base font-semibold text-heritage-wood">
-            Không tìm thấy mẫu sớ phù hợp với &ldquo;{searchQuery}&rdquo;
-          </p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Danh sách mẫu sớ bên trái */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-            <div className="border border-heritage-border bg-heritage-paper p-4">
-              <div className="mb-3 flex items-center gap-2 border-b border-heritage-border pb-2.5">
-                <ListOrdered className="h-4 w-4 text-caodai-ochre" />
-                <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-heritage-wood">
-                  Danh Sách Mẫu Sớ ({filteredItems.length})
-                </h3>
+      {!activeItem ? (
+        <>
+          {/* Thanh tìm kiếm & lọc nhóm */}
+          <div className="border border-heritage-border bg-heritage-paper p-5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div>
+                <h2 className="font-serif text-lg font-bold text-heritage-wood">
+                  Kho Lòng Sớ & Văn Tế Hành Lễ
+                </h2>
+                <p className="mt-1 text-xs text-heritage-muted">
+                  Tổng hợp {SO_VAN_ITEMS.length} mẫu sớ Thiên Đạo (theo các ngày lễ Âm lịch trong năm, thời Tý & Ngọ) và Nhơn Đạo (Cầu An, Cầu Siêu, Cầu Lành Bệnh, Văn Tế, Văn Cúng). Chọn một mẫu bên dưới để xem toàn văn.
+                </p>
               </div>
 
-              <div className="max-h-[460px] lg:max-h-[calc(100vh-14rem)] space-y-1.5 overflow-y-auto pr-1">
-                {filteredItems.map((item) => {
-                  const isActive = activeItem?.id === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setSelectedId(item.id)}
-                      className={`w-full border px-3 py-2.5 text-left transition-colors ${
-                        isActive
-                          ? 'border-caodai-vermilion bg-heritage-parchment'
-                          : 'border-heritage-border bg-heritage-paper hover:border-caodai-ochre hover:bg-heritage-parchment'
-                      }`}
-                    >
-                      <span
-                        className={`block font-serif text-sm font-bold leading-snug ${
-                          isActive ? 'text-caodai-vermilion' : 'text-heritage-wood'
-                        }`}
-                      >
-                        {item.title}
-                      </span>
-                      <span className="mt-1 block text-xs text-heritage-muted">
-                        {item.subGroup}
-                      </span>
-                    </button>
-                  );
-                })}
+              <div className="relative w-full lg:w-80">
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-heritage-muted" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Tìm ngày lễ (15/1, 8/1...), cầu an, văn tế..."
+                  className="w-full border border-heritage-border bg-heritage-parchment py-2 pl-9 pr-8 text-sm text-heritage-wood placeholder:text-heritage-muted focus:border-caodai-ochre focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-heritage-muted hover:text-heritage-wood"
+                    aria-label="Xóa từ khóa"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
             </div>
-          </aside>
 
-          {/* Khung hiển thị nội dung mẫu sớ */}
-          <section className="lg:col-span-8">
-            {activeItem && (
-              <div className="border border-heritage-border bg-heritage-paper p-5 sm:p-8">
-                <div className="border-b border-heritage-border pb-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre">
-                      <Sparkles className="h-3.5 w-3.5" />
-                      {GROUP_LABELS[activeItem.group]} • {activeItem.subGroup}
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setGroupFilter('ALL')}
+                className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  groupFilter === 'ALL'
+                    ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                    : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
+                }`}
+              >
+                Tất cả ({SO_VAN_ITEMS.length})
+              </button>
+              {(Object.keys(GROUP_LABELS) as SoVanGroup[]).map((grp) => (
+                <button
+                  key={grp}
+                  type="button"
+                  onClick={() => setGroupFilter(grp)}
+                  className={`border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    groupFilter === grp
+                      ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                      : 'border-heritage-border bg-heritage-parchment text-heritage-wood hover:border-caodai-ochre'
+                  }`}
+                >
+                  {GROUP_LABELS[grp]} ({counts[grp]})
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {filteredItems.length === 0 ? (
+            <div className="border border-heritage-border bg-heritage-paper p-10 text-center">
+              <ScrollText className="mx-auto mb-3 h-8 w-8 text-caodai-ochre" />
+              <p className="font-serif text-base font-semibold text-heritage-wood">
+                Không tìm thấy mẫu sớ phù hợp với &ldquo;{searchQuery}&rdquo;
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {filteredItems.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleOpenItem(item.id)}
+                  className="group flex flex-col justify-between border border-heritage-border bg-heritage-paper p-4 text-left transition-colors hover:border-caodai-vermilion hover:bg-heritage-parchment"
+                >
+                  <div>
+                    <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-caodai-ochre">
+                      {item.subGroup}
                     </span>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <div className="flex items-center border border-heritage-border bg-heritage-paper">
-                        <button
-                          type="button"
-                          onClick={() => setFontSizeIdx((p) => Math.max(0, p - 1))}
-                          disabled={fontSizeIdx === 0}
-                          className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
-                          title="Giảm cỡ chữ"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="border-x border-heritage-border px-2 py-1 text-xs font-medium text-heritage-muted">
-                          {FONT_SIZES[fontSizeIdx]?.label}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setFontSizeIdx((p) => Math.min(FONT_SIZES.length - 1, p + 1))
-                          }
-                          disabled={fontSizeIdx === FONT_SIZES.length - 1}
-                          className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
-                          title="Tăng cỡ chữ"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3 py-1 text-xs font-semibold text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white"
-                      >
-                        {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                        <span>{copied ? 'Đã chép' : 'Sao chép'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setIsFullscreen(true)}
-                        className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-caodai-vermilion/90"
-                      >
-                        <Maximize2 className="h-3.5 w-3.5" />
-                        <span>Toàn màn hình</span>
-                      </button>
-                    </div>
+                    <h3 className="mt-1.5 font-serif text-base font-bold leading-snug text-heritage-wood group-hover:text-caodai-vermilion">
+                      {item.title}
+                    </h3>
                   </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-heritage-border/60 pt-2.5 text-xs text-heritage-muted">
+                    <span>{GROUP_LABELS[item.group]}</span>
+                    <span className="font-semibold text-caodai-vermilion opacity-80 group-hover:opacity-100">
+                      Xem sớ →
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        /* Khung hiển thị nội dung mẫu sớ toàn chiều rộng */
+        <section className="border border-heritage-border bg-heritage-paper p-5 sm:p-8 lg:p-10">
+          <div className="border-b border-heritage-border pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => setSelectedId(null)}
+                className="inline-flex items-center gap-1.5 border border-heritage-border bg-heritage-parchment px-3 py-1.5 text-xs font-bold text-heritage-wood transition-colors hover:border-caodai-vermilion hover:text-caodai-vermilion"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Quay lại danh sách</span>
+              </button>
 
-                  <h3 className="mt-2 font-serif text-2xl font-bold text-heritage-wood">
-                    {activeItem.title}
-                  </h3>
-                  <p className="mt-1 text-xs italic text-heritage-muted">
-                    Các chỗ có dấu chấm (……………) là nơi điền tên Tỉnh/Xã/Thánh Thất, năm Đạo, họ tên và tuổi theo thực tế hành lễ.
-                  </p>
-                </div>
-
-                {/* Nội dung sớ */}
-                <div className="py-6">
-                  {renderSoVanLines(
-                    activeItem.lines,
-                    FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
-                  )}
-                </div>
-
-                {/* Điều hướng bài trước / sau */}
-                <div className="mt-4 grid grid-cols-1 gap-3 border-t border-heritage-border pt-5 sm:grid-cols-2">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <div className="flex items-center border border-heritage-border bg-heritage-paper">
                   <button
                     type="button"
-                    disabled={!prevItem}
-                    onClick={() => prevItem && setSelectedId(prevItem.id)}
-                    className="flex items-center gap-2.5 border border-heritage-border bg-heritage-parchment px-4 py-3 text-left transition-colors hover:border-caodai-ochre disabled:opacity-40 min-w-0"
+                    onClick={() => setFontSizeIdx((p) => Math.max(0, p - 1))}
+                    disabled={fontSizeIdx === 0}
+                    className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
+                    title="Giảm cỡ chữ"
                   >
-                    <ChevronLeft className="h-5 w-5 shrink-0 text-caodai-ochre" />
-                    <div className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-heritage-muted">
-                        Mẫu trước
-                      </span>
-                      <span className="block truncate font-serif text-sm font-bold text-heritage-wood">
-                        {prevItem ? prevItem.title : 'Đầu danh sách'}
-                      </span>
-                    </div>
+                    <Minus className="h-3.5 w-3.5" />
                   </button>
-
+                  <span className="border-x border-heritage-border px-2 py-1 text-xs font-medium text-heritage-muted">
+                    {FONT_SIZES[fontSizeIdx]?.label}
+                  </span>
                   <button
                     type="button"
-                    disabled={!nextItem}
-                    onClick={() => nextItem && setSelectedId(nextItem.id)}
-                    className="flex items-center justify-end gap-2.5 border border-caodai-ochreBorder bg-heritage-parchment px-4 py-3 text-right transition-colors hover:border-caodai-vermilion hover:bg-caodai-vermilion hover:text-white disabled:border-heritage-border disabled:opacity-40 min-w-0"
+                    onClick={() =>
+                      setFontSizeIdx((p) => Math.min(FONT_SIZES.length - 1, p + 1))
+                    }
+                    disabled={fontSizeIdx === FONT_SIZES.length - 1}
+                    className="px-2 py-1 text-xs text-heritage-wood disabled:opacity-40"
+                    title="Tăng cỡ chữ"
                   >
-                    <div className="min-w-0 flex-1 text-right">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wider opacity-80">
-                        Mẫu tiếp theo
-                      </span>
-                      <span className="block truncate font-serif text-sm font-bold">
-                        {nextItem ? nextItem.title : 'Cuối danh sách'}
-                      </span>
-                    </div>
-                    <ChevronRight className="h-5 w-5 shrink-0" />
+                    <Plus className="h-3.5 w-3.5" />
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 border border-caodai-ochre bg-heritage-paper px-3 py-1 text-xs font-semibold text-caodai-ochre transition-colors hover:bg-caodai-ochre hover:text-white"
+                >
+                  {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                  <span>{copied ? 'Đã chép' : 'Sao chép'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen(true)}
+                  className="inline-flex items-center gap-1.5 bg-caodai-vermilion px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-caodai-vermilion/90"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  <span>Toàn màn hình</span>
+                </button>
               </div>
+            </div>
+
+            <div className="mt-4">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-caodai-ochre">
+                <Sparkles className="h-3.5 w-3.5" />
+                {GROUP_LABELS[activeItem.group]} • {activeItem.subGroup}
+              </span>
+              <h3 className="mt-1.5 font-serif text-2xl font-bold text-heritage-wood sm:text-3xl">
+                {activeItem.title}
+              </h3>
+              <p className="mt-1 text-xs italic text-heritage-muted">
+                Các chỗ có dấu chấm (……………) là nơi điền tên Tỉnh/Xã/Thánh Thất, năm Đạo, họ tên và tuổi theo thực tế hành lễ.
+              </p>
+            </div>
+          </div>
+
+          {/* Nội dung sớ căn rộng rãi để giữ đúng bố cục 2 vùng */}
+          <div className="mx-auto max-w-4xl py-8">
+            {renderSoVanLines(
+              activeItem.lines,
+              FONT_SIZES[fontSizeIdx]?.textClass ?? 'text-base leading-loose',
             )}
-          </section>
-        </div>
+          </div>
+
+          {/* Điều hướng bài trước / sau */}
+          <div className="mt-4 grid grid-cols-1 gap-3 border-t border-heritage-border pt-5 sm:grid-cols-2">
+            <button
+              type="button"
+              disabled={!prevItem}
+              onClick={() => prevItem && handleOpenItem(prevItem.id)}
+              className="flex items-center gap-2.5 border border-heritage-border bg-heritage-parchment px-4 py-3 text-left transition-colors hover:border-caodai-ochre disabled:opacity-40 min-w-0"
+            >
+              <ChevronLeft className="h-5 w-5 shrink-0 text-caodai-ochre" />
+              <div className="min-w-0 flex-1">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider text-heritage-muted">
+                  Mẫu trước
+                </span>
+                <span className="block truncate font-serif text-sm font-bold text-heritage-wood">
+                  {prevItem ? prevItem.title : 'Đầu danh sách'}
+                </span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              disabled={!nextItem}
+              onClick={() => nextItem && handleOpenItem(nextItem.id)}
+              className="flex items-center justify-end gap-2.5 border border-caodai-ochreBorder bg-heritage-parchment px-4 py-3 text-right transition-colors hover:border-caodai-vermilion hover:bg-caodai-vermilion hover:text-white disabled:border-heritage-border disabled:opacity-40 min-w-0"
+            >
+              <div className="min-w-0 flex-1 text-right">
+                <span className="block text-[11px] font-semibold uppercase tracking-wider opacity-80">
+                  Mẫu tiếp theo
+                </span>
+                <span className="block truncate font-serif text-sm font-bold">
+                  {nextItem ? nextItem.title : 'Cuối danh sách'}
+                </span>
+              </div>
+              <ChevronRight className="h-5 w-5 shrink-0" />
+            </button>
+          </div>
+        </section>
       )}
 
       {/* Toàn màn hình */}
@@ -455,7 +455,7 @@ export function SoVanExplorer() {
           </header>
 
           <div className="flex-1 overflow-y-auto px-4 py-8 sm:px-8">
-            <article className="mx-auto max-w-3xl border border-heritage-border bg-heritage-paper p-6 sm:p-10">
+            <article className="mx-auto max-w-4xl border border-heritage-border bg-heritage-paper p-6 sm:p-10">
               <h1 className="border-b border-heritage-border pb-4 font-serif text-2xl font-bold text-heritage-wood sm:text-3xl">
                 {activeItem.title}
               </h1>
