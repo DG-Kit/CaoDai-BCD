@@ -186,16 +186,18 @@ export function classifySoVanLine(trimmed: string, idx: number): {
   }
 
   const isCenteredSacred =
-    /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
+    /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
       trimmed,
     );
   if (isCenteredSacred) {
     const isGroupHeading =
-      /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
+      /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
         trimmed,
       );
     const isTopSpacing =
-      /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG)/i.test(trimmed);
+      /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|TƯ\s*TRỊ|PHỤC\s*VỌNG|PHỤC\s*NGUYỆN|NGƯỠNG\s*VỌNG|CẨN\s*THỈNH)/i.test(
+        trimmed,
+      );
     return {
       kind: isGroupHeading ? 'centeredGroupHeading' : 'centeredSacred',
       topSpace: isTopSpacing,
