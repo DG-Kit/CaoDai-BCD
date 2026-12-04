@@ -54,6 +54,9 @@ function inferSlotMeta(
   if (/^(Ngọat|ngoạt|tháng)/i.test(a)) {
     return { label: 'Tháng Âm lịch', placeholder: 'Ví dụ: Thập nhứt / Chánh' };
   }
+  if (/Kim\s*vì\s*thời\s*tế\s*:?$/i.test(b) && /^nhựt/i.test(a)) {
+    return { label: 'Kỳ cúng (Sóc / Vọng)', placeholder: 'Ví dụ: Sóc / Vọng' };
+  }
   if (/^(nhựt|Nhựt|ngày)/i.test(a)) {
     return { label: 'Ngày Âm lịch', placeholder: 'Ví dụ: Sơ nhứt / Thập ngũ' };
   }
