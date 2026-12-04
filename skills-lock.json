@@ -73,6 +73,12 @@
       "skillPath": "skills/motion-director/SKILL.md",
       "computedHash": "43ea08b0afa07e7bb06d124b65fb5f7471aaf7d17b2fbc193d3d93a9b081053f"
     },
+    "open-artifact": {
+      "source": "JimLiu/open-artifact",
+      "sourceType": "github",
+      "skillPath": "skills/open-artifact/SKILL.md",
+      "computedHash": "13303c6ef841079b29bc2dede128ed0f981f207170786f897f13500be0145ef7"
+    },
     "release-skills": {
       "source": "JimLiu/baoyu-design",
       "sourceType": "github",
