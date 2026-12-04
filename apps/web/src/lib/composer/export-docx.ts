@@ -5,9 +5,15 @@ const FONT_NAME = 'Times New Roman';
 const COLOR_BLACK = '000000';
 
 export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
-  const isLongSo = resolvedLines.length > 32 || resolvedLines.join('').length > 1800;
-  const fontSize = isLongSo ? 20 : 22; // 10pt cho sớ dài, 11pt cho sớ chuẩn để vừa 1 mặt A4
-  const lineSpacing = isLongSo ? 230 : 250;
+  const estVisualLines = resolvedLines.reduce(
+    (sum, line) => sum + Math.max(1, Math.ceil(line.trim().length / 76)),
+    0,
+  );
+
+  // Tự động co giãn cỡ chữ & khoảng cách dòng để trải đều vừa 1 mặt giấy A4
+  const fontSize = estVisualLines <= 28 ? 24 : estVisualLines <= 38 ? 22 : 20;
+  const lineSpacing = estVisualLines <= 28 ? 300 : estVisualLines <= 38 ? 270 : 235;
+  const baseAfter = estVisualLines <= 28 ? 95 : estVisualLines <= 38 ? 60 : 20;
 
   const paragraphs = resolvedLines.map((line, idx) => {
     const trimmed = line.trim();
@@ -28,12 +34,19 @@ export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
       kind === 'closingStart' ||
       kind === 'closing';
 
+    const indent =
+      kind === 'deityList'
+        ? { left: 1080 }
+        : kind === 'body'
+          ? { firstLine: 560 }
+          : undefined;
+
     return new Paragraph({
       alignment: isCentered ? AlignmentType.CENTER : AlignmentType.LEFT,
-      indent: kind === 'deityList' ? { left: 480 } : undefined,
+      indent,
       spacing: {
-        before: topSpace ? (isLongSo ? 60 : 90) : 0,
-        after: kind === 'topHeaderDuy' ? 60 : isLongSo ? 15 : 25,
+        before: topSpace ? baseAfter + 40 : 0,
+        after: kind === 'topHeaderDuy' ? baseAfter + 50 : baseAfter,
         line: lineSpacing,
       },
       children: [
@@ -58,10 +71,10 @@ export async function exportSoVanDocx(title: string, resolvedLines: string[]) {
               height: 16838, // A4 height (297mm)
             },
             margin: {
-              top: 567, // 10mm
-              right: 720, // ~12.7mm
-              bottom: 567, // 10mm
-              left: 720, // ~12.7mm
+              top: 680, // ~12mm
+              right: 850, // ~15mm
+              bottom: 680, // ~12mm
+              left: 850, // ~15mm
             },
           },
         },

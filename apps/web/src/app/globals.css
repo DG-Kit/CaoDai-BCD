@@ -603,34 +603,50 @@ body, header, nav, footer, div, button {
 
 @page {
   size: A4 portrait;
-  margin: 18mm 20mm;
+  margin: 12mm 16mm;
 }
 
 @media print {
   html,
   body {
     background: #ffffff !important;
-    color: #111111 !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .so-van-print-sheet {
     border: none !important;
     background: #ffffff !important;
-    color: #111111 !important;
+    color: #000000 !important;
     padding: 0 !important;
     margin: 0 !important;
     box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
   }
 
-  .so-van-print-sheet .text-caodai-vermilion {
-    color: #9e2a2b !important;
+  .so-van-print-body {
+    font-family: 'Times New Roman', var(--font-serif), serif !important;
+    font-size: 11.5pt !important;
+    line-height: 1.36 !important;
+    color: #000000 !important;
+    min-height: 266mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
   }
 
-  .so-van-print-sheet .text-caodai-ochre {
-    color: #8b5e1a !important;
+  .so-van-print-body > p {
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
   }
 
+  .so-van-print-sheet .text-caodai-vermilion,
+  .so-van-print-sheet .text-caodai-ochre,
   .so-van-print-sheet .text-heritage-wood {
-    color: #111111 !important;
+    color: #000000 !important;
   }
 }

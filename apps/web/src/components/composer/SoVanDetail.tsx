@@ -52,7 +52,7 @@ function renderSoVanLines(
   textClass: string,
 ) {
   return (
-    <div className={`space-y-1.5 font-serif text-heritage-wood ${textClass}`}>
+    <div className={`so-van-print-body space-y-1.5 font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
         const trimmed = line.trim();
         const { kind, topSpace } = classifySoVanLine(trimmed, idx);
@@ -132,7 +132,10 @@ function renderSoVanLines(
         }
 
         return (
-          <p key={idx} className={`leading-relaxed ${topSpace ? 'pt-3' : ''}`}>
+          <p
+            key={idx}
+            className={`leading-relaxed print:[text-indent:1.25cm] ${topSpace ? 'pt-3' : ''}`}
+          >
             {content}
           </p>
         );
