@@ -34,11 +34,11 @@ const GROUP_LABELS: Record<SoVanGroup, string> = {
 
 function renderSoVanLines(lines: string[], textClass: string) {
   return (
-    <div className={`space-y-2.5 font-serif text-heritage-wood ${textClass}`}>
+    <div className={`space-y-1.5 font-serif text-heritage-wood ${textClass}`}>
       {lines.map((line, idx) => {
         const trimmed = line.trim();
 
-        // 1. Khối đề hiệu đầu sớ (căn giữa)
+        // 1. Khối đề hiệu đầu sớ (căn giữa nửa bên phải trên desktop theo mẫu chuẩn)
         const isTopHeader =
           idx < 5 &&
           /^(ĐẠI\s*ĐẠO|Đệ\s|TAM\s*GIÁO|THỜI\s*DUY|DUY$|VĂN\s*TẾ|BÀI\s*VĂN)/i.test(trimmed);
@@ -47,7 +47,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
           return (
             <p
               key={idx}
-              className={`text-center font-bold tracking-wide text-caodai-vermilion ${
+              className={`text-center font-bold tracking-wide text-caodai-vermilion md:ml-auto md:w-[55%] ${
                 isDuy ? 'pt-3 pb-1' : ''
               }`}
             >
@@ -56,7 +56,7 @@ function renderSoVanLines(lines: string[], textClass: string) {
           );
         }
 
-        // 2. Các tiêu đề nhóm thiêng liêng & Ngọc Hoàng / Chí Tôn / Phật Mẫu (căn giữa theo mẫu chuẩn)
+        // 2. Các tiêu đề nhóm thiêng liêng & Ngọc Hoàng / Chí Tôn / Phật Mẫu (căn giữa nửa bên phải)
         const isCenteredSacred =
           /^(HUỲNH\s*KIM\s*KHUYẾT|Huyền\s*Khung\s*Cao|Viết\s*:?\s*Cao\s*Đài|Cao\s*Đài\s*Tiên\s*Ông|Diêu\s*Trì\s*Kim\s*Mẫu|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
             trimmed,
@@ -66,11 +66,30 @@ function renderSoVanLines(lines: string[], textClass: string) {
             /^(HUỲNH\s*KIM\s*KHUYẾT|TAM\s*TÔNG\s*CHƠN\s*GIÁO|TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG|TRÍ\s*ĐIỆN|RẰNG\s*HỞI\s*ÔI)/i.test(
               trimmed,
             );
+          const isTopSpacing =
+            /^(TAM\s*KỲ\s*PHỔ\s*ĐỘ\s*TAM\s*TRẤN|PHỤC\s*VỌNG|NGƯỠNG\s*VỌNG)/i.test(trimmed);
           return (
             <p
               key={idx}
-              className={`text-center ${
-                isGroupHeading ? 'pt-3 font-bold uppercase tracking-wide text-caodai-ochre' : ''
+              className={`text-center md:ml-auto md:w-[55%] ${
+                isGroupHeading ? 'font-bold uppercase tracking-wide text-caodai-ochre' : ''
+              } ${isTopSpacing ? 'pt-3' : ''}`}
+            >
+              {trimmed}
+            </p>
+          );
+        }
+
+        // 3. Kết sớ (THIỆT TRIÊM, THƯỢNG TẤU - DĨ VĂN, CẨN SỚ, DĨ VĂN — căn giữa nửa bên phải)
+        const isClosing =
+          /^(THIỆT\s*TRIÊM|THƯỢNG\s*TẤU|CẨN\s*SỚ|DĨ\s*VĂN|PHỤNG\s*HÀNH)/i.test(trimmed);
+        if (isClosing) {
+          const isThietTriem = /^THIỆT\s*TRIÊM/i.test(trimmed);
+          return (
+            <p
+              key={idx}
+              className={`text-center font-bold uppercase tracking-wider text-caodai-vermilion md:ml-auto md:w-[55%] ${
+                isThietTriem ? 'pt-3' : 'pt-1'
               }`}
             >
               {trimmed}
@@ -78,23 +97,27 @@ function renderSoVanLines(lines: string[], textClass: string) {
           );
         }
 
-        // 3. Kết sớ (THIỆT TRIÊM, THƯỢNG TẤU - DĨ VĂN, CẨN SỚ, DĨ VĂN — căn giữa in đậm)
-        const isClosing =
-          /^(THIỆT\s*TRIÊM|THƯỢNG\s*TẤU|CẨN\s*SỚ|DĨ\s*VĂN|PHỤNG\s*HÀNH)/i.test(trimmed);
-        if (isClosing) {
+        // 4. Danh xưng Chư Phật, Tiên, Thánh, Thần (thụt đầu dòng bên trái theo mẫu)
+        const isDeityList =
+          /^(Tây\s*Phương\s*Giáo\s*Chủ|Thái\s*Thượng|Khổng\s*Thánh|Thường\s*cư|Lý\s*Đại\s*Tiên|Hiệp\s*Thiên|Gia\s*Tô|Thái\s*Công|Đại\s*Đạo\s*Tam\s*Kỳ\s*Phổ\s*Độ\s*Lý|Tam\s*Châu|Chư\s*Phật)/i.test(
+            trimmed,
+          );
+        if (isDeityList) {
+          const isGroupStart = /^(Tây\s*Phương\s*Giáo\s*Chủ|Thường\s*cư)/i.test(trimmed);
           return (
             <p
               key={idx}
-              className="pt-2 text-center font-bold uppercase tracking-wider text-caodai-vermilion"
+              className={`pl-4 leading-relaxed sm:pl-12 ${isGroupStart ? 'pt-1' : ''}`}
             >
               {trimmed}
             </p>
           );
         }
 
-        // 4. Các dòng danh xưng & thân sớ căn trái gọn gàng
+        // 5. Các đoạn thân sớ căn trái toàn chiều rộng
+        const isSectionStart = /^(Kim\s*vì|Thiên\s*Phong|Thiên\s*ân)/i.test(trimmed);
         return (
-          <p key={idx} className="leading-relaxed">
+          <p key={idx} className={`leading-relaxed ${isSectionStart ? 'pt-3' : ''}`}>
             {trimmed}
           </p>
         );
