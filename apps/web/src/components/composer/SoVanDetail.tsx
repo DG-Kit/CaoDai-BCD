@@ -23,6 +23,7 @@ import {
   classifySoVanLine,
   DEFAULT_FIELD_KEYS,
   DefaultFieldKey,
+  extractSoVanChoices,
   extractSoVanSlots,
   resolveSoVanLines,
   SoVanPlaceholderSlot,
@@ -64,6 +65,29 @@ function renderSoVanLines(
         const content = segments.map((seg, sIdx) => {
           if (seg.type === 'text') {
             return <React.Fragment key={sIdx}>{seg.text}</React.Fragment>;
+          }
+
+          if (seg.type === 'choice') {
+            if (readOnly) {
+              return <span key={seg.choiceId}>{seg.value}</span>;
+            }
+            return (
+              <React.Fragment key={seg.choiceId}>
+                <select
+                  value={seg.value}
+                  onChange={(e) => onChangeValue(seg.choiceId, e.target.value)}
+                  aria-label={`Chọn ${seg.options.join(' hoặc ')}`}
+                  className="mx-0.5 inline-block cursor-pointer border-b border-dashed border-caodai-ochre/80 bg-caodai-ochreSubtle/35 px-1 py-0 font-serif text-inherit focus:border-solid focus:border-caodai-vermilion focus:bg-caodai-ochreSubtle/70 focus:outline-none print:hidden"
+                >
+                  {seg.options.map((opt) => (
+                    <option key={opt} value={opt} className="bg-heritage-paper text-heritage-wood">
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+                <span className="hidden print:inline">{seg.value}</span>
+              </React.Fragment>
+            );
           }
 
           if (readOnly) {
@@ -175,6 +199,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
   const [exportingDocx, setExportingDocx] = useState<boolean>(false);
 
   const slots = useMemo(() => extractSoVanSlots(item.lines, item.title), [item.lines, item.title]);
+  const choices = useMemo(() => extractSoVanChoices(item.lines), [item.lines]);
   const slotMap = useMemo(() => {
     const map = new Map<string, SoVanPlaceholderSlot>();
     for (const s of slots) map.set(s.id, s);
@@ -198,11 +223,16 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
           initial[slot.id] = saved[slot.defaultKey] as string;
         }
       }
+      for (const choice of choices) {
+        if (saved[choice.defaultKey]) {
+          initial[choice.id] = saved[choice.defaultKey] as string;
+        }
+      }
       setValues(initial);
     } catch {
       setValues({});
     }
-  }, [item.id, slots]);
+  }, [item.id, slots, choices]);
 
   const currentIdx = SO_VAN_ITEMS.findIndex((i) => i.id === item.id);
   const prevItem = currentIdx > 0 ? SO_VAN_ITEMS[currentIdx - 1] : null;
@@ -248,6 +278,10 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
             current[slot.defaultKey] = val;
           }
         }
+      }
+      for (const choice of choices) {
+        const val = values[choice.id] || choice.options[0];
+        current[choice.defaultKey] = val;
       }
       window.localStorage.setItem(DEFAULTS_STORAGE_KEY, JSON.stringify(current));
       setDefaultsSaved(true);

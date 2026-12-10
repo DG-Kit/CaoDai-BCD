@@ -1,4 +1,11 @@
-export type DefaultFieldKey = 'namDao' | 'namCanChi' | 'tinh' | 'xaPhuong' | 'thanhThat';
+export type DefaultFieldKey =
+  | 'namDao'
+  | 'namCanChi'
+  | 'tinh'
+  | 'tinhUnit'
+  | 'xaPhuong'
+  | 'xaUnit'
+  | 'thanhThat';
 
 export interface SoVanPlaceholderSlot {
   id: string;
@@ -23,11 +30,14 @@ export const DEFAULT_FIELD_KEYS: DefaultFieldKey[] = [
   'namDao',
   'namCanChi',
   'tinh',
+  'tinhUnit',
   'xaPhuong',
+  'xaUnit',
   'thanhThat',
 ];
 
 const PLACEHOLDER_REGEX = /[….]{3,}/g;
+const CHOICE_REGEX = /(Tỉnh\/Thành Phố|Xã\/Phường)/g;
 
 const HAN_VIET_MONTHS: Record<number, string> = {
   1: 'Chánh',
@@ -182,32 +192,105 @@ export function extractSoVanSlots(lines: string[], title?: string): SoVanPlaceho
   return slots;
 }
 
+export interface SoVanChoiceSlot {
+  id: string;
+  defaultKey: DefaultFieldKey;
+  options: [string, string];
+}
+
+export function extractSoVanChoices(lines: string[]): SoVanChoiceSlot[] {
+  const choices: SoVanChoiceSlot[] = [];
+  lines.forEach((line, lineIdx) => {
+    CHOICE_REGEX.lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = CHOICE_REGEX.exec(line)) !== null) {
+      const raw = match[0];
+      if (raw === 'Tỉnh/Thành Phố') {
+        choices.push({
+          id: `choice-${lineIdx}-${match.index}`,
+          defaultKey: 'tinhUnit',
+          options: ['Tỉnh', 'Thành Phố'],
+        });
+      } else if (raw === 'Xã/Phường') {
+        choices.push({
+          id: `choice-${lineIdx}-${match.index}`,
+          defaultKey: 'xaUnit',
+          options: ['Xã', 'Phường'],
+        });
+      }
+    }
+  });
+  return choices;
+}
+
 export type LineSegment =
   | { type: 'text'; text: string }
-  | { type: 'slot'; slotId: string; rawDots: string; value: string };
+  | { type: 'slot'; slotId: string; rawDots: string; value: string }
+  | { type: 'choice'; choiceId: string; options: [string, string]; value: string };
 
 export function splitLineIntoSegments(
   line: string,
   lineIdx: number,
   values: Record<string, string>,
 ): LineSegment[] {
-  const segments: LineSegment[] = [];
-  PLACEHOLDER_REGEX.lastIndex = 0;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
+  const tokens: Array<
+    | { index: number; end: number; kind: 'slot'; raw: string }
+    | { index: number; end: number; kind: 'choice'; raw: string; options: [string, string] }
+  > = [];
 
+  PLACEHOLDER_REGEX.lastIndex = 0;
+  let match: RegExpExecArray | null;
   while ((match = PLACEHOLDER_REGEX.exec(line)) !== null) {
-    if (match.index > lastIndex) {
-      segments.push({ type: 'text', text: line.slice(lastIndex, match.index) });
-    }
-    const slotId = `slot-${lineIdx}-${match.index}`;
-    segments.push({
-      type: 'slot',
-      slotId,
-      rawDots: match[0],
-      value: values[slotId]?.trim() ?? '',
+    tokens.push({
+      index: match.index,
+      end: match.index + match[0].length,
+      kind: 'slot',
+      raw: match[0],
     });
-    lastIndex = match.index + match[0].length;
+  }
+
+  CHOICE_REGEX.lastIndex = 0;
+  while ((match = CHOICE_REGEX.exec(line)) !== null) {
+    const raw = match[0];
+    const options: [string, string] =
+      raw === 'Tỉnh/Thành Phố' ? ['Tỉnh', 'Thành Phố'] : ['Xã', 'Phường'];
+    tokens.push({
+      index: match.index,
+      end: match.index + raw.length,
+      kind: 'choice',
+      raw,
+      options,
+    });
+  }
+
+  tokens.sort((a, b) => a.index - b.index);
+
+  const segments: LineSegment[] = [];
+  let lastIndex = 0;
+
+  for (const tok of tokens) {
+    if (tok.index < lastIndex) continue;
+    if (tok.index > lastIndex) {
+      segments.push({ type: 'text', text: line.slice(lastIndex, tok.index) });
+    }
+    if (tok.kind === 'slot') {
+      const slotId = `slot-${lineIdx}-${tok.index}`;
+      segments.push({
+        type: 'slot',
+        slotId,
+        rawDots: tok.raw,
+        value: values[slotId]?.trim() ?? '',
+      });
+    } else {
+      const choiceId = `choice-${lineIdx}-${tok.index}`;
+      segments.push({
+        type: 'choice',
+        choiceId,
+        options: tok.options,
+        value: values[choiceId] || tok.options[0],
+      });
+    }
+    lastIndex = tok.end;
   }
 
   if (lastIndex < line.length) {
@@ -221,7 +304,11 @@ export function resolveSoVanLines(lines: string[], values: Record<string, string
   return lines.map((line, lineIdx) => {
     const segments = splitLineIntoSegments(line, lineIdx, values);
     return segments
-      .map((seg) => (seg.type === 'text' ? seg.text : seg.value || seg.rawDots))
+      .map((seg) => {
+        if (seg.type === 'text') return seg.text;
+        if (seg.type === 'choice') return seg.value;
+        return seg.value || seg.rawDots;
+      })
       .join('');
   });
 }
