@@ -115,32 +115,32 @@ function inferSlotMeta(
   if (/^Tỉnh/i.test(a)) {
     return {
       label: 'Tỉnh / Thành Phố',
-      placeholder: 'Mẫu: Vĩnh Long',
+      placeholder: '',
       defaultKey: 'tinh',
     };
   }
   if (/^(Xã\/Phường|Xã|Phường|Huyện|Quận)/i.test(a)) {
     return {
       label: 'Xã / Phường',
-      placeholder: 'Mẫu: Hưng Mỹ',
+      placeholder: '',
       defaultKey: 'xaPhuong',
     };
   }
   if (/^Thánh\s*Thất/i.test(a) || /Cư\s*trụ$/i.test(b)) {
     return {
       label: 'Tên Thánh Thất / Cơ sở',
-      placeholder: 'Mẫu: Hưng Mỹ',
+      placeholder: '',
       defaultKey: 'thanhThat',
     };
   }
   if (/thọ\s*Thiên\s*ân\s*:?$/i.test(b)) {
     return {
       label: 'Thánh danh / Chức sắc chứng đàn',
-      placeholder: 'Mẫu: Lễ Sanh Thái Hoài Thanh',
+      placeholder: '',
     };
   }
   if (/(chơn\s*linh|Chơn\s*Linh|Chính\s*tiến|tín\s*chủ|đệ\s*tử|tên|họ\s*tên)\s*:?$/i.test(b)) {
-    return { label: 'Họ tên / Thánh danh', placeholder: 'Mẫu: Nguyễn Văn A' };
+    return { label: 'Họ tên / Thánh danh', placeholder: '' };
   }
   if (/^(tuổi|nhuận|niên)/i.test(a)) {
     return { label: 'Tuổi / Số năm', placeholder: 'Mẫu: 65' };
@@ -152,7 +152,7 @@ function inferSlotMeta(
 
   return {
     label: contextHint ? `Chỗ điền #${slotNumber} (${contextHint})` : `Chỗ điền #${slotNumber}`,
-    placeholder: 'Điền nội dung...',
+    placeholder: '',
   };
 }
 

@@ -75,8 +75,12 @@ function renderSoVanLines(
           }
 
           const meta = slotMap.get(seg.slotId);
+          const placeholderText = meta?.placeholder ?? '';
           const minCh = Math.min(34, Math.max(9, Math.round(seg.rawDots.length * 0.8)));
-          const widthCh = Math.max(minCh, (values[seg.slotId]?.length ?? 0) + 2);
+          const placeholderCh = placeholderText
+            ? Math.ceil(placeholderText.length * 0.85) + 2
+            : 0;
+          const widthCh = Math.max(minCh, placeholderCh, (values[seg.slotId]?.length ?? 0) + 2);
 
           return (
             <React.Fragment key={seg.slotId}>
@@ -84,7 +88,7 @@ function renderSoVanLines(
                 type="text"
                 value={values[seg.slotId] ?? ''}
                 onChange={(e) => onChangeValue(seg.slotId, e.target.value)}
-                placeholder={meta?.placeholder ?? meta?.label ?? 'Điền...'}
+                placeholder={placeholderText}
                 title={meta?.label}
                 aria-label={meta?.label ?? 'Chỗ điền'}
                 style={{ width: `${widthCh}ch` }}
