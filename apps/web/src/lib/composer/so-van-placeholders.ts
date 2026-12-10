@@ -29,10 +29,50 @@ export const DEFAULT_FIELD_KEYS: DefaultFieldKey[] = [
 
 const PLACEHOLDER_REGEX = /[….]{3,}/g;
 
+const HAN_VIET_MONTHS: Record<number, string> = {
+  1: 'Chánh',
+  2: 'Nhị',
+  3: 'Tam',
+  4: 'Tứ',
+  5: 'Ngũ',
+  6: 'Lục',
+  7: 'Thất',
+  8: 'Bát',
+  9: 'Cửu',
+  10: 'Thập',
+  11: 'Thập nhứt',
+  12: 'Chạp',
+};
+
+function toHanVietDay(day: number): string {
+  const units = ['', 'nhứt', 'nhị', 'tam', 'tứ', 'ngũ', 'lục', 'thất', 'bát', 'cửu'];
+  if (day <= 10) return day === 10 ? 'Thập' : `Sơ ${units[day]}`;
+  if (day < 20) return `Thập ${units[day - 10]}`;
+  if (day === 20) return 'Nhị thập';
+  if (day < 30) return `Nhị thập ${units[day - 20]}`;
+  return 'Tam thập';
+}
+
+function parseTitleDateHint(title?: string): {
+  monthSample?: string;
+  daySample?: string;
+  timeSample?: string;
+} {
+  if (!title) return {};
+  const dm = title.match(/(\d{1,2})\/(\d{1,2})\s*ÂL/i);
+  const timeMatch = title.match(/\((?:Thời\s+)?(Tý|Ngọ|Dậu|Mẹo)\)/i);
+  return {
+    daySample: dm ? toHanVietDay(Number(dm[1])) : undefined,
+    monthSample: dm ? HAN_VIET_MONTHS[Number(dm[2])] : undefined,
+    timeSample: timeMatch ? timeMatch[1] : undefined,
+  };
+}
+
 function inferSlotMeta(
   before: string,
   after: string,
   slotNumber: number,
+  titleHint: { monthSample?: string; daySample?: string; timeSample?: string },
 ): { label: string; placeholder: string; defaultKey?: DefaultFieldKey } {
   const b = before.trim();
   const a = after.trim();
@@ -40,61 +80,70 @@ function inferSlotMeta(
   if (/Đệ\s*Nhứt\s*Bá$/i.test(b) && /^Niên/i.test(a)) {
     return {
       label: 'Năm Đạo (Đệ Nhứt Bá ... Niên)',
-      placeholder: 'Ví dụ: Nhị',
+      placeholder: 'Mẫu: Nhị',
       defaultKey: 'namDao',
     };
   }
   if (/Thiên\s*vận\s*:?$/i.test(b) && /^niên/i.test(a)) {
     return {
       label: 'Năm Can Chi',
-      placeholder: 'Ví dụ: Bính Ngọ',
+      placeholder: 'Mẫu: Bính Ngọ',
       defaultKey: 'namCanChi',
     };
   }
   if (/^(Ngọat|ngoạt|tháng)/i.test(a)) {
-    return { label: 'Tháng Âm lịch', placeholder: 'Ví dụ: Thập nhứt / Chánh' };
+    return {
+      label: 'Tháng Âm lịch',
+      placeholder: titleHint.monthSample ? `Mẫu: ${titleHint.monthSample}` : 'Mẫu: Thập nhứt / Chánh',
+    };
   }
   if (/Kim\s*vì\s*thời\s*tế\s*:?$/i.test(b) && /^nhựt/i.test(a)) {
-    return { label: 'Kỳ cúng (Sóc / Vọng)', placeholder: 'Ví dụ: Sóc / Vọng' };
+    return { label: 'Kỳ cúng (Sóc / Vọng)', placeholder: 'Mẫu: Sóc / Vọng' };
   }
   if (/^(nhựt|Nhựt|ngày)/i.test(a)) {
-    return { label: 'Ngày Âm lịch', placeholder: 'Ví dụ: Sơ nhứt / Thập ngũ' };
+    return {
+      label: 'Ngày Âm lịch',
+      placeholder: titleHint.daySample ? `Mẫu: ${titleHint.daySample}` : 'Mẫu: Sơ nhứt / Thập ngũ',
+    };
   }
   if (/^(thời|Thời)/i.test(a)) {
-    return { label: 'Giờ cúng (Thời)', placeholder: 'Ví dụ: Tý / Ngọ' };
+    return {
+      label: 'Giờ cúng (Thời)',
+      placeholder: titleHint.timeSample ? `Mẫu: ${titleHint.timeSample}` : 'Mẫu: Tý / Ngọ',
+    };
   }
   if (/^Tỉnh/i.test(a)) {
     return {
-      label: 'Tỉnh / Thành phố',
-      placeholder: 'Ví dụ: Vĩnh Long',
+      label: 'Tỉnh / Thành Phố',
+      placeholder: 'Mẫu: Vĩnh Long',
       defaultKey: 'tinh',
     };
   }
   if (/^(Xã\/Phường|Xã|Phường|Huyện|Quận)/i.test(a)) {
     return {
       label: 'Xã / Phường',
-      placeholder: 'Ví dụ: Hưng Mỹ',
+      placeholder: 'Mẫu: Hưng Mỹ',
       defaultKey: 'xaPhuong',
     };
   }
   if (/^Thánh\s*Thất/i.test(a) || /Cư\s*trụ$/i.test(b)) {
     return {
       label: 'Tên Thánh Thất / Cơ sở',
-      placeholder: 'Ví dụ: Hưng Mỹ',
+      placeholder: 'Mẫu: Hưng Mỹ',
       defaultKey: 'thanhThat',
     };
   }
   if (/thọ\s*Thiên\s*ân\s*:?$/i.test(b)) {
     return {
       label: 'Thánh danh / Chức sắc chứng đàn',
-      placeholder: 'Nhập Thánh danh hoặc chức sắc',
+      placeholder: 'Mẫu: Lễ Sanh Thái Hoài Thanh',
     };
   }
   if (/(chơn\s*linh|Chơn\s*Linh|Chính\s*tiến|tín\s*chủ|đệ\s*tử|tên|họ\s*tên)\s*:?$/i.test(b)) {
-    return { label: 'Họ tên / Thánh danh', placeholder: 'Nhập họ tên' };
+    return { label: 'Họ tên / Thánh danh', placeholder: 'Mẫu: Nguyễn Văn A' };
   }
   if (/^(tuổi|nhuận|niên)/i.test(a)) {
-    return { label: 'Tuổi / Số năm', placeholder: 'Nhập số tuổi' };
+    return { label: 'Tuổi / Số năm', placeholder: 'Mẫu: 65' };
   }
 
   const tailWords = b.split(/\s+/).slice(-4).join(' ');
@@ -103,12 +152,13 @@ function inferSlotMeta(
 
   return {
     label: contextHint ? `Chỗ điền #${slotNumber} (${contextHint})` : `Chỗ điền #${slotNumber}`,
-    placeholder: 'Nhập nội dung cần điền',
+    placeholder: 'Điền nội dung...',
   };
 }
 
-export function extractSoVanSlots(lines: string[]): SoVanPlaceholderSlot[] {
+export function extractSoVanSlots(lines: string[], title?: string): SoVanPlaceholderSlot[] {
   const slots: SoVanPlaceholderSlot[] = [];
+  const titleHint = parseTitleDateHint(title);
   let counter = 0;
 
   lines.forEach((line, lineIdx) => {
@@ -119,7 +169,7 @@ export function extractSoVanSlots(lines: string[]): SoVanPlaceholderSlot[] {
       const rawDots = match[0];
       const before = line.slice(Math.max(0, match.index - 45), match.index);
       const after = line.slice(match.index + rawDots.length, match.index + rawDots.length + 35);
-      const meta = inferSlotMeta(before, after, counter);
+      const meta = inferSlotMeta(before, after, counter, titleHint);
       slots.push({
         id: `slot-${lineIdx}-${match.index}`,
         lineIdx,

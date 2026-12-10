@@ -84,7 +84,7 @@ function renderSoVanLines(
                 type="text"
                 value={values[seg.slotId] ?? ''}
                 onChange={(e) => onChangeValue(seg.slotId, e.target.value)}
-                placeholder={meta?.label ?? 'Điền...'}
+                placeholder={meta?.placeholder ?? meta?.label ?? 'Điền...'}
                 title={meta?.label}
                 aria-label={meta?.label ?? 'Chỗ điền'}
                 style={{ width: `${widthCh}ch` }}
@@ -170,7 +170,7 @@ export function SoVanDetail({ item }: { item: SoVanItem }) {
   const [defaultsSaved, setDefaultsSaved] = useState<boolean>(false);
   const [exportingDocx, setExportingDocx] = useState<boolean>(false);
 
-  const slots = useMemo(() => extractSoVanSlots(item.lines), [item.lines]);
+  const slots = useMemo(() => extractSoVanSlots(item.lines, item.title), [item.lines, item.title]);
   const slotMap = useMemo(() => {
     const map = new Map<string, SoVanPlaceholderSlot>();
     for (const s of slots) map.set(s.id, s);
