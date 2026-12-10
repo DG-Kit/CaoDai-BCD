@@ -114,8 +114,8 @@ export default function RootLayout({
                       </Link>
                     </li>
                     <li>
-                      <Link href="/worship-sites" className="hover:text-heritage-wood transition-colors">
-                        Danh Bạ Thánh Thất
+                      <Link href="/to-dinh" className="hover:text-heritage-wood transition-colors">
+                        Tòa Thánh & Thánh Sở
                       </Link>
                     </li>
                   </ul>
