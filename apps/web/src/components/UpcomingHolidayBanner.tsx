@@ -2,7 +2,7 @@
 
 import React, { useMemo } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Calendar, ScrollText } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import {
   convertSolar2Lunar,
   ReligiousEventItem,
@@ -278,16 +278,7 @@ export function UpcomingHolidayBanner() {
             className="inline-flex items-center gap-2 border border-[#FDFBF7]/35 bg-[#2A1F18]/85 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#FDFBF7] transition-colors hover:border-[#FDFBF7] hover:bg-[#3A2B21]"
           >
             <Calendar className="h-4 w-4 text-[#F6D58E]" />
-            <span>Xem Lịch Đạo</span>
-          </Link>
-
-          <Link
-            href={holiday.soVanHref}
-            className="inline-flex items-center gap-2 bg-caodai-vermilion px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-caodai-vermilion/90"
-          >
-            <ScrollText className="h-4 w-4" />
-            <span>Xem Sớ Đại Lễ</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <span>Lịch</span>
           </Link>
         </div>
       </div>
