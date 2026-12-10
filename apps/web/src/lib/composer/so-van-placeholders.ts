@@ -215,7 +215,7 @@ export function classifySoVanLine(trimmed: string, idx: number): {
   }
 
   const isDeityList =
-    /^(Tây\s*Phương\s*Giáo\s*Chủ|Thái\s*Thượng|Khổng\s*Thánh|Thường\s*cư|Lý\s*Đại\s*Tiên|Hiệp\s*Thiên|Gia\s*Tô|Thái\s*Công|Đại\s*Đạo\s*Tam\s*Kỳ\s*Phổ\s*Độ\s*Lý|Tam\s*Châu|Chư\s*Phật)/i.test(
+    /^(Tây\s*Phương\s*Giáo\s*Chủ\s*Thích|Thái\s*Thượng|Khổng\s*Thánh|Thường\s*cư|Lý\s*Đại\s*Tiên|Hiệp\s*Thiên|Gia\s*Tô|Thái\s*Công|Đại\s*Đạo\s*Tam\s*Kỳ\s*Phổ\s*Độ\s*Lý|Tam\s*Châu|Chư\s*Phật)/i.test(
       trimmed,
     );
   if (isDeityList) {
