@@ -18,6 +18,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { HomeQuickSearch } from '@/components/HomeQuickSearch';
+import { UpcomingHolidayBanner } from '@/components/UpcomingHolidayBanner';
 
 export default function HomePage() {
   const categories = [
@@ -92,6 +93,9 @@ export default function HomePage() {
           <HomeQuickSearch />
         </div>
       </section>
+
+      {/* Banner thông báo ngày lễ lớn trong tháng hiện tại hoặc sắp tới */}
+      <UpcomingHolidayBanner />
 
       {/* Các Chuyên Mục Chính: Bảng Lưới Kẻ Chỉ Thư Viện Nguyên Khối (Không Card Lồng Card) */}
       <section className="space-y-6">
