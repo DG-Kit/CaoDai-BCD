@@ -34,13 +34,13 @@ const HOLIDAY_VISUALS: Record<
     accentTextClass: 'text-[#F6D58E]',
   },
   THUONG_NGUON: {
-    imageUrl: '/images/toa-thanh-ben-tre.jpg',
+    imageUrl: '/images/holidays/holiday-thuong-nguon.jpg',
     soVanHref: '/composer/so-van/td-15-1-ty',
     accentBgClass: 'bg-caodai-vermilion text-white',
     accentTextClass: 'text-[#F5B7B1]',
   },
   VIA_THAI_THUONG_DAO_TO: {
-    imageUrl: '/images/toa-thanh-ben-tre.jpg',
+    imageUrl: '/images/holidays/holiday-thai-thuong.jpg',
     soVanHref: '/composer/so-van/td-15-2-ty',
     accentBgClass: 'bg-caodai-indigo text-white',
     accentTextClass: 'text-[#B8D4F5]',
@@ -58,7 +58,7 @@ const HOLIDAY_VISUALS: Record<
     accentTextClass: 'text-[#F6D58E]',
   },
   PHAT_DAN_THICH_CA: {
-    imageUrl: '/images/toa-thanh-ben-tre.jpg',
+    imageUrl: '/images/holidays/holiday-phat-dan.jpg',
     soVanHref: '/composer/so-van/td-8-4-ty',
     accentBgClass: 'bg-caodai-ochre text-white',
     accentTextClass: 'text-[#F6D58E]',
@@ -82,7 +82,7 @@ const HOLIDAY_VISUALS: Record<
     accentTextClass: 'text-[#F6D58E]',
   },
   TRUNG_NGUON: {
-    imageUrl: '/images/toa-thanh-ben-tre.jpg',
+    imageUrl: '/images/holidays/holiday-trung-nguon.jpg',
     soVanHref: '/composer/so-van/td-15-7-ty',
     accentBgClass: 'bg-caodai-vermilion text-white',
     accentTextClass: 'text-[#F5B7B1]',
@@ -100,7 +100,7 @@ const HOLIDAY_VISUALS: Record<
     accentTextClass: 'text-[#F5B7B1]',
   },
   GIANG_SINH_GIA_TO: {
-    imageUrl: '/images/toa-thanh-ben-tre.jpg',
+    imageUrl: '/images/holidays/holiday-giang-sinh.jpg',
     soVanHref: '/composer/so-van/td-26-12-ty',
     accentBgClass: 'bg-caodai-vermilion text-white',
     accentTextClass: 'text-[#F5B7B1]',
