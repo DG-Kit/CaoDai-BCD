@@ -138,7 +138,7 @@ export function ToDinhExplorer() {
             Hội Thánh Cao Đài Ban Chỉnh Đạo
           </p>
           <h2 className="mt-1 font-serif text-2xl font-bold text-heritage-ink dark:text-heritage-dark-ink">
-            Quần Thể 7 Công Trình Trọng Tâm
+            Các Cơ Sở Tại Tòa Thánh Bến Tre
           </h2>
           <p className="mt-1 text-sm text-heritage-muted dark:text-heritage-dark-muted">
             Chọn một công trình bên dưới để tra cứu chi tiết về lịch sử, đặc điểm kiến trúc và hướng dẫn đường đi đến.
@@ -176,9 +176,6 @@ export function ToDinhExplorer() {
                   <h3 className="font-serif text-base font-semibold leading-snug text-heritage-ink dark:text-heritage-dark-ink">
                     {site.name}
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-caodai-ochre dark:text-caodai-yellow">
-                    {site.role}
-                  </p>
                 </div>
                 <div className="mt-3.5 h-0.5 w-full bg-heritage-border/50 dark:bg-heritage-dark-border/50">
                   <div
