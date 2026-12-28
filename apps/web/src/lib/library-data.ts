@@ -223,7 +223,7 @@ Lòng sở vọng gắng ghi đảo cáo,
 Nhờ Ơn Trên bổ báo phước lành. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**
@@ -257,7 +257,7 @@ Làm người rõ thấu lý sâu,
 Sửa lòng trong sạch tụng cầu Thánh Kinh. ■
 
 ---
-### ❖ Nghi thức khi dứt bài kinh:
+### ❖ Khi dứt bài kinh:
 - Không có lạy, chỉ có xá cúi đầu xuống sau 3 tiếng chuông.`,
   },
   {
@@ -302,7 +302,7 @@ Hựu tội
 Đại Thiên Tôn. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -339,7 +339,7 @@ Nhiên Đăng Cổ Phật.
 Vô vi Xiển giáo Thiên Tôn. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ NHIÊN ĐĂNG CỔ PHẬT VÔ VI XIỂN GIÁO THIÊN TÔN.**
@@ -386,7 +386,7 @@ Thái Thượng Đạo Quân,
 Chưởng Giáo Thiên Tôn. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ THÁI THƯỢNG ĐẠO TỔ TAM THANH ỨNG HÓA THIÊN TÔN.**`,
@@ -424,7 +424,7 @@ Trừng chơn chánh quang,
 Bửu quang từ tế Thiên Tôn. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ KHỔNG THÁNH TIÊN SƯ HƯNG NHO THẠNH THẾ THIÊN TÔN.**`,
@@ -442,7 +442,7 @@ Năm sắc hoa tươi xin kỉnh lễ,
 Cúi mong **Thượng Đế** rưới ân Thiên. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 1 lạy 4 gật.
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -460,7 +460,7 @@ Lạc hứng khấu cung giai miễn lễ,
 Thoát tai bá tánh ngưỡng ân sinh. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 1 lạy 4 gật.
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -478,7 +478,7 @@ Ngưỡng vọng Từ Bi gia tế phước,
 Khai minh Đại Đạo hộ thanh bường. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 1 lạy 4 gật.
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -500,7 +500,7 @@ Khai minh Đại Đạo hộ thanh bường. ■
 - **Ngũ nguyện :** Thánh Thất an ninh.
 
 ---
-### ❖ Nghi thức lạy và câu niệm khi dứt bài Ngũ Nguyện:
+### ❖ Cách lạy và câu niệm khi dứt bài Ngũ Nguyện:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**
@@ -536,7 +536,7 @@ Cả kêu con dại trần nầy,
 Mau mau quày gót tìm Thầy giải oan. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**
@@ -572,7 +572,7 @@ Trừ thân tục, xuất Chơn hồn,
 Nước hằng sống ngự vĩnh tồn Cửa Không. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ LÝ THÁI BẠCH TIÊN TRƯỞNG KIM GIÁO TÔNG ĐẠI ĐẠO TAM KỲ PHỔ ĐỘ.**
@@ -607,7 +607,7 @@ Khuyên nhìn nước hãy xem non,
 Đó là tin nhạn con còn gặp Cha. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -640,7 +640,7 @@ Quạt Linh Tiêu, rước khách từ,
 Nhập Ngôi Vô Cực diệt trừ trần oan. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CÁI THIÊN TIÊN QUAN TỪ BI PHỔ TẾ THIÊN TÔN.**`,
@@ -718,7 +718,7 @@ Chỉ trách con chưa biết nhập trường.
 Phải biết rằng lòng Mẹ hằng thương. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ DIÊU TRÌ KIM MẪU VÔ CỰC ĐẠI TỪ TÔN.**
@@ -769,7 +769,7 @@ Cầu xin Phật Mẫu cứu nàn,
 Cho con đoạt vị lên đàng Thiên cung. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CỬU VỊ TIÊN NƯƠNG TỪ BI PHỔ HÓA CHÚNG SANH.**`,
@@ -803,7 +803,7 @@ Xin Trời Phật chứng lòng sở nguyện,
 Hộ thương sanh u hiển khương ninh. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**
@@ -1375,7 +1375,7 @@ Làm người nhơn nghĩa giữ tròn,
 Muôn năm bóng khuất tiếng còn bay xa. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CHƯ PHẬT TIÊN THÁNH THẦN.**
@@ -1407,7 +1407,7 @@ Cầu xin trăm họ bình an,
 Nước giàu, dân mạnh thanh nhàn muôn năm. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 12 gật (mỗi lạy 4 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CAO ĐÀI TIÊN ÔNG ĐẠI BỒ TÁT MA HA TÁT.**`,
@@ -1430,7 +1430,7 @@ Nam mô Phật lực oai, Nam mô Phật lực hộ (1), sử nhơn vô ác tâm
 Nhứt thân ly khổ nạn, tự ngôn Quan Thế Âm Anh Lạc, bất tu giải cần đọc thiên vạn biến, tai nạn tự nhiên đắc giải thoát. Tín thọ phụng hành tức thuyết chơn ngôn viết: Kim Bà Kim Bà Đế, Cầu Ha Cầu Ha Đế, Đà La Ni Đế, Ni Ha La Đế, Tỳ Lê Ni Đế, Ma Ha Dà Đế, Chơn Lăng Càn Đế, Ta Bà Ha. ■
 
 ---
-### ❖ Nghi thức lạy và câu niệm:
+### ❖ Cách lạy và câu niệm:
 - **Cách lạy:** Lạy 3 lạy 9 gật (mỗi lạy 3 gật).
 - **Câu niệm:** Mỗi gật niệm 1 câu:
   > **NAM MÔ CỨU KHỔ CỨU NẠN QUAN THẾ ÂM BỒ TÁT.**

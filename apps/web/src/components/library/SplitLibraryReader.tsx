@@ -28,6 +28,10 @@ import {
 } from 'lucide-react';
 import { BellMalletIcon } from '@/components/library/BellMalletIcon';
 import {
+  extractPrayerCueFromMarkdown,
+  PrayerCuesSummaryView,
+} from '@/components/library/PrayerCuesSummaryView';
+import {
   FALLBACK_DOCUMENTS,
   FALLBACK_SECTIONS,
   LibraryDocument,
@@ -643,6 +647,11 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
   };
 
   const [copiedBells, setCopiedBells] = useState<boolean>(false);
+  const [showPrayerCuesOnly, setShowPrayerCuesOnly] = useState<boolean>(false);
+  const hasPrayerCues = useMemo(
+    () => sections.some((s) => extractPrayerCueFromMarkdown(s.content?.contentMarkdown) !== null),
+    [sections],
+  );
 
   const handleClearSectionBells = () => {
     if (!activeSectionSlug) return;
@@ -1115,6 +1124,24 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {/* Nút chỉ xem Tên bài kinh, Cách lạy & Câu niệm */}
+          {hasPrayerCues && (
+            <button
+              type="button"
+              onClick={() => setShowPrayerCuesOnly((prev) => !prev)}
+              aria-pressed={showPrayerCuesOnly}
+              className={`inline-flex items-center gap-1.5 border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                showPrayerCuesOnly
+                  ? 'border-caodai-vermilion bg-caodai-vermilion text-white'
+                  : 'border-caodai-ochre bg-heritage-paper text-caodai-ochre hover:bg-caodai-ochre hover:text-white dark:border-caodai-yellow dark:bg-heritage-dark-paper dark:text-caodai-yellow'
+              }`}
+              title="Chỉ xem tên bài kinh, cách lạy và câu niệm"
+            >
+              <ListOrdered className="h-3.5 w-3.5" />
+              <span>{showPrayerCuesOnly ? 'Đang xem: Lạy & Câu niệm' : 'Chỉ xem Lạy & Câu niệm'}</span>
+            </button>
+          )}
+
           {/* Nút chuyển chế độ Lật trang / Cuộn dọc */}
           <button
             type="button"
@@ -1191,6 +1218,17 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
         </div>
       </div>
 
+      {showPrayerCuesOnly ? (
+        <PrayerCuesSummaryView
+          sections={sections}
+          onSelectSection={(secId) => {
+            setActiveSectionId(secId);
+            setShowPrayerCuesOnly(false);
+          }}
+          onClose={() => setShowPrayerCuesOnly(false)}
+        />
+      ) : (
+        <>
       {/* Thanh Chuyển Tab trên Mobile (< lg) */}
       {!hideScan && (
         <div className="grid grid-cols-2 border border-heritage-border lg:hidden dark:border-heritage-dark-border">
@@ -1422,7 +1460,7 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
                         key={t}
                         className="border border-heritage-border px-2 py-0.5 text-[11px] text-heritage-muted dark:border-heritage-dark-border dark:text-heritage-dark-muted"
                       >
-                        Nghi thức: {t}
+                        {t}
                       </span>
                     ))}
                     {activeSectionDetail.timingTags?.map((t) => (
@@ -1680,6 +1718,8 @@ export function SplitLibraryReader({ slug }: SplitLibraryReaderProps) {
           </aside>
         )}
       </div>
+        </>
+      )}
 
       {/* Chế độ Đọc Toàn Màn Hình (Focus Mode): Chỉ hiển thị thuần nội dung bài kinh */}
       {isFullscreen && activeSectionDetail && (
